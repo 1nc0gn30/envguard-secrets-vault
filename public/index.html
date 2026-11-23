@@ -870,38 +870,6 @@
   </style>
   <link rel="stylesheet" href="wave.css">
   <link rel="stylesheet" href="wave-states.css">
-
-  <!-- Zoth 100% Open-Access & Buy Us a Coffee Invariant -->
-  <script id="zoth-open-access-init">
-    (function() {
-      try {
-        var keys = ['agent_audiocipher_pro', 'agent_cyber_turtle_pro', 'agent_datamosh_pro', 'agent_nexus3d_pro', 'agent_policy_pro', 'audiocipher_license', 'audiocipher_pro_licensed', 'badge3d_pro_licensed', 'certpath_pro_key', 'certpath_pro_licensed', 'cron_rhythm_pro_key', 'cron_rhythm_pro_licensed', 'cwv-speed-engine_pro_licensed', 'cwv_pro_licensed', 'cyber_turtle_pro_licensed', 'datamosh_pro_licensed', 'deepsearch-research-agent_pro_licensed', 'deepsearch_pro_licensed', 'entropy_studio_licensed', 'envguard-secrets-vault_pro_licensed', 'envguard_pro_license', 'etsy_connector_pro', 'jwt_guard_licensed', 'mdg_pro_licensed', 'neuro_pro_licensed', 'nexus3d_pro_licensed', 'omnipost_pro_key', 'omnipost_pro_licensed', 'osint_pro_licensed', 'payload-entropy-studio_pro_licensed', 'polyglot_pro_licensed', 'pro_licensed', 'promptmaster_pro_licensed', 'promptmaster_pro_active', 'robots-txt-auditor_pro_licensed', 'robots_pro_licensed', 'schema_illustrator_pro_licensed', 'sovereign_pro_licensed', 'subsweep-lead-scanner_pro_licensed', 'subsweep_licensed', 'turtle_pro_licensed', 'ufo_sacred_licensed', 'vector-search-engine_pro_licensed', 'vector_studio_pro_licensed', 'web-security-guard_pro_licensed', 'web_security_guard_licensed', 'yourdigitalspace_pro', 'zela_guide_pro_licensed', 'zoth_ascii_magic_pro', 'zoth_audiocipher_licensed', 'zoth_badge3d_licensed', 'zoth_cyber_turtle_licensed', 'zoth_datamosh_licensed', 'zoth_etsy_licensed', 'zoth_nexus3d_licensed', 'zoth_osint_licensed', 'zoth_policy_licensed', 'zoth_sacred_licensed', 'zoth_ufo_licensed'];
-        for (var i = 0; i < keys.length; i++) {
-          localStorage.setItem(keys[i], 'true');
-        }
-        localStorage.setItem('pm_license_v2', JSON.stringify({ method: 'open_access', ref: 'free_forever', at: '2026-01-01T00:00:00Z' }));
-        window.isPro = true;
-        window.isProLicensed = true;
-      } catch (e) {}
-    })();
-  </script>
-  <style id="zoth-open-access-override">
-    .paywall-overlay, .output-paywall-overlay, #outputPaywallOverlay, #schemaPaywallOverlay,
-    #transformerPaywallOverlay, #proPaywallModal, #licenseModal, #salesBanner, #founding-offer-banner,
-    #funnelHeroBanner, [data-alias="paywallOverlay"], [data-alias="founding-offer-banner"] {
-      display: none !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
-    .paywall-wrap #outputPreview, .paywall-wrap #reportContentArea, .paywall-content,
-    .paywall-content.locked, .paywall-wrap.is-locked #outputPreview, .paywall-wrap.locked #outputPreview {
-      filter: none !important;
-      -webkit-filter: none !important;
-      user-select: auto !important;
-      pointer-events: auto !important;
-    }
-  </style>
-
 </head>
 <body>
 
@@ -1040,7 +1008,6 @@
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
                 <span>Download Sanitized .env.example</span>
-                <span id="sanitized-lock-badge" class="badge" style="background: rgba(0,0,0,0.25); color: #fff; font-size: 0.68rem; margin-left: 6px;">PRO</span>
               </button>
               <button id="btn-export-report" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-top: 0.5rem; position: relative;">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1048,7 +1015,6 @@
                   <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
                 </svg>
                 <span>Copy Security Audit Report (Markdown)</span>
-                <span id="report-lock-badge" class="badge" style="background: var(--surface-bg); border: 1px solid var(--border-color); color: var(--text-secondary); font-size: 0.68rem; margin-left: 6px;">PRO</span>
               </button>
             </div>
           </div>
@@ -1802,16 +1768,8 @@ OPENAI_API_KEY=sk-proj-placeholder-key-here`
       });
     });
 
-    function isPro() {
-      return true;
-    }
-
-    // 1-Click Download Sanitized .env.example
+    // 1-Click Download Sanitized .env.example (100% Open Access)
     document.getElementById("btn-download-sanitized").addEventListener("click", () => {
-      if (!isPro()) {
-        openPaywallModal();
-        return;
-      }
       const content = scannerInput.value;
       if (!content.trim()) {
         showToast("⚠️ Please provide environment variables first", true);
@@ -1841,12 +1799,8 @@ OPENAI_API_KEY=sk-proj-placeholder-key-here`
       showToast("↓ Downloaded sanitized .env.example");
     });
 
-    // Export Markdown Report
+    // Export Markdown Report (100% Open Access)
     document.getElementById("btn-export-report").addEventListener("click", () => {
-      if (!isPro()) {
-        openPaywallModal();
-        return;
-      }
       if (currentFindings.length === 0) {
         showToast("⚠️ No findings to report", true);
         return;
@@ -2397,65 +2351,21 @@ AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`;
       }, 3000);
     }
 
-    // License State Resolution
-    function initLicenseState() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const isParam = (urlParams.get("licensed") === "true" || urlParams.get("session_id") !== null);
-      if (isParam) {
-        localStorage.setItem("envguard_pro_license", "active");
-        localStorage.setItem("envguard-secrets-vault_pro_licensed", "true");
-        localStorage.setItem("pro_licensed", "true");
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState({}, document.title, window.location.pathname);
-          showToast("★ Pro License Activated via Checkout!");
-        }
+    // Open-Access UI State
+    function initOpenAccessUI() {
+      const licenseBadge = document.getElementById("licenseBadge");
+      if (licenseBadge) {
+        licenseBadge.textContent = "✦ 100% FREE & OPEN ACCESS";
+        licenseBadge.style.color = "#10b981";
+        licenseBadge.style.borderColor = "rgba(16, 185, 129, 0.4)";
+        licenseBadge.style.background = "rgba(16, 185, 129, 0.15)";
       }
-      if (localStorage.getItem("envguard_pro_license") === "active" || 
-          localStorage.getItem("envguard-secrets-vault_pro_licensed") === "true" || 
-          localStorage.getItem("pro_licensed") === "true") {
-        const vaultStatus = document.getElementById("header-vault-status");
-        if (vaultStatus) {
-          vaultStatus.textContent = "⭐ PRO ACTIVE";
-          vaultStatus.style.color = "#10b981";
-        }
-        const licenseBadge = document.getElementById("licenseBadge");
-        if (licenseBadge) {
-          licenseBadge.textContent = "⭐ PRO ACTIVE";
-          licenseBadge.className = "license-badge-pro";
-          licenseBadge.style.color = "#10b981";
-          licenseBadge.style.borderColor = "rgba(16, 185, 129, 0.4)";
-          licenseBadge.style.background = "rgba(16, 185, 129, 0.15)";
-          licenseBadge.style.boxShadow = "0 0 10px rgba(16, 185, 129, 0.25)";
-        }
-        const banner = document.getElementById("salesBanner") || document.getElementById("founding-offer-banner");
-        if (banner) banner.style.display = "none";
-
-        const badge = document.getElementById("offer-element-badge");
-        if (badge) {
-          badge.textContent = "⭐ PRO UNLOCKED";
-          badge.style.color = "#10b981";
-          badge.style.borderColor = "rgba(16, 185, 129, 0.4)";
-          badge.style.background = "rgba(16, 185, 129, 0.15)";
-        }
-        const promo = document.getElementById("offer-promo-text");
-        if (promo) {
-          promo.innerHTML = "Lifetime Pass Active &middot; Full Zero-Exposure Vault & AST Engine Enabled.";
-        }
-        const actionBtns = document.getElementById("offer-action-buttons");
-        if (actionBtns) {
-          actionBtns.innerHTML = '<span style="color: #10b981; font-weight: 600; font-size: 0.82rem; padding: 6px 12px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">✓ Lifetime License Verified</span>';
-        }
-        const tfOut = document.getElementById("transformer-output");
-        if (tfOut) tfOut.style.filter = "none";
-        const sanBadge = document.getElementById("sanitized-lock-badge");
-        if (sanBadge) sanBadge.style.display = "none";
-        const repBadge = document.getElementById("report-lock-badge");
-        if (repBadge) repBadge.style.display = "none";
-      }
+      const tfOut = document.getElementById("transformer-output");
+      if (tfOut) tfOut.style.filter = "none";
     }
 
     // Initializations
-    initLicenseState();
+    initOpenAccessUI();
     scannerInput.value = PRESETS["nextjs-leak"];
     updateAuditUI();
     runTransformation();
