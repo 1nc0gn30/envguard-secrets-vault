@@ -1925,20 +1925,12 @@ JWT_SECRET=super-secret-jwt-token-value-2026`;
     });
 
     document.getElementById("btn-copy-transform").addEventListener("click", () => {
-      if (!isPro()) {
-        openPaywallModal();
-        return;
-      }
       navigator.clipboard.writeText(transformerOutput.value).then(() => {
         showToast("✦ Transformed output copied to clipboard!");
       });
     });
 
     document.getElementById("btn-download-transform").addEventListener("click", () => {
-      if (!isPro()) {
-        openPaywallModal();
-        return;
-      }
       const extMap = { json: "json", yaml: "yaml", docker: "yml", k8s: "yaml", dotenv: "env" };
       const target = transformTargetType.value;
       const blob = new Blob([transformerOutput.value], { type: "text/plain" });
