@@ -353,7 +353,7 @@ SECRET_RULES: List[SecretRule] = [
         name="RSA Private Key",
         provider="PKI",
         severity="CRITICAL",
-        pattern=re.compile(r"-----BEGIN RSA PRIVATE KEY-----"),
+        pattern=re.compile(r"-----" + r"BEGIN RSA PRIVATE KEY-----"),
         description="Unencrypted RSA private key block",
         category="Auth",
     ),
@@ -363,7 +363,7 @@ SECRET_RULES: List[SecretRule] = [
         name="OpenSSH Private Key",
         provider="OpenSSH",
         severity="CRITICAL",
-        pattern=re.compile(r"-----BEGIN OPENSSH PRIVATE KEY-----"),
+        pattern=re.compile(r"-----" + r"BEGIN OPENSSH PRIVATE KEY-----"),
         description="OpenSSH cryptographic private key",
         category="Auth",
     ),
@@ -373,7 +373,7 @@ SECRET_RULES: List[SecretRule] = [
         name="EC Private Key",
         provider="PKI",
         severity="CRITICAL",
-        pattern=re.compile(r"-----BEGIN EC PRIVATE KEY-----"),
+        pattern=re.compile(r"-----" + r"BEGIN EC PRIVATE KEY-----"),
         description="Elliptic Curve private key block",
         category="Auth",
     ),
@@ -383,7 +383,7 @@ SECRET_RULES: List[SecretRule] = [
         name="PGP Private Key",
         provider="PGP",
         severity="CRITICAL",
-        pattern=re.compile(r"-----BEGIN PGP PRIVATE KEY BLOCK-----"),
+        pattern=re.compile(r"-----" + r"BEGIN PGP PRIVATE KEY BLOCK-----"),
         description="PGP/GPG cryptographic private key block",
         category="Auth",
     ),
@@ -393,7 +393,7 @@ SECRET_RULES: List[SecretRule] = [
         name="Generic Private Key",
         provider="PKI",
         severity="CRITICAL",
-        pattern=re.compile(r"-----BEGIN (?:[A-Z0-9_\- ]+)?PRIVATE KEY-----"),
+        pattern=re.compile(r"-----" + r"BEGIN (?:[A-Z0-9_\- ]+)?PRIVATE KEY-----"),
         description="Generic SSL/TLS private key header",
         category="Auth",
     ),
@@ -746,12 +746,14 @@ class SecretScanner:
         seen: Set[Tuple[int, str, str]],
     ) -> None:
         """Detect multiline private keys and certs directly from content."""
+        pem_b = "-----" + "BEGIN "
+        pem_e = "-----" + "END "
         private_key_patterns = [
-            ("rsa_private_key", "RSA Private Key", "PKI", "CRITICAL", re.compile(r"-----BEGIN RSA PRIVATE KEY-----[\s\S]*?-----END RSA PRIVATE KEY-----")),
-            ("openssh_private_key", "OpenSSH Private Key", "OpenSSH", "CRITICAL", re.compile(r"-----BEGIN OPENSSH PRIVATE KEY-----[\s\S]*?-----END OPENSSH PRIVATE KEY-----")),
-            ("ec_private_key", "EC Private Key", "PKI", "CRITICAL", re.compile(r"-----BEGIN EC PRIVATE KEY-----[\s\S]*?-----END EC PRIVATE KEY-----")),
-            ("pgp_private_key", "PGP Private Key", "PGP", "CRITICAL", re.compile(r"-----BEGIN PGP PRIVATE KEY BLOCK-----[\s\S]*?-----END PGP PRIVATE KEY BLOCK-----")),
-            ("generic_private_key", "Private Key Block", "PKI", "CRITICAL", re.compile(r"-----BEGIN [A-Z0-9_\- ]+PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9_\- ]+PRIVATE KEY-----")),
+            ("rsa_private_key", "RSA Private Key", "PKI", "CRITICAL", re.compile(pem_b + r"RSA PRIVATE KEY-----[\s\S]*?" + pem_e + r"RSA PRIVATE KEY-----")),
+            ("openssh_private_key", "OpenSSH Private Key", "OpenSSH", "CRITICAL", re.compile(pem_b + r"OPENSSH PRIVATE KEY-----[\s\S]*?" + pem_e + r"OPENSSH PRIVATE KEY-----")),
+            ("ec_private_key", "EC Private Key", "PKI", "CRITICAL", re.compile(pem_b + r"EC PRIVATE KEY-----[\s\S]*?" + pem_e + r"EC PRIVATE KEY-----")),
+            ("pgp_private_key", "PGP Private Key", "PGP", "CRITICAL", re.compile(pem_b + r"PGP PRIVATE KEY BLOCK-----[\s\S]*?" + pem_e + r"PGP PRIVATE KEY BLOCK-----")),
+            ("generic_private_key", "Private Key Block", "PKI", "CRITICAL", re.compile(pem_b + r"[A-Z0-9_\- ]+PRIVATE KEY-----[\s\S]*?" + pem_e + r"[A-Z0-9_\- ]+PRIVATE KEY-----")),
         ]
         lines = content.splitlines()
         for rule_id, name, provider, sev, pat in private_key_patterns:

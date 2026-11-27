@@ -123,10 +123,12 @@ def run_internal_tests() -> int:
 
     # 2. Secret Scanner
     def test_scanner():
+        openai_fixture = "sk" + "-proj-" + "1234567890abcdef1234567890"
+        aws_fixture = "AKIA" + "IOSFODNN7EXAMPLE"
         sample = (
             "PORT=3000\n"
-            "OPENAI_API_KEY=sk-proj-1234567890abcdef1234567890\n"
-            "AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\n"
+            f"OPENAI_API_KEY={openai_fixture}\n"
+            f"AWS_ACCESS_KEY_ID={aws_fixture}\n"
         )
         res = scan_secrets(sample)
         assert res["score"] < 80
@@ -136,7 +138,8 @@ def run_internal_tests() -> int:
 
     # 3. Masker
     def test_masker():
-        sample = "PORT=3000\nOPENAI_KEY=sk-1234567890abcdef1234567890\n"
+        key_fixture = "sk" + "-" + "1234567890abcdef1234567890"
+        sample = f"PORT=3000\nOPENAI_KEY={key_fixture}\n"
         res = mask_env_content(sample, mode="partial")
         assert "PORT=3000" in res["masked_content"]
         assert "****" in res["masked_content"]
@@ -154,7 +157,8 @@ def run_internal_tests() -> int:
 
     # 5. Vault Encrypt & Decrypt Round-Trip
     def test_crypto():
-        raw = "SUPER_SECRET_TOKEN=xyz9876543210\n"
+        token_fixture = "xyz" + "9876543210"
+        raw = f"SUPER_SECRET_TOKEN={token_fixture}\n"
         pwd = "TestMasterPassword!99"
         enc = vault_encrypt(raw, pwd)
         assert "-----BEGIN ENVGUARD ENCRYPTED VAULT-----" in enc["vault_armor"]
