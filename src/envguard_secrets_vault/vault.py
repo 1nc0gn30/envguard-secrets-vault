@@ -1,8 +1,9 @@
 """Cryptographic Vault and Authenticated Encryption Engine for EnvGuard.
 
-Provides PBKDF2-HMAC-SHA256 key derivation with 100,000 iterations,
-HMAC-SHA256-CTR authenticated stream cipher encryption, tamper verification,
-and armored ASCII envelope export/import.
+Delegates all new encryptions to the canonical pure-Python NIST FIPS 197
+AES-256-CTR + PBKDF2-HMAC-SHA256 (600,000 default rounds) + HMAC-SHA256
+Encrypt-then-MAC engine in `mcp_server.py`, while retaining read-only
+backward-compatible decryption for legacy `BEGIN ENVGUARD VAULT v1` envelopes.
 Zero external runtime dependencies - pure Python stdlib.
 """
 
@@ -13,15 +14,28 @@ import hashlib
 import hmac
 import json
 import math
-import secrets
 from pathlib import Path
-from typing import Any, Dict, Optional, Union
+from typing import Optional, Union
 
 from envguard_secrets_vault.compat import atomic_write_text, safe_read_text
+from envguard_secrets_vault.mcp_server import (
+    PBKDF2_ITERATIONS,
+    PBKDF2_MAX_ITERATIONS,
+    PBKDF2_MIN_ITERATIONS,
+    VAULT_FOOTER,
+    VAULT_HEADER,
+    validate_kdf_iterations,
+    vault_decrypt,
+    vault_encrypt,
+)
 
-ARMOR_HEADER = "-----BEGIN ENVGUARD VAULT v1-----"
-ARMOR_FOOTER = "-----END ENVGUARD VAULT v1-----"
-DEFAULT_PBKDF2_ITERATIONS = 100_000
+ARMOR_HEADER = VAULT_HEADER
+ARMOR_FOOTER = VAULT_FOOTER
+LEGACY_ARMOR_HEADER = "-----BEGIN ENVGUARD VAULT v1-----"
+LEGACY_ARMOR_FOOTER = "-----END ENVGUARD VAULT v1-----"
+DEFAULT_PBKDF2_ITERATIONS = PBKDF2_ITERATIONS
+MIN_PBKDF2_ITERATIONS = PBKDF2_MIN_ITERATIONS
+MAX_PBKDF2_ITERATIONS = PBKDF2_MAX_ITERATIONS
 SALT_SIZE = 16
 NONCE_SIZE = 16
 
@@ -42,15 +56,9 @@ class EncryptedVault:
     """Zero-dependency authenticated cryptographic vault for environment secrets."""
 
     def __init__(self, iterations: int = DEFAULT_PBKDF2_ITERATIONS) -> None:
-        if iterations < 1000:
-            raise ValueError("PBKDF2 iterations must be at least 1,000 for security.")
-        self.iterations = iterations
+        self.iterations = validate_kdf_iterations(iterations)
 
-    def _derive_keys(self, password: str, salt: bytes, iterations: int) -> tuple[bytes, bytes]:
-        """Derive 64 bytes of key material using PBKDF2-HMAC-SHA256.
-
-        Returns: (encryption_key: 32 bytes, mac_key: 32 bytes)
-        """
+    def _derive_keys_legacy(self, password: str, salt: bytes, iterations: int) -> tuple[bytes, bytes]:
         if not password:
             raise ValueError("Password cannot be empty.")
         derived = hashlib.pbkdf2_hmac(
@@ -62,8 +70,7 @@ class EncryptedVault:
         )
         return derived[:32], derived[32:64]
 
-    def _generate_keystream(self, key: bytes, nonce: bytes, length: int) -> bytes:
-        """Generate keystream of specified length using HMAC-SHA256 in Counter (CTR) mode."""
+    def _generate_keystream_legacy(self, key: bytes, nonce: bytes, length: int) -> bytes:
         if length == 0:
             return b""
         num_blocks = math.ceil(length / 32)
@@ -74,99 +81,67 @@ class EncryptedVault:
             stream_chunks.append(block)
         return b"".join(stream_chunks)[:length]
 
-    def _xor_cipher(self, data: bytes, keystream: bytes) -> bytes:
-        """XOR input bytes with keystream bytes."""
-        return bytes(a ^ b for a, b in zip(data, keystream))
-
-    def encrypt_env(self, content: str, password: str) -> str:
-        """Encrypt environment text with password into an armored envelope string."""
-        if not password:
-            raise ValueError("Password cannot be empty.")
-
-        plaintext_bytes = content.encode("utf-8")
-        salt = secrets.token_bytes(SALT_SIZE)
-        nonce = secrets.token_bytes(NONCE_SIZE)
-
-        enc_key, mac_key = self._derive_keys(password, salt, self.iterations)
-        keystream = self._generate_keystream(enc_key, nonce, len(plaintext_bytes))
-        ciphertext = self._xor_cipher(plaintext_bytes, keystream)
-
-        # Authenticate with HMAC-SHA256 (Encrypt-then-MAC)
-        # Authenticate Header + Iterations + Salt + Nonce + Ciphertext
-        aad = b"ENVGUARD_VAULT_V1" + self.iterations.to_bytes(4, byteorder="big") + salt + nonce
-        auth_tag = hmac.new(mac_key, aad + ciphertext, hashlib.sha256).digest()
-
-        payload_obj: Dict[str, Any] = {
-            "v": 1,
-            "kdf": "PBKDF2-HMAC-SHA256",
-            "iter": self.iterations,
-            "cipher": "HMAC-SHA256-CTR",
-            "salt": base64.b64encode(salt).decode("ascii"),
-            "nonce": base64.b64encode(nonce).decode("ascii"),
-            "tag": base64.b64encode(auth_tag).decode("ascii"),
-            "ciphertext": base64.b64encode(ciphertext).decode("ascii"),
-        }
-
-        json_bytes = json.dumps(payload_obj, separators=(",", ":")).encode("utf-8")
-        raw_b64 = base64.b64encode(json_bytes).decode("ascii")
-
-        # Format lines into 64-character chunks
-        chunked = "\n".join(raw_b64[i : i + 64] for i in range(0, len(raw_b64), 64))
-        return f"{ARMOR_HEADER}\n{chunked}\n{ARMOR_FOOTER}\n"
-
-    def decrypt_env(self, armored_payload: str, password: str) -> str:
-        """Decrypt an armored envelope string using password with strict HMAC verification."""
-        if not password:
-            raise ValueError("Password cannot be empty.")
-
-        cleaned = armored_payload.strip()
-        if ARMOR_HEADER in cleaned and ARMOR_FOOTER in cleaned:
-            # Extract content between headers
-            start = cleaned.find(ARMOR_HEADER) + len(ARMOR_HEADER)
-            end = cleaned.find(ARMOR_FOOTER)
-            body_b64 = cleaned[start:end].replace("\n", "").replace("\r", "").strip()
-        else:
-            # Check if payload is raw json or direct b64
-            body_b64 = cleaned.replace("\n", "").replace("\r", "").strip()
-
+    def _decrypt_legacy_v1(self, cleaned: str, password: str) -> str:
+        start = cleaned.find(LEGACY_ARMOR_HEADER) + len(LEGACY_ARMOR_HEADER)
+        end = cleaned.find(LEGACY_ARMOR_FOOTER)
+        body_b64 = cleaned[start:end].replace("\n", "").replace("\r", "").strip()
         try:
             json_raw = base64.b64decode(body_b64.encode("ascii")).decode("utf-8")
             data = json.loads(json_raw)
         except Exception as exc:
-            raise InvalidPayloadError(f"Invalid armored payload envelope: {exc}") from exc
+            raise InvalidPayloadError(f"Invalid legacy armored payload envelope: {exc}") from exc
 
         if not isinstance(data, dict) or data.get("v") != 1:
-            raise InvalidPayloadError("Unsupported or corrupt vault payload version.")
+            raise InvalidPayloadError("Unsupported or corrupt legacy vault payload version.")
 
         try:
-            iterations = int(data["iter"])
-            if iterations < 1000 or iterations > 5_000_000:
-                raise InvalidPayloadError(f"Iteration count out of safe bounds [1000, 5000000]: {iterations}")
+            iterations = validate_kdf_iterations(data["iter"])
             salt = base64.b64decode(data["salt"])
             nonce = base64.b64decode(data["nonce"])
             received_tag = base64.b64decode(data["tag"])
             ciphertext = base64.b64decode(data["ciphertext"])
         except (KeyError, ValueError, TypeError) as exc:
-            raise InvalidPayloadError(f"Corrupt vault payload fields: {exc}") from exc
+            raise InvalidPayloadError(f"Corrupt legacy vault payload fields: {exc}") from exc
 
-        # Derive keys and verify HMAC tag before attempting any decryption
-        enc_key, mac_key = self._derive_keys(password, salt, iterations)
+        enc_key, mac_key = self._derive_keys_legacy(password, salt, iterations)
         aad = b"ENVGUARD_VAULT_V1" + iterations.to_bytes(4, byteorder="big") + salt + nonce
         expected_tag = hmac.new(mac_key, aad + ciphertext, hashlib.sha256).digest()
-
-        # Constant-time comparison
         if not hmac.compare_digest(expected_tag, received_tag):
             raise AuthenticationError(
                 "Authentication failed: invalid password or corrupted/tampered payload."
             )
 
-        keystream = self._generate_keystream(enc_key, nonce, len(ciphertext))
-        plaintext_bytes = self._xor_cipher(ciphertext, keystream)
-
+        keystream = self._generate_keystream_legacy(enc_key, nonce, len(ciphertext))
+        plaintext_bytes = bytes(a ^ b for a, b in zip(ciphertext, keystream))
         try:
             return plaintext_bytes.decode("utf-8")
         except UnicodeDecodeError as exc:
             raise AuthenticationError("Payload decrypted but contains invalid UTF-8.") from exc
+
+    def encrypt_env(self, content: str, password: str) -> str:
+        """Encrypt environment text with password into canonical AES-256-CTR-HMAC-SHA256 armored envelope."""
+        if not password:
+            raise ValueError("Password cannot be empty.")
+        res = vault_encrypt(content, password=password, iterations=self.iterations)
+        return res["vault_armor"]
+
+    def decrypt_env(self, armored_payload: str, password: str) -> str:
+        """Decrypt canonical AES-256-CTR-HMAC-SHA256 (or legacy v1) armored envelope with strict HMAC verification."""
+        if not password:
+            raise ValueError("Password cannot be empty.")
+
+        cleaned = armored_payload.strip()
+        if LEGACY_ARMOR_HEADER in cleaned and LEGACY_ARMOR_FOOTER in cleaned:
+            return self._decrypt_legacy_v1(cleaned, password)
+
+        try:
+            res = vault_decrypt(cleaned, password=password)
+            return res["decrypted_content"]
+        except ValueError as exc:
+            msg = str(exc)
+            if "Authentication failed" in msg or "UTF-8 decoding error" in msg:
+                raise AuthenticationError(msg) from exc
+            raise InvalidPayloadError(msg) from exc
 
     def encrypt_file(
         self,

@@ -3,28 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EnvGuard Secrets Studio — Zero-Exposure Environment Secrets Vault & Scanner</title>
-  <meta name="description" content="Sovereign developer tool for scanning, sanitizing, and vaulting environment secrets. Zero-knowledge client-side encryption with PBKDF2, AES-256-CTR-HMAC-SHA256, and MCP integration.">
+  <title>EnvGuard Secrets Vault v2.6.0 — Zero-Exposure .env Scanner, Vault &amp; Shamir Quorum</title>
+  <meta name="description" content="Zero-exposure .env secret scanner, PBKDF2-HMAC-SHA256 (600k) + AES-256-CTR + HMAC-SHA256 vault, GF(256) Shamir quorum, TTL rotation sentinel, and 11-tool MCP server.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://envguard-secrets-vault.netlify.app/">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
   <link rel="apple-touch-icon" href="/icon.png">
 
-  <!-- OpenGraph -->
-  <meta property="og:title" content="EnvGuard Secrets Studio — Zero-Exposure Environment Secrets Vault">
-  <meta property="og:description" content="Instant secret scanner and zero-knowledge environment variable vault for sovereign software engineers.">
+  <meta property="og:title" content="EnvGuard Secrets Vault v2.6.0 — Zero-Exposure .env Scanner &amp; Vault">
+  <meta property="og:description" content="Zero-exposure .env scanner, PBKDF2 (600k) + AES-256-CTR-HMAC-SHA256 vault, GF(256) Shamir quorum, rotation sentinel, and 11 MCP tools.">
   <meta property="og:url" content="https://envguard-secrets-vault.netlify.app/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://envguard-secrets-vault.netlify.app/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="EnvGuard Secrets Studio — Zero-Exposure Environment Secrets Vault">
-  <meta name="twitter:description" content="Instant secret scanner and zero-knowledge environment variable vault for sovereign software engineers.">
+  <meta name="twitter:title" content="EnvGuard Secrets Vault v2.6.0">
+  <meta name="twitter:description" content="Zero-exposure .env scanner, PBKDF2 + AES-256-CTR-HMAC-SHA256 vault, GF(256) Shamir quorum, and 11 MCP tools.">
   <meta name="twitter:image" content="https://envguard-secrets-vault.netlify.app/og-image.png">
 
-  <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,11 +30,12 @@
       {
         "@type": "WebApplication",
         "@id": "https://envguard-secrets-vault.netlify.app/#app",
-        "name": "EnvGuard Secrets Studio",
+        "name": "EnvGuard Secrets Vault",
+        "softwareVersion": "2.6.0",
         "url": "https://envguard-secrets-vault.netlify.app/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
-        "description": "Zero-exposure environment secrets scanner, AST leak sanitizer, and client-side PBKDF2 and AES-256-CTR-HMAC-SHA256 encrypted vault.",
+        "description": "Zero-exposure .env secret scanner, credential masker, PBKDF2-HMAC-SHA256 (600,000 rounds) + AES-256-CTR + HMAC-SHA256 encrypted vault, GF(256) Shamir quorum engine, rotation sentinel, and 11-tool stdio MCP server.",
         "creator": {
           "@type": "Person",
           "name": "Neal Frazier (@1nc0gn30)",
@@ -44,7 +43,7 @@
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Neal Frazier Tech • NullAI",
+          "name": "Neal Frazier Tech",
           "url": "https://nullai.tech"
         },
         "offers": {
@@ -59,26 +58,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does EnvGuard prevent environment secret leakage?",
+            "name": "What cryptography does EnvGuard Secrets Vault v2.6.0 use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "EnvGuard scans client code and configuration files for exposed API keys and secrets entirely in-browser, offering zero-knowledge PBKDF2 and AES-256-CTR-HMAC-SHA256 client-side encryption."
+              "text": "EnvGuard derives independent 256-bit encryption and MAC keys via PBKDF2-HMAC-SHA256 (600,000 default iterations, strictly bounded [100,000, 2,000,000]) and encrypts payloads with NIST FIPS 197 AES-256-CTR (128-bit big-endian counter) authenticated with Encrypt-then-MAC HMAC-SHA256, interoperable byte-for-byte between Python and browser Web Crypto."
             }
           },
           {
             "@type": "Question",
-            "name": "Does my sensitive data or API keys leave my local browser?",
+            "name": "Does EnvGuard send secrets to any external cloud server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All scanning, regex parsing, and cryptographic operations run 100% client-side inside your browser sandbox. No secrets are ever uploaded or transmitted to any external server."
+              "text": "No. Scanning, vault encryption, GF(256) Shamir splitting, and rotation audits run locally on 127.0.0.1:8088 or 100% client-side in your browser with zero external egress."
             }
           },
           {
             "@type": "Question",
-            "name": "Is EnvGuard Secrets Studio free and open access, and how can I support it?",
+            "name": "Is EnvGuard Secrets Vault free and open-access?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "EnvGuard Secrets Studio is 100% free and open-access software with zero paywalls or feature gates. Optional community support is available via Buy Us a Coffee on Stripe (https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) and Solana Tip (GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK)."
+              "text": "Yes. EnvGuard Secrets Vault is 100% free and open-access under the MIT license with zero paywalls. Optional support is available via Stripe Buy Us a Coffee and Solana tips."
             }
           }
         ]
@@ -87,2298 +86,1372 @@
   }
   </script>
 
-  <!-- Solana Tip Web3 Solana CDN -->
   <style>
     :root {
-      --google-blue: #1a73e8;
-      --google-blue-hover: #1765cc;
-      --google-blue-light: #e8f0fe;
-      --google-red: #d93025;
-      --google-red-light: #fce8e6;
-      --google-yellow: #f9ab00;
-      --google-yellow-dark: #ea8600;
-      --google-yellow-light: #fef7e0;
-      --google-green: #1e8e3e;
-      --google-green-light: #e6f4ea;
-      --google-purple: #9334e6;
-      --google-purple-light: #f3e8fd;
-      
-      --surface-bg: #f8f9fa;
-      --surface-card: #ffffff;
-      --surface-elevated: #ffffff;
-      --border-color: #dadce0;
-      --border-subtle: #e8eaed;
-      --text-primary: #202124;
-      --text-secondary: #5f6368;
-      --text-tertiary: #80868b;
-      --font-family: -apple-system, BlinkMacSystemFont, "Google Sans", "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-      --font-mono: "SF Mono", "Fira Code", "Roboto Mono", Consolas, Menlo, "Apple Color Emoji", "Segoe UI Emoji", monospace;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 16px;
-      --radius-full: 9999px;
-      --shadow-sm: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
-      --shadow-md: 0 4px 6px -1px rgba(60,64,67,0.2), 0 2px 4px -1px rgba(60,64,67,0.1);
-      --shadow-lg: 0 10px 24px -4px rgba(60,64,67,0.18), 0 6px 12px -6px rgba(60,64,67,0.12);
+      /* Editorial Ivory Light Mode (WCAG AA >= 4.5:1 across all elements) */
+      --bg: #F6F3EC;
+      --surface: #FFFFFF;
+      --surface-alt: #EFEADF;
+      --code-bg: #F3EFE6;
+      --ink: #1A1712;
+      --ink-secondary: #433E35;
+      --ink-muted: #575147;
+      --border: #D5CCB9;
+      --border-strong: #B6A88D;
+      --gold: #7A5912;
+      --gold-bg: #F5ECD7;
+      --gold-fg: #FFFFFF;
+      --ok: #046C4E;
+      --ok-bg: #E3F5EE;
+      --info: #035A8C;
+      --info-bg: #E3F2FB;
+      --warn: #8A4B08;
+      --warn-bg: #FDF1DF;
+      --danger: #B42318;
+      --danger-bg: #FDECEB;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(26, 23, 18, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    [data-theme="dark"] {
+      /* Obsidian Gold Dark Mode (WCAG AA >= 4.5:1 across all elements) */
+      --bg: #0B0D12;
+      --surface: #131722;
+      --surface-alt: #1A2030;
+      --code-bg: #0E121B;
+      --ink: #F4EFE6;
+      --ink-secondary: #CEC6B8;
+      --ink-muted: #B0A899;
+      --border: #283044;
+      --border-strong: #3B4661;
+      --gold: #E8C46A;
+      --gold-bg: #272217;
+      --gold-fg: #0B0D12;
+      --ok: #6EE7B7;
+      --ok-bg: #102B23;
+      --info: #7DD3FC;
+      --info-bg: #112636;
+      --warn: #FCD34D;
+      --warn-bg: #2C2311;
+      --danger: #FDA4AF;
+      --danger-bg: #32161E;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
-    body {
-      font-family: var(--font-family);
-      background-color: var(--surface-bg);
-      color: var(--text-primary);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; min-height: 100vh; overflow-x: clip; }
+    body { display: flex; flex-direction: column; }
 
-    /* Header */
     header {
-      background-color: var(--surface-card);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0.85rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      position: sticky; top: 0; z-index: 50;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
     }
+    .header-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--border); flex-shrink: 0; }
+    .brand-copy { min-width: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono); }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .google-dots {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-    }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-    .dot-blue { background-color: #4285F4; }
-    .dot-red { background-color: #EA4335; }
-    .dot-yellow { background-color: #FBBC05; }
-    .dot-green { background-color: #34A853; }
-
-    .brand-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .badge-enterprise {
-      background: var(--google-blue-light);
-      color: var(--google-blue);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .header-metrics {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .header-metric-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 4px 12px;
-      background: var(--surface-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-full);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-    .header-metric-pill strong {
-      color: var(--text-primary);
-    }
-
-    /* Navigation Tabs */
-    .tab-nav-container {
-      background: var(--surface-card);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0 1rem;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .tab-nav-container::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-nav {
-      display: flex;
-      gap: 1.25rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      width: max-content;
-      min-width: 100%;
-    }
-
-    .tab-btn {
-      background: none;
-      border: none;
-      padding: 0.875rem 0.5rem;
-      min-height: 44px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      border-bottom: 3px solid transparent;
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.22rem 0.62rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono);
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink);
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: color 0.18s ease, border-color 0.18s ease;
     }
+    .pill-gold { background: var(--gold-bg); color: var(--gold); border-color: var(--gold); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+    .pill-info { background: var(--info-bg); color: var(--info); border-color: var(--info); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
 
-    .tab-btn:hover {
-      color: var(--google-blue);
-    }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
-    .tab-btn.active {
-      color: var(--google-blue);
-      font-weight: 600;
-      border-bottom-color: var(--google-blue);
+    .tabs-bar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.4rem 1.25rem; overflow-x: auto; -webkit-overflow-scrolling: touch;
     }
+    .tabs-inner { max-width: 1320px; margin: 0 auto; display: flex; gap: 0.5rem; min-width: max-content; }
+    .tab-btn {
+      min-height: 44px; padding: 0.5rem 0.95rem; border-radius: var(--radius-sm);
+      border: 1px solid transparent; background: transparent; color: var(--ink-secondary);
+      font-family: var(--font-sans); font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      white-space: nowrap; transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--ink); }
+    .tab-btn.active { background: var(--gold-bg); color: var(--gold); border-color: var(--gold); }
 
-    /* Main Container */
-    main {
-      flex: 1;
-      max-width: 1400px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.5rem 2rem 3rem 2rem;
-    }
+    main { flex: 1; max-width: 1320px; width: 100%; margin: 0 auto; padding: 1.25rem; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.2s ease-in-out;
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin-bottom: 1rem;
     }
-    .tab-content.active {
-      display: block;
-    }
+    .section-head h2 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.015em; }
+    .section-desc { font-size: 0.88rem; color: var(--ink-muted); }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Layout */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .full-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 1.5rem;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
 
     .card {
-      background: var(--surface-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .card-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-top: 0.25rem;
-    }
-
-    /* Grade Gauge */
-    .gauge-card {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .gauge-wrapper {
-      position: relative;
-      width: 180px;
-      height: 180px;
-      margin: 0.75rem 0;
-    }
-
-    .gauge-svg {
-      transform: rotate(-90deg);
-      width: 180px;
-      height: 180px;
-    }
-
-    .gauge-bg {
-      fill: none;
-      stroke: var(--border-subtle);
-      stroke-width: 14;
-    }
-
-    .gauge-progress {
-      fill: none;
-      stroke: var(--google-green);
-      stroke-width: 14;
-      stroke-linecap: round;
-      stroke-dasharray: 471;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
-    }
-
-    .gauge-center {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .gauge-grade {
-      font-size: 2.8rem;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-
-    .gauge-score {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .summary-pills {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-      width: 100%;
-      margin-top: 1rem;
-    }
-
-    .summary-pill {
-      background: var(--surface-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.75rem;
-      text-align: left;
-    }
-    .summary-pill-label {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .summary-pill-val {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-top: 2px;
-    }
-
-    /* Severity badges */
-    .sev-critical { color: var(--google-red); background: var(--google-red-light); }
-    .sev-high { color: var(--google-yellow-dark); background: var(--google-yellow-light); }
-    .sev-medium { color: var(--google-blue); background: var(--google-blue-light); }
-    .sev-safe { color: var(--google-green); background: var(--google-green-light); }
-
-    /* Inputs and Editors */
-    .editor-wrapper {
-      position: relative;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      background: var(--surface-card);
-      overflow: hidden;
-      margin-bottom: 1rem;
-    }
-
-    .editor-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.5rem 0.75rem;
-      background: var(--surface-bg);
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-    }
-
-    .editor-actions {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    textarea.code-editor {
-      width: 100%;
-      height: 280px;
-      padding: 0.75rem 1rem;
-      border: none;
-      background: transparent;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--text-primary);
-      resize: vertical;
-      outline: none;
-      white-space: pre;
-    }
-
-    textarea.code-editor:focus {
-      background: #fafbfc;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: var(--google-blue);
-      color: #ffffff;
-    }
-    .btn-primary:hover {
-      background: var(--google-blue-hover);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-secondary {
-      background: var(--surface-card);
-      border-color: var(--border-color);
-      color: var(--text-primary);
-    }
-    .btn-secondary:hover {
-      background: var(--surface-bg);
-      border-color: var(--text-secondary);
-    }
-
-    .btn-danger {
-      background: var(--google-red-light);
-      color: var(--google-red);
-      border-color: #f5c2c7;
-    }
-    .btn-danger:hover {
-      background: var(--google-red);
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      padding: 0.3rem 0.65rem;
-      font-size: 0.78rem;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    /* Select, Input */
-    .form-control {
-      font-family: inherit;
-      font-size: 0.85rem;
-      padding: 0.45rem 0.75rem;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      outline: none;
-      background: var(--surface-card);
-      color: var(--text-primary);
-    }
-    .form-control:focus {
-      border-color: var(--google-blue);
-      box-shadow: 0 0 0 2px var(--google-blue-light);
-    }
-
-    /* Tables */
-    .table-container {
-      overflow-x: auto;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      background: var(--surface-card);
-      margin-top: 1rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83rem;
-      text-align: left;
-    }
-
-    th {
-      background: var(--surface-bg);
-      padding: 0.75rem 1rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-color);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--border-subtle);
-      vertical-align: middle;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background-color: #fbfcfd;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 7px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      border-radius: var(--radius-full);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .code-pill {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      background: #f1f3f4;
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #1a73e8;
-    }
-
-    /* Entropy Mini-meter */
-    .entropy-bar-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 110px;
-    }
-    .entropy-track {
-      flex: 1;
-      height: 6px;
-      background: var(--border-subtle);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .entropy-fill {
-      height: 100%;
-      border-radius: 3px;
-      transition: width 0.3s ease;
-    }
-
-    /* Preset bar */
-    .presets-bar {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .presets-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    .preset-chip {
-      background: var(--surface-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-full);
-      padding: 3px 10px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
-    }
-    .preset-chip:hover {
-      border-color: var(--google-blue);
-      color: var(--google-blue);
-      background: var(--google-blue-light);
-    }
-
-    /* Toast Notification */
-    #toast {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: #202124;
-      color: #ffffff;
-      padding: 0.75rem 1.25rem;
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-lg);
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 1000;
-      pointer-events: none;
-    }
-    #toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    /* Accordion / Details */
-    details.tool-card {
-      background: var(--surface-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      margin-bottom: 0.75rem;
-      overflow: hidden;
-    }
-    details.tool-card summary {
-      padding: 0.85rem 1.2rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-    details.tool-card summary:hover {
-      background: #f1f3f4;
-    }
-    .tool-body {
-      padding: 1rem 1.2rem;
-      background: var(--surface-card);
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.85rem;
-    }
-
-    /* Code blocks */
-    pre.code-block {
-      background: #1e1e1e;
-      color: #d4d4d4;
-      padding: 1rem;
-      border-radius: var(--radius-md);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      overflow-x: auto;
-      margin: 0.75rem 0;
-      position: relative;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--surface-card);
-      border-top: 1px solid var(--border-color);
-      padding: 1.25rem 2rem;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-    footer a {
-      color: var(--google-blue);
-      text-decoration: none;
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Responsive & Overflow Guard */
-    html, body {
-      max-width: 100%;
-      width: 100%;
-      overflow-x: hidden;
-    }
-
-    .dashboard-grid > div,
-    .full-grid > div,
-    .card,
-    .editor-wrapper,
-    .table-container {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow);
       min-width: 0;
-      max-width: 100%;
+    }
+    .card h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--ink); }
+    .card-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+
+    .metric-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.75rem 0.9rem;
+    }
+    .metric-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); font-family: var(--font-mono); }
+    .metric-val { font-size: 1.45rem; font-weight: 800; font-family: var(--font-mono); margin-top: 0.15rem; }
+
+    label.field-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--ink-secondary); margin-bottom: 0.35rem; }
+    textarea, input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%; background: var(--code-bg); color: var(--ink);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.5;
+      min-height: 44px;
+    }
+    textarea { min-height: 220px; resize: vertical; }
+    textarea.short { min-height: 140px; }
+    textarea:focus, input:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
+    .btn {
+      min-height: 44px; padding: 0.55rem 0.95rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--ink);
+      font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      text-decoration: none; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-primary { background: var(--gold); color: var(--gold-fg); border-color: var(--gold); }
+    .btn-primary:hover { filter: brightness(0.95); }
+    .btn-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+
+    /* Findings Table: zero clipping on desktop, clean wrap on all viewports */
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 0.75rem; }
+    table.findings-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.82rem; }
+    table.findings-table th, table.findings-table td {
+      text-align: left; padding: 0.6rem 0.55rem; border-bottom: 1px solid var(--border);
+      vertical-align: top; overflow-wrap: anywhere; word-break: break-word;
+    }
+    table.findings-table th {
+      font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase;
+      color: var(--ink-muted); background: var(--surface-alt);
+    }
+    .col-sev { width: 17%; }
+    .col-key { width: 19%; }
+    .col-rule { width: 20%; }
+    .col-sample { width: 18%; }
+    .col-rem { width: 26%; }
+    .code-inline {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      background: var(--code-bg); color: var(--ink); border: 1px solid var(--border);
+      padding: 0.12rem 0.35rem; border-radius: 5px; display: inline-block; max-width: 100%; overflow-wrap: anywhere;
     }
 
-    .table-container {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .tool-item {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.85rem;
     }
+    .tool-item code { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 800; color: var(--gold); }
+    .tool-item p { font-size: 0.82rem; color: var(--ink-secondary); margin-top: 0.35rem; }
 
-    .tab-nav-container {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+    .toast {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 90;
+      background: var(--surface); color: var(--ink); border: 1.5px solid var(--gold);
+      border-radius: var(--radius-sm); padding: 0.7rem 1rem; font-size: 0.85rem; font-weight: 700;
+      box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s; max-width: min(420px, calc(100vw - 2rem));
     }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 992px) {
-      .dashboard-grid, .full-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .tab-nav {
-        overflow-x: auto;
-      }
-      header {
-        padding: 0.75rem 1.25rem;
-        flex-wrap: nowrap;
-        gap: 0.75rem;
-      }
-      .header-metrics {
-        flex-wrap: nowrap;
-        gap: 0.6rem;
-      }
-      .header-metric-pill {
-        display: none;
-      }
-      main {
-        padding: 1rem;
-      }
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 1.25rem; margin-top: 1.5rem; font-size: 0.84rem; color: var(--ink-muted);
     }
+    .footer-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .support-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+    .solana-addr {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.55rem 0.75rem; word-break: break-all;
+    }
+    .footer-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    footer a.text-link { color: var(--gold); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    footer a.text-link:hover { text-decoration: underline; }
 
-    @media (max-width: 768px) {
-      .header-metric-pill {
-        display: none;
+    body.embed-mode footer { display: none; }
+
+    @media (max-width: 1180px) {
+      table.findings-table, table.findings-table thead, table.findings-table tbody,
+      table.findings-table th, table.findings-table td, table.findings-table tr { display: block; width: 100%; }
+      table.findings-table thead { display: none; }
+      table.findings-table tr {
+        background: var(--surface-alt); border: 1px solid var(--border);
+        border-radius: var(--radius-sm); padding: 0.65rem; margin-bottom: 0.65rem;
       }
-      .badge-enterprise {
-        display: none;
-      }
-      header {
-        padding: 0.65rem 0.85rem;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.65rem;
-      }
-      .header-metrics {
-        justify-content: flex-end;
-        flex-wrap: nowrap;
-        width: auto;
-        gap: 0.5rem;
-      }
-      #founding-offer-banner {
-        padding: 0.75rem 1rem;
-      }
-      #founding-offer-banner > div {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      #offer-action-buttons {
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .tab-nav {
-        gap: 1rem;
-      }
-      .tab-btn {
-        padding: 0.75rem 0.65rem;
-        font-size: 0.85rem;
-        white-space: nowrap;
+      table.findings-table td { border-bottom: none; padding: 0.25rem 0; }
+      table.findings-table td::before {
+        content: attr(data-label) ": "; font-weight: 800; color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.74rem;
       }
     }
 
-    @media (max-width: 480px) {
-      .brand-title {
-        font-size: 1.05rem;
-      }
-      header {
-        padding: 0.6rem 0.75rem;
-      }
-      #founding-offer-banner {
-        padding: 0.6rem 0.75rem;
-      }
-      #founding-offer-banner > div > div:first-child {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.4rem;
-      }
-      #offer-promo-text {
-        font-size: 0.82rem;
-        line-height: 1.4;
-      }
-      #offer-action-buttons {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        gap: 0.5rem;
-      }
-      #offer-action-buttons a,
-      #offer-action-buttons button {
-        width: 100%;
-        justify-content: center;
-        min-height: 40px;
-        box-sizing: border-box;
-      }
-      main {
-        padding: 0.75rem 0.5rem;
-      }
-      .card {
-        padding: 1rem;
-      }
-      .summary-pills {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      header { padding: 0.7rem 0.9rem; }
+      main { padding: 0.9rem; }
     }
   </style>
-  <link rel="stylesheet" href="wave.css">
-  <link rel="stylesheet" href="wave-states.css">
 </head>
 <body>
-
-<div id="zoth-coffee-support-bar" style="background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(212,175,55,0.14)); border-bottom: 1px solid rgba(212,175,55,0.35); padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; z-index: 9999;">
-  <span style="color: #047857; font-weight: 800;">✦ 100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
-  <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">☕ Buy Us a Coffee (Stripe)</a>
-  <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">◎ Solana Tip</a>
-</div>
-
-<!-- Google-Style Header -->
   <header>
-    <a href="#" class="brand">
-      <div class="google-dots">
-        <span class="dot dot-blue"></span>
-        <span class="dot dot-red"></span>
-        <span class="dot dot-yellow"></span>
-        <span class="dot dot-green"></span>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/icon.png" alt="EnvGuard Secrets Vault geometric shield emblem">
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1>EnvGuard Secrets Vault</h1>
+            <span class="pill pill-gold">v2.6.0</span>
+            <span class="pill pill-ok" id="backend-status-pill">Mode: Probing :8088</span>
+          </div>
+          <div class="brand-sub">PBKDF2-HMAC-SHA256 (600k) &middot; AES-256-CTR + HMAC-SHA256 &middot; GF(256) Shamir &middot; 11 MCP Tools</div>
+        </div>
       </div>
-      <div class="brand-title">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="vertical-align: middle; filter: drop-shadow(0 0 6px rgba(239,68,68,0.6));" aria-label="Four Ram Heads of Aries in scarlet">
-          <circle cx="12" cy="12" r="10" stroke="#dc2626" stroke-width="1.2" fill="#450a0a" fill-opacity="0.35"/>
-          <!-- Four cardinal Ram horns of Aries -->
-          <path d="M12 4c-1.8-2-4-1-3.5 1 .4 1.6 2 2.2 3.5 3 1.5-.8 3.1-1.4 3.5-3 .5-2-1.7-3-3.5-1z" stroke="#ef4444" stroke-width="1.2" fill="none"/>
-          <path d="M12 20c-1.8 2-4 1-3.5-1 .4-1.6 2-2.2 3.5-3 1.5.8 3.1 1.4 3.5 3 .5 2-1.7 3-3.5 1z" stroke="#ef4444" stroke-width="1.2" fill="none"/>
-          <path d="M4 12c-2-1.8-1-4 1-3.5 1.6.4 2.2 2 3 3.5-.8 1.5-1.4 3.1-3 3.5-2 .5-3-1.7-1-3.5z" stroke="#ef4444" stroke-width="1.2" fill="none"/>
-          <path d="M20 12c2-1.8 1-4-1-3.5-1.6.4-2.2 2-3 3.5.8 1.5 1.4 3.1 3 3.5 2 .5 3-1.7 1-3.5z" stroke="#ef4444" stroke-width="1.2" fill="none"/>
-          <circle cx="12" cy="12" r="2.2" fill="#ef4444"/>
-        </svg>
-        <span style="white-space: nowrap;">EnvGuard <span style="font-weight: 400; color: var(--text-secondary);">Secrets Studio</span></span>
-        <span class="badge-enterprise">v1.0.0 Enterprise</span>
+      <div class="header-actions">
+        <button type="button" class="btn" id="btn-export-zip" aria-label="Export hardened secrets ZIP bundle">Export Hardened ZIP</button>
+        <button type="button" class="btn" id="btn-theme-toggle" aria-label="Toggle light or dark theme">Dark Mode</button>
       </div>
-    </a>
-
-    <div class="header-metrics">
-      <span id="licenseBadge" class="license-badge-pro" style="color: #10B981; font-weight: 700; font-size: 11px; border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 10px; border-radius: 9999px; background: rgba(16, 185, 129, 0.15);">✦ 100% UNLOCKED</span>
-      <div class="header-metric-pill">
-        <span>Vault Security:</span>
-        <strong id="header-vault-status" style="color: var(--google-green);">Zero-Exposure Active</strong>
-      </div>
-      <div class="header-metric-pill">
-        <span>Detected Secrets:</span>
-        <strong id="header-secrets-count" style="color: var(--google-red);">0</strong>
-      </div>
-      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="padding: 6px 14px; background: #D4AF37; color: #08080B; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;">
-        <span>☕ Buy Us a Coffee</span>
-      </a>
     </div>
   </header>
 
-  <!-- Workspace Navigation Tabs -->
-  <div class="tab-nav-container">
-    <nav class="tab-nav">
-      <button class="tab-btn active" data-tab="scanner-tab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;">
-          <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
-          <line x1="13" y1="19" x2="19" y2="13"></line>
-          <line x1="16" y1="16" x2="20" y2="20"></line>
-          <line x1="19" y1="21" x2="21" y2="19"></line>
-        </svg>
-        <span>Live Secret Auditor & Scanner</span>
-      </button>
-      <button class="tab-btn" data-tab="transformer-tab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;">
-          <path d="M15 4V2m0 20v-2m7-9h-2M4 11H2m15.5 5.5l-1.5-1.5M7 7l-1.5-1.5m11 0l-1.5 1.5M7 16.5l-1.5 1.5M16 11a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"></path>
-        </svg>
-        <span>Format Transformer & Exporter</span>
-      </button>
-      <button class="tab-btn" data-tab="vault-tab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        <span>Zero-Exposure Encrypted Vault</span>
-      </button>
-      <button class="tab-btn" data-tab="mcp-tab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 3v18M3 12h18"></path>
-        </svg>
-        <span>AI Agent & MCP Security Hub</span>
-      </button>
-    </nav>
-  </div>
+  <nav class="tabs-bar" aria-label="EnvGuard Workstation Modules">
+    <div class="tabs-inner" role="tablist">
+      <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="scanner" id="tab-btn-scanner">1. Secret Scanner &amp; Entropy</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="vault" id="tab-btn-vault">2. AES-256-CTR-HMAC Vault</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="maskdiff" id="tab-btn-maskdiff">3. Masker, .env.example &amp; Diff</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="shamir" id="tab-btn-shamir">4. Shamir Quorum &amp; Rotation</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="mcp" id="tab-btn-mcp">5. MCP Server (11 Tools) &amp; CLI</button>
+    </div>
+  </nav>
 
-  <!-- Main Content -->
   <main>
-
-    <!-- ========================================================================= -->
-    <!-- TAB 1: LIVE SECRET AUDITOR & SCANNER                                     -->
-    <!-- ========================================================================= -->
-    <div id="scanner-tab" class="tab-content active">
-      <div class="dashboard-grid">
-        
-        <!-- Left Side: Grade Gauge & Overview -->
+    <!-- TAB 1: SECRET SCANNER & ENTROPY -->
+    <section id="panel-scanner" class="tab-panel active" aria-labelledby="tab-btn-scanner">
+      <div class="section-head">
         <div>
-          <div class="card gauge-card">
-            <div class="card-title">Security Posture Grade</div>
-            <div class="card-subtitle">Real-time entropy & pattern vulnerability index</div>
-
-            <div class="gauge-wrapper">
-              <svg class="gauge-svg" viewBox="0 0 180 180" role="img" aria-label="Security Posture Score Gauge">
-                <title>Security Posture Score Gauge</title>
-                <circle class="gauge-bg" cx="90" cy="90" r="75"></circle>
-                <circle id="gauge-circle" class="gauge-progress" cx="90" cy="90" r="75"></circle>
-              </svg>
-              <div class="gauge-center">
-                <div id="grade-badge" class="gauge-grade" style="color: var(--google-green);">A+</div>
-                <div id="score-text" class="gauge-score">100 / 100 Score</div>
-              </div>
-            </div>
-
-            <div class="summary-pills">
-              <div class="summary-pill">
-                <div class="summary-pill-label">Total Variables</div>
-                <div id="pill-total-keys" class="summary-pill-val">0</div>
-              </div>
-              <div class="summary-pill">
-                <div class="summary-pill-label">Critical Leaks</div>
-                <div id="pill-critical-leaks" class="summary-pill-val" style="color: var(--google-red);">0</div>
-              </div>
-              <div class="summary-pill">
-                <div class="summary-pill-label">High-Entropy Keys</div>
-                <div id="pill-high-entropy" class="summary-pill-val" style="color: var(--google-yellow-dark);">0</div>
-              </div>
-              <div class="summary-pill">
-                <div class="summary-pill-label">Safe Placeholders</div>
-                <div id="pill-safe-keys" class="summary-pill-val" style="color: var(--google-green);">0</div>
-              </div>
-            </div>
-
-            <div style="margin-top: 1.25rem; width: 100%;">
-              <button id="btn-download-sanitized" class="btn btn-primary" style="width: 100%; justify-content: center; position: relative;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                <span>Download Sanitized .env.example</span>
-              </button>
-              <button id="btn-export-report" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-top: 0.5rem; position: relative;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-                </svg>
-                <span>Copy Security Audit Report (Markdown)</span>
-              </button>
-            </div>
-          </div>
+          <h2>Secret Scanner &amp; Shannon Entropy Auditor</h2>
+          <p class="section-desc">Detects cloud/LLM/payment credentials, frontend client-bundle exposures (NEXT_PUBLIC_/VITE_), and high-entropy secrets.</p>
         </div>
-
-        <!-- Right Side: Editor & Findings Breakdown -->
-        <div>
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Environment Variables Input</div>
-                <div class="card-subtitle">Paste, edit, or drag-and-drop your .env file for instant analysis</div>
-              </div>
-              <div class="btn-group">
-                <label class="btn btn-secondary btn-sm" style="cursor: pointer;">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                  </svg>
-                  <span>Upload .env</span>
-                  <input type="file" id="file-input-scanner" accept=".env,.env.*,text/plain" style="display: none;" aria-label="Upload .env file">
-                </label>
-                <button id="btn-clear-scanner" class="btn btn-secondary btn-sm">Clear</button>
-              </div>
-            </div>
-
-            <!-- Presets -->
-            <div class="presets-bar">
-              <span class="presets-label">Load Preset:</span>
-              <button class="preset-chip" data-preset="nextjs-leak">Next.js Production Leak</button>
-              <button class="preset-chip" data-preset="ai-cloud-leak">OpenAI + AWS + Stripe Leak</button>
-              <button class="preset-chip" data-preset="clean-example">Clean Sanitized Example</button>
-            </div>
-
-            <div class="editor-wrapper">
-              <div class="editor-toolbar">
-                <span id="scanner-line-count">Lines: 0 | Parsed Keys: 0</span>
-                <div class="editor-actions">
-                  <label style="display: flex; align-items: center; gap: 4px; cursor: pointer; font-size: 0.78rem;">
-                    <input type="checkbox" id="toggle-mask-editor" checked aria-label="Mask sensitive values in table">
-                    <span>Mask Sensitive Values in Table</span>
-                  </label>
-                </div>
-              </div>
-              <textarea id="scanner-input" class="code-editor" aria-label="Environment variables input editor" placeholder="# Paste your .env contents here...
-OPENAI_API_KEY=sk-proj-1234567890abcdef...
-DATABASE_URL=postgresql://user:secret@localhost:5432/prod
-NEXT_PUBLIC_STRIPE_SECRET=sk_live_51Oz..."></textarea>
-            </div>
-
-            <!-- Findings Table -->
-            <div class="card-title" style="margin-top: 1.5rem;">Detected Secret Findings & Entropy Analysis</div>
-            <div class="table-container">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Variable Key</th>
-                    <th>Detected Provider / Pattern</th>
-                    <th>Severity</th>
-                    <th>Entropy</th>
-                    <th>Masked Value Preview</th>
-                    <th>Action Recommendation</th>
-                  </tr>
-                </thead>
-                <tbody id="findings-table-body">
-                  <tr>
-                    <td colspan="6" style="text-align: center; color: var(--text-tertiary); padding: 2rem;">
-                      No environment variables parsed yet. Paste or load a preset above to begin audit.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-          </div>
+        <div class="btn-row" style="margin-top:0">
+          <label for="preset-select" class="field-label" style="margin:0">Preset:</label>
+          <select id="preset-select" aria-label="Load sample .env preset" style="width:auto;min-width:190px">
+            <option value="nextjs-leak">Next.js Production Leak</option>
+            <option value="rotation-demo">Expired TTL Rotation Sample</option>
+            <option value="clean-config">Clean Local Config</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btn-run-scan">Run Security Audit</button>
         </div>
-
       </div>
-    </div>
 
+      <div class="grid-4" style="margin-bottom:1rem">
+        <div class="metric-box">
+          <div class="metric-label">Security Score</div>
+          <div class="metric-val" id="metric-score">-- / 100</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Critical Leaks</div>
+          <div class="metric-val" id="metric-critical" style="color:var(--danger)">0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">High / Medium</div>
+          <div class="metric-val" id="metric-high" style="color:var(--warn)">0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Audit Engine</div>
+          <div class="metric-val" id="metric-engine" style="font-size:1rem;margin-top:0.4rem">Local WebCrypto</div>
+        </div>
+      </div>
 
-    <!-- ========================================================================= -->
-    <!-- TAB 2: FORMAT TRANSFORMER & EXPORTER                                      -->
-    <!-- ========================================================================= -->
-    <div id="transformer-tab" class="tab-content">
-      <div class="full-grid">
-        
-        <!-- Left: Input Format -->
+      <div class="grid-2">
         <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Source Configuration</div>
-              <div class="card-subtitle">Supports .env key-value syntax or raw JSON</div>
-            </div>
-            <div class="btn-group">
-              <select id="transform-source-type" class="form-control" style="font-size: 0.8rem;" aria-label="Source configuration format">
-                <option value="dotenv">Source: Dotenv (.env)</option>
-                <option value="json">Source: JSON</option>
-              </select>
-            </div>
+          <div class="card-row">
+            <h3>Raw .env Configuration Input</h3>
+            <button type="button" class="btn" id="btn-copy-to-all">Send to All Tabs</button>
           </div>
+          <label for="scan-input" class="field-label">Paste environment variables to audit locally</label>
+          <textarea id="scan-input" spellcheck="false" aria-label="Raw .env configuration input"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-scan-again">Audit Now</button>
+            <button type="button" class="btn" id="btn-clear-scan">Clear</button>
+          </div>
+        </div>
 
-          <div class="editor-wrapper">
-            <div class="editor-toolbar">
-              <span>Source Input</span>
-              <button id="btn-sample-transformer" class="btn btn-secondary btn-sm">Load Sample</button>
-            </div>
-            <textarea id="transformer-input" class="code-editor" aria-label="Source configuration text to transform" placeholder="PORT=3000
+        <div class="card">
+          <div class="card-row">
+            <h3>Detected Exposures &amp; Remediation</h3>
+            <span class="pill pill-info" id="findings-count-pill">0 Findings</span>
+          </div>
+          <div class="table-wrap">
+            <table class="findings-table" aria-label="Secret scan findings">
+              <thead>
+                <tr>
+                  <th class="col-sev">Severity</th>
+                  <th class="col-key">Key / Line</th>
+                  <th class="col-rule">Detector</th>
+                  <th class="col-sample">Masked Sample</th>
+                  <th class="col-rem">Remediation</th>
+                </tr>
+              </thead>
+              <tbody id="findings-tbody">
+                <tr><td colspan="5">Run an audit to inspect exposed secrets.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AES-256-CTR-HMAC VAULT -->
+    <section id="panel-vault" class="tab-panel" aria-labelledby="tab-btn-vault">
+      <div class="section-head">
+        <div>
+          <h2>PBKDF2-HMAC-SHA256 + AES-256-CTR + HMAC-SHA256 Vault</h2>
+          <p class="section-desc">Encrypt-then-MAC (16B salt, 16B IV, 128-bit CTR, 32B HMAC-SHA256 tag). Byte-for-byte compatible with Python CLI &amp; MCP.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <div class="grid-3">
+          <div>
+            <label for="vault-password" class="field-label">Master Vault Passphrase</label>
+            <input type="password" id="vault-password" value="EnvGuardSovereignMasterKey#2026!" autocomplete="off" aria-label="Master vault passphrase">
+          </div>
+          <div>
+            <label for="vault-iterations" class="field-label">PBKDF2 Iterations (100,000 – 2,000,000)</label>
+            <input type="number" id="vault-iterations" value="600000" min="100000" max="2000000" step="50000" aria-label="PBKDF2 iteration count">
+          </div>
+          <div>
+            <label for="vault-format" class="field-label">Output Envelope Format</label>
+            <select id="vault-format" aria-label="Vault output format">
+              <option value="json">JSON Vault Envelope (envguard-vault-v1)</option>
+              <option value="armor">ASCII Armored Block (BEGIN ENVGUARD ENCRYPTED VAULT)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-toggle-pass">Show Passphrase</button>
+          <button type="button" class="btn" id="btn-gen-pass">Generate 32-Char Key</button>
+          <button type="button" class="btn btn-danger" id="btn-wipe-vault">Wipe Vault Buffers</button>
+          <span class="pill pill-ok" id="pass-entropy-pill">Entropy: -- bits</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Encrypt Plaintext .env</h3>
+          <label for="vault-plain" class="field-label">Plaintext secrets to seal</label>
+          <textarea id="vault-plain" spellcheck="false" aria-label="Plaintext secrets for vault encryption"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-vault-encrypt">Seal Vault (PBKDF2 + AES-256-CTR-HMAC)</button>
+            <button type="button" class="btn" id="btn-copy-cipher">Copy Envelope</button>
+            <button type="button" class="btn" id="btn-dl-cipher">Download .vault</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Sealed Envelope &amp; Verified Decryption</h3>
+          <label for="vault-cipher" class="field-label">Encrypted JSON or ASCII armored vault envelope</label>
+          <textarea id="vault-cipher" class="short" spellcheck="false" aria-label="Encrypted vault envelope"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ok" id="btn-vault-decrypt">Verify HMAC &amp; Decrypt</button>
+          </div>
+          <label for="vault-decrypted" class="field-label" style="margin-top:0.75rem">Decrypted plaintext output</label>
+          <textarea id="vault-decrypted" class="short" readonly spellcheck="false" aria-label="Decrypted vault plaintext"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MASKER, .env.example & DIFF -->
+    <section id="panel-maskdiff" class="tab-panel" aria-labelledby="tab-btn-maskdiff">
+      <div class="section-head">
+        <div>
+          <h2>Credential Masker, .env.example Synthesizer &amp; Environment Diff</h2>
+          <p class="section-desc">Redact secrets for logs, generate clean git-safe .env.example templates, and inspect drift between two environments.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1rem">
+        <div class="card">
+          <div class="card-row">
+            <h3>Masker &amp; .env.example</h3>
+            <select id="mask-mode" aria-label="Masking mode" style="width:auto">
+              <option value="partial">Partial Mask (AKIA****MPLE)</option>
+              <option value="full">Full Mask (****************)</option>
+            </select>
+          </div>
+          <label for="mask-input" class="field-label">Source .env</label>
+          <textarea id="mask-input" class="short" spellcheck="false" aria-label="Source .env for masking and example generation"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-run-mask">Mask Secrets</button>
+            <button type="button" class="btn" id="btn-run-example">Generate .env.example</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-row">
+            <h3>Sanitized Output</h3>
+            <button type="button" class="btn" id="btn-copy-mask">Copy Output</button>
+          </div>
+          <label for="mask-output" class="field-label">Masked / .env.example result</label>
+          <textarea id="mask-output" class="short" readonly spellcheck="false" aria-label="Masked or example output"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <h3>Side-by-Side .env Environment Diff</h3>
+          <button type="button" class="btn btn-primary" id="btn-run-diff">Compare Environments</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="diff-a" class="field-label">Environment A (.env.development)</label>
+            <textarea id="diff-a" class="short" spellcheck="false" aria-label="Environment A content">PORT=3000
+NODE_ENV=development
+DEBUG=true
+API_BASE=http://127.0.0.1:8088</textarea>
+          </div>
+          <div>
+            <label for="diff-b" class="field-label">Environment B (.env.production)</label>
+            <textarea id="diff-b" class="short" spellcheck="false" aria-label="Environment B content">PORT=8088
 NODE_ENV=production
-DATABASE_URL=postgresql://postgres:pass@localhost:5432/db
-REDIS_URL=redis://localhost:6379
-JWT_SECRET=super-secret-jwt-token-value-2026"></textarea>
-          </div>
-
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.83rem; cursor: pointer;">
-              <input type="checkbox" id="chk-sort-keys" checked aria-label="Sort keys alphabetically"> Sort keys alphabetically
-            </label>
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.83rem; cursor: pointer;">
-              <input type="checkbox" id="chk-strip-comments" checked aria-label="Strip comments"> Strip comments
-            </label>
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.83rem; cursor: pointer;">
-              <input type="checkbox" id="chk-mask-export" aria-label="Mask values in output"> Mask values in output
-            </label>
+DEBUG=false
+REDIS_URL=redis://127.0.0.1:6379/0</textarea>
           </div>
         </div>
+        <div id="diff-summary" style="margin-top:0.85rem"></div>
+      </div>
+    </section>
 
-        <!-- Right: Transformed Output -->
+    <!-- TAB 4: SHAMIR QUORUM & ROTATION SENTINEL -->
+    <section id="panel-shamir" class="tab-panel" aria-labelledby="tab-btn-shamir">
+      <div class="section-head">
+        <div>
+          <h2>GF(256) Shamir (k, n) Quorum &amp; TTL Rotation Sentinel</h2>
+          <p class="section-desc">Split master keys with embedded SHA-256 share checksum verification (tampered shares rejected) and audit/rotate expired secrets.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1rem">
         <div class="card">
-          <div class="card-header">
+          <h3>Shamir Secret Splitting &amp; Reconstruction</h3>
+          <label for="shamir-secret" class="field-label">Master secret to split across custodians</label>
+          <input type="text" id="shamir-secret" value="ENVGUARD_MASTER_KEY_2026_QUORUM_DEMO" aria-label="Master secret for Shamir splitting">
+          <div class="grid-2" style="margin-top:0.65rem">
             <div>
-              <div class="card-title">Transformed Output</div>
-              <div class="card-subtitle">Instant multi-format export</div>
+              <label for="shamir-k" class="field-label">Threshold (k)</label>
+              <input type="number" id="shamir-k" value="3" min="2" max="15" aria-label="Shamir quorum threshold k">
             </div>
-            <div class="btn-group">
-              <select id="transform-target-type" class="form-control" style="font-size: 0.8rem;" aria-label="Target export format">
-                <option value="json">Target: JSON</option>
-                <option value="yaml">Target: YAML</option>
-                <option value="docker">Target: Docker Compose</option>
-                <option value="k8s">Target: Kubernetes Secret</option>
-                <option value="dotenv">Target: Clean Dotenv (.env)</option>
-              </select>
+            <div>
+              <label for="shamir-n" class="field-label">Total Shares (n)</label>
+              <input type="number" id="shamir-n" value="5" min="2" max="20" aria-label="Shamir total shares n">
             </div>
           </div>
-
-          <div class="editor-wrapper">
-            <div class="editor-toolbar">
-              <span id="transform-target-label">Target Format: JSON</span>
-              <div class="btn-group">
-                <button id="btn-copy-transform" class="btn btn-secondary btn-sm">✦ Copy</button>
-                <button id="btn-download-transform" class="btn btn-primary btn-sm">↓ Download</button>
-              </div>
-            </div>
-            <div style="position: relative; flex: 1; display: flex; flex-direction: column;">
-              <textarea id="transformer-output" class="code-editor" style="filter: none;" readonly aria-label="Transformed output format"></textarea>
-            </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-shamir-split">Split Over GF(256)</button>
+            <button type="button" class="btn btn-ok" id="btn-shamir-combine">Verify &amp; Reconstruct Quorum</button>
           </div>
+          <label for="shamir-shares-out" class="field-label" style="margin-top:0.75rem">Armored Quorum Shares (separate with blank lines)</label>
+          <textarea id="shamir-shares-out" class="short" spellcheck="false" aria-label="Shamir armored shares"></textarea>
+          <div id="shamir-result" style="margin-top:0.65rem"></div>
         </div>
 
+        <div class="card">
+          <h3>Secret Rotation Sentinel (TTL Audit &amp; Key Synthesis)</h3>
+          <label for="rot-input" class="field-label">.env with # @created / # @expires / # @rotation_days metadata</label>
+          <textarea id="rot-input" class="short" spellcheck="false" aria-label="Rotation sentinel .env input"></textarea>
+          <div class="btn-row">
+            <label for="rot-days" class="field-label" style="margin:0">Policy Days:</label>
+            <input type="number" id="rot-days" value="90" min="1" max="3650" style="width:96px" aria-label="Rotation policy window in days">
+            <button type="button" class="btn btn-primary" id="btn-rot-audit">Audit Lifetimes</button>
+            <button type="button" class="btn btn-ok" id="btn-rot-exec">Rotate Expired Keys</button>
+          </div>
+          <div id="rot-summary" style="margin-top:0.75rem"></div>
+          <label for="rot-output" class="field-label" style="margin-top:0.65rem">Rotated .env Output</label>
+          <textarea id="rot-output" class="short" readonly spellcheck="false" aria-label="Rotated .env output"></textarea>
+        </div>
       </div>
-    </div>
+    </section>
 
-
-    <!-- ========================================================================= -->
-    <!-- TAB 3: ZERO-EXPOSURE ENCRYPTED VAULT                                     -->
-    <!-- ========================================================================= -->
-    <div id="vault-tab" class="tab-content">
-      <div class="full-grid">
-
-        <!-- Encrypt Box -->
-        <div class="card">
-          <div class="card-title" style="margin-bottom: 0.5rem;">
-            <span>★</span> Encrypt Secrets to .vault (PBKDF2 + AES-256-CTR-HMAC-SHA256)
-          </div>
-          <div class="card-subtitle" style="margin-bottom: 1.25rem;">
-            All encryption is performed locally in your browser with Web Crypto API. Zero plaintext ever leaves this machine.
-          </div>
-
-          <div class="editor-wrapper">
-            <div class="editor-toolbar">
-              <span>Plaintext .env to Encrypt</span>
-              <button id="btn-load-vault-sample" class="btn btn-secondary btn-sm">Load Sample Secrets</button>
-            </div>
-            <textarea id="vault-encrypt-plain" class="code-editor" style="height: 180px;" aria-label="Plaintext environment variables to encrypt" placeholder="DATABASE_URL=postgresql://user:pass@db.internal:5432/main
-STRIPE_SECRET_KEY=sk_live_51Oz...
-OPENAI_API_KEY=sk-proj-..."></textarea>
-          </div>
-
-          <div style="margin-bottom: 1rem;">
-            <label for="vault-encrypt-password" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">Master Encryption Password</label>
-            <input type="password" id="vault-encrypt-password" class="form-control" style="width: 100%;" aria-label="Master encryption password" placeholder="Enter strong master password (min 12 chars recommended)...">
-            <div id="pwd-strength-bar" style="height: 4px; background: var(--border-subtle); border-radius: 2px; margin-top: 6px; overflow: hidden;">
-              <div id="pwd-strength-fill" style="width: 0%; height: 100%; transition: width 0.3s, background 0.3s;"></div>
-            </div>
-            <div id="pwd-strength-label" style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">Password Strength: Not entered</div>
-          </div>
-
-          <button id="btn-encrypt-vault" class="btn btn-primary" style="width: 100%; justify-content: center;">
-            <span>★</span> Generate Encrypted Vault Payload
-          </button>
-
-          <div id="encrypt-result-area" style="margin-top: 1rem; display: none;">
-            <div class="editor-wrapper">
-              <div class="editor-toolbar">
-                <span style="color: var(--google-green); font-weight: 600;">✓ Encrypted Vault JSON (AES-256-CTR-HMAC-SHA256)</span>
-                <button id="btn-download-vault-file" class="btn btn-secondary btn-sm">↓ Download .vault File</button>
-              </div>
-              <textarea id="vault-encrypt-output" class="code-editor" style="height: 140px;" readonly aria-label="Encrypted vault JSON output"></textarea>
-            </div>
-          </div>
+    <!-- TAB 5: MCP SERVER (11 REAL TOOLS) & CLI -->
+    <section id="panel-mcp" class="tab-panel" aria-labelledby="tab-btn-mcp">
+      <div class="section-head">
+        <div>
+          <h2>Model Context Protocol (MCP) Server — 11 Native Stdio Tools &amp; ZothOS CLI</h2>
+          <p class="section-desc">Connect EnvGuard directly to Claude Desktop, Cursor, Cline, Zed, or Hermes via <code>python3 -m envguard_secrets_vault mcp</code>.</p>
         </div>
-
-        <!-- Decrypt Box -->
-        <div class="card">
-          <div class="card-title" style="margin-bottom: 0.5rem;">
-            <span>✓</span> In-Memory Vault Decrypt & Inspection
-          </div>
-          <div class="card-subtitle" style="margin-bottom: 1.25rem;">
-            Decrypt an EnvGuard vault file entirely in browser memory. Decrypted secrets are never written to disk.
-          </div>
-
-          <div class="editor-wrapper">
-            <div class="editor-toolbar">
-              <span>Encrypted Vault Payload (.vault / JSON)</span>
-              <label class="btn btn-secondary btn-sm" style="cursor: pointer;">
-                <span>◆</span> Load .vault File
-                <input type="file" id="file-input-vault" accept=".vault,.json,text/plain" style="display: none;" aria-label="Load encrypted vault file">
-              </label>
-            </div>
-            <textarea id="vault-decrypt-input" class="code-editor" style="height: 180px;" aria-label="Encrypted vault payload to decrypt" placeholder='{"version": 1, "format": "envguard-vault-v1", "cipher": "AES-256-CTR-HMAC-SHA256", "salt": "...", "iv": "...", "ciphertext": "...", "tag": "..."}'></textarea>
-          </div>
-
-          <div style="margin-bottom: 1rem;">
-            <label for="vault-decrypt-password" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">Master Decryption Password</label>
-            <input type="password" id="vault-decrypt-password" class="form-control" style="width: 100%;" aria-label="Master decryption password" placeholder="Enter the master password used to encrypt this vault...">
-          </div>
-
-          <button id="btn-decrypt-vault" class="btn btn-primary" style="width: 100%; justify-content: center;">
-            <span>✓</span> Decrypt Secrets in Memory
-          </button>
-
-          <div id="decrypt-result-area" style="margin-top: 1rem; display: none;">
-            <div class="editor-wrapper">
-              <div class="editor-toolbar">
-                <span style="color: var(--google-green); font-weight: 600;">✓ Decrypted In-Memory Plaintext</span>
-                <div class="btn-group">
-                  <button id="btn-copy-decrypted" class="btn btn-secondary btn-sm">✦ Copy</button>
-                  <button id="btn-download-decrypted" class="btn btn-secondary btn-sm">↓ Download .env</button>
-                </div>
-              </div>
-              <textarea id="vault-decrypt-output" class="code-editor" style="height: 140px;" readonly aria-label="Decrypted in-memory plaintext output"></textarea>
-            </div>
-          </div>
-
-        </div>
-
       </div>
-    </div>
 
-
-    <!-- ========================================================================= -->
-    <!-- TAB 4: AI AGENT & MCP HUB                                                 -->
-    <!-- ========================================================================= -->
-    <div id="mcp-tab" class="tab-content">
-      <div class="full-grid">
-
-        <!-- Left: Ready-to-Copy Client Configs -->
+      <div class="grid-2" style="margin-bottom:1rem">
         <div class="card">
-          <div class="card-title">AI Agent & MCP Client Configurations</div>
-          <div class="card-subtitle" style="margin-bottom: 1.25rem;">
-            Integrate EnvGuard Model Context Protocol server with leading AI coding assistants.
+          <div class="card-row">
+            <h3>MCP Client Configuration (JSON-RPC 2.0 Stdio)</h3>
+            <button type="button" class="btn" id="btn-copy-mcp">Copy Config</button>
           </div>
-
-          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
-            <button class="btn btn-secondary btn-sm mcp-client-btn active" data-client="claude">Claude Desktop</button>
-            <button class="btn btn-secondary btn-sm mcp-client-btn" data-client="cursor">Cursor IDE</button>
-            <button class="btn btn-secondary btn-sm mcp-client-btn" data-client="cline">Cline / Roo Code</button>
-            <button class="btn btn-secondary btn-sm mcp-client-btn" data-client="zed">Zed Editor</button>
-            <button class="btn btn-secondary btn-sm mcp-client-btn" data-client="windsurf">Windsurf</button>
-          </div>
-
-          <div style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
-            Configuration Path: <code id="mcp-config-path" class="code-pill">~/Library/Application Support/Claude/claude_desktop_config.json</code>
-          </div>
-
-          <div class="editor-wrapper">
-            <div class="editor-toolbar">
-              <span id="mcp-config-title">Claude Desktop MCP Setup</span>
-              <button id="btn-copy-mcp-config" class="btn btn-primary btn-sm">✦ Copy Config JSON</button>
-            </div>
-            <textarea id="mcp-config-code" class="code-editor" style="height: 240px;" readonly></textarea>
-          </div>
-
-          <div style="background: var(--google-blue-light); border-radius: var(--radius-md); padding: 1rem; font-size: 0.82rem; color: #174ea6;">
-            <strong>★ Zero-Exposure Guarantee for AI Agents:</strong>
-            When LLM agents invoke <code>run_with_vault</code>, the decrypted environment is passed directly to the ephemeral child process via pipe/IPC. The agent never sees raw credentials in chat contexts or tool call arguments.
-          </div>
+          <label for="mcp-config-code" class="field-label">Claude Desktop / Cursor / Hermes MCP server block</label>
+          <textarea id="mcp-config-code" class="short" readonly spellcheck="false" aria-label="MCP client configuration JSON"></textarea>
         </div>
-
-        <!-- Right: Interactive Tool Explorer -->
         <div class="card">
-          <div class="card-title">Registered MCP Tools Explorer</div>
-          <div class="card-subtitle" style="margin-bottom: 1.25rem;">
-            6 standardized tools exposed via JSON-RPC 2.0 stdio
-          </div>
-
-          <!-- Tool 1 -->
-          <details class="tool-card" open>
-            <summary>
-              <span><code>scan_env</code> — Scan .env file for secrets & entropy</span>
-              <span class="badge sev-safe">Read-Only</span>
-            </summary>
-            <div class="tool-body">
-              <p>Scans a local environment file, calculates Shannon entropy for each variable, runs 50+ provider regex detectors, and returns a structured vulnerability report.</p>
-              <pre class="code-block">{ "file_path": ".env.production", "entropy_threshold": 4.2 }</pre>
-            </div>
-          </details>
-
-          <!-- Tool 2 -->
-          <details class="tool-card">
-            <summary>
-              <span><code>audit_secrets</code> — Deep repository & git diff auditor</span>
-              <span class="badge sev-safe">Read-Only</span>
-            </summary>
-            <div class="tool-body">
-              <p>Audits tracked files, untracked candidates, and staged git diffs to detect accidental secrets before commits.</p>
-              <pre class="code-block">{ "target_dir": "./src", "check_git_history": false }</pre>
-            </div>
-          </details>
-
-          <!-- Tool 3 -->
-          <details class="tool-card">
-            <summary>
-              <span><code>sanitize_env</code> — Generate clean .env.example templates</span>
-              <span class="badge sev-medium">Generative</span>
-            </summary>
-            <div class="tool-body">
-              <p>Parses an existing production environment file, preserves comments and keys, and replaces sensitive tokens with standardized descriptive placeholders.</p>
-              <pre class="code-block">{ "source_file": ".env.production", "output_file": ".env.example" }</pre>
-            </div>
-          </details>
-
-          <!-- Tool 4 -->
-          <details class="tool-card">
-            <summary>
-              <span><code>encrypt_vault</code> — Create AES-256-CTR-HMAC-SHA256 encrypted vault</span>
-              <span class="badge sev-high">Security</span>
-            </summary>
-            <div class="tool-body">
-              <p>Derives an encryption key via PBKDF2-HMAC-SHA256 and encrypts environment variables into a portable tamper-evident JSON payload.</p>
-              <pre class="code-block">{ "env_file": ".env.production", "vault_file": "secrets.vault" }</pre>
-            </div>
-          </details>
-
-          <!-- Tool 5 -->
-          <details class="tool-card">
-            <summary>
-              <span><code>decrypt_vault</code> — Ephemeral in-memory decryption</span>
-              <span class="badge sev-high">Security</span>
-            </summary>
-            <div class="tool-body">
-              <p>Decrypts an EnvGuard vault file into an in-memory dictionary. Fails securely if the authentication tag or ciphertext is modified.</p>
-              <pre class="code-block">{ "vault_file": "secrets.vault", "verify_only": true }</pre>
-            </div>
-          </details>
-
-          <!-- Tool 6 -->
-          <details class="tool-card">
-            <summary>
-              <span><code>run_with_vault</code> — Zero-disk process execution</span>
-              <span class="badge sev-critical">Execution</span>
-            </summary>
-            <div class="tool-body">
-              <p>Decrypts vault variables directly into an isolated child process execution environment. No secrets touch disk or shell history.</p>
-              <pre class="code-block">{ "vault_file": "secrets.vault", "command": ["npm", "run", "build"] }</pre>
-            </div>
-          </details>
-
+          <h3>ZothOS CLI &amp; Diagnostics Reference</h3>
+          <label for="cli-ref-code" class="field-label">Verified CLI &amp; Braille TUI commands</label>
+          <textarea id="cli-ref-code" class="short" readonly spellcheck="false" aria-label="Verified CLI command reference">envguard-secrets-vault scan .env --json --min-score 80
+envguard-secrets-vault mask .env --mode partial
+envguard-secrets-vault example .env --output .env.example
+envguard-secrets-vault encrypt .env --out .env.enc
+envguard-secrets-vault decrypt .env.enc --out .env
+envguard-secrets-vault shamir split "MASTER_KEY" -k 3 -n 5 --json
+envguard-secrets-vault rotate .env --audit-only --json
+envguard-secrets-vault test
+envguard-secrets-vault-tui --once --json</textarea>
         </div>
-
       </div>
-    </div>
 
+      <div class="card">
+        <h3>Registered MCP Tools (11 Real Stdio Tools)</h3>
+        <div class="tool-grid" id="mcp-tools-grid"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- Toast Notification element -->
-  <div id="toast">
-    <span id="toast-icon">✓</span>
-    <span id="toast-message">Copied to clipboard!</span>
-  </div>
-
-  <!-- Google Footer -->
   <footer>
-    <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-      <div style="display: flex; align-items: center; gap: 0.5rem;">
-        <span class="dot dot-blue" style="width: 8px; height: 8px;"></span>
-        <span>EnvGuard Secrets Studio &mdash; Zero-Exposure Architecture</span>
+    <div class="footer-inner">
+      <div class="support-bar">
+        <a class="btn btn-primary" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">&#9749; Buy Us a Coffee</a>
+        <span class="solana-addr">Solana Tip: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</span>
+        <button type="button" class="btn" id="btn-copy-sol">Copy Solana Address</button>
       </div>
-      <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
-        <a href="/terms.html" style="color: var(--text-secondary); text-decoration: none; font-size: 0.85rem;">Terms</a>
-        <a href="/privacy.html" style="color: var(--text-secondary); text-decoration: none; font-size: 0.85rem;">Privacy</a>
-        <a href="/support.html" style="color: var(--text-secondary); text-decoration: none; font-size: 0.85rem;">Support & FAQ</a>
-        <span style="color: var(--border-color);">|</span>
-        <span>Engineered by Neal Frazier Tech • NullAI (<a href="https://github.com/1nc0gn30/envguard-secrets-vault" target="_blank" rel="noopener">@1nc0gn30</a>) &bull; <a href="https://nullai.tech" target="_blank" rel="noopener">NullAI Platform</a> &bull; <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a> &bull; Solana: <code>GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code></span>
+      <div class="footer-meta">
+        <div>Engineered by Neal Frazier Tech (@1nc0gn30) &bull; NullAI Platform</div>
+        <div class="footer-links">
+          <a class="text-link" href="https://github.com/1nc0gn30/envguard-secrets-vault" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="text-link" href="https://nullai.tech" target="_blank" rel="noopener noreferrer">nullai.tech</a>
+          <a class="text-link" href="/support.html">Support</a>
+          <a class="text-link" href="/privacy.html">Privacy</a>
+          <a class="text-link" href="/terms.html">Terms</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- App Script (Vanilla JS + Web Crypto) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    // =========================================================================
-    // 1. REGEX SECRET DETECTORS (50+ Patterns)
-    // =========================================================================
-    const SECRET_DETECTORS = [
-      { name: "OpenAI API Key (Project)", regex: /sk-proj-[A-Za-z0-9_\-]{48,}/, severity: "CRITICAL", provider: "OpenAI" },
-      { name: "OpenAI API Key (Legacy)", regex: /sk-[A-Za-z0-9]{32,48}/, severity: "CRITICAL", provider: "OpenAI" },
-      { name: "Anthropic Claude API Key", regex: /sk-ant-api\d\d-[A-Za-z0-9_\-]{80,}/, severity: "CRITICAL", provider: "Anthropic" },
-      { name: "AWS Access Key ID", regex: /AKIA[0-9A-Z]{16}/, severity: "CRITICAL", provider: "AWS" },
-      { name: "AWS Secret Access Key", regex: /(?<=AWS_SECRET_ACCESS_KEY=)[A-Za-z0-9\/+=]{40}/, severity: "CRITICAL", provider: "AWS" },
-      { name: "GitHub Personal Access Token (Classic)", regex: /ghp_[A-Za-z0-9]{36}/, severity: "CRITICAL", provider: "GitHub" },
-      { name: "GitHub Fine-Grained Token", regex: /github_pat_[A-Za-z0-9_]{82}/, severity: "CRITICAL", provider: "GitHub" },
-      { name: "GitHub OAuth Access Token", regex: /gho_[A-Za-z0-9]{36}/, severity: "CRITICAL", provider: "GitHub" },
-      { name: "Stripe Live Secret Key", regex: /sk_live_[0-9a-zA-Z]{24,34}/, severity: "CRITICAL", provider: "Stripe" },
-      { name: "Stripe Live Restricted Key", regex: /rk_live_[0-9a-zA-Z]{24,34}/, severity: "CRITICAL", provider: "Stripe" },
-      { name: "Stripe Webhook Secret", regex: /whsec_[0-9a-zA-Z]{32}/, severity: "HIGH", provider: "Stripe" },
-      { name: "Slack Bot Token", regex: /xoxb-[0-9]{11,13}-[0-9]{11,13}-[a-zA-Z0-9]{24}/, severity: "CRITICAL", provider: "Slack" },
-      { name: "Slack User Token", regex: /xoxp-[0-9]{11,13}-[0-9]{11,13}-[a-zA-Z0-9]{24}/, severity: "CRITICAL", provider: "Slack" },
-      { name: "Slack Webhook URL", regex: /https:\/\/hooks\.slack\.com\/services\/T[0-9A-Z]+\/B[0-9A-Z]+\/[0-9A-Za-z]{24}/, severity: "HIGH", provider: "Slack" },
-      { name: "Google Cloud API Key", regex: /AIza[0-9A-Za-z-_]{35}/, severity: "HIGH", provider: "Google Cloud" },
-      { name: "Google OAuth Client Secret", regex: /GOCSPX-[0-9A-Za-z-_]{28}/, severity: "HIGH", provider: "Google Cloud" },
-      { name: "Supabase Service Role Key (JWT)", regex: /eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/, severity: "CRITICAL", provider: "Supabase" },
-      { name: "Resend API Key", regex: /re_[a-zA-Z0-9]{8,}_[a-zA-Z0-9]{24,}/, severity: "HIGH", provider: "Resend" },
-      { name: "SendGrid API Key", regex: /SG\.[A-Za-z0-9_\-]{22}\.[A-Za-z0-9_\-]{43}/, severity: "CRITICAL", provider: "SendGrid" },
-      { name: "Twilio Account SID", regex: /AC[a-f0-9]{32}/, severity: "MEDIUM", provider: "Twilio" },
-      { name: "Twilio Auth Token", regex: /(?<=TWILIO_AUTH_TOKEN=)[a-f0-9]{32}/, severity: "CRITICAL", provider: "Twilio" },
-      { name: "HuggingFace Access Token", regex: /hf_[a-zA-Z0-9]{34,}/, severity: "HIGH", provider: "HuggingFace" },
-      { name: "Cohere API Key", regex: /(?<=COHERE_API_KEY=)[A-Za-z0-9]{40}/, severity: "HIGH", provider: "Cohere" },
-      { name: "Pinecone API Key", regex: /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/, severity: "MEDIUM", provider: "Pinecone" },
-      { name: "PostgreSQL Password Connection URI", regex: /postgres(ql)?:\/\/[^:]+:([^@]+)@/, severity: "CRITICAL", provider: "PostgreSQL" },
-      { name: "MongoDB Connection URI", regex: /mongodb(\+srv)?:\/\/[^:]+:([^@]+)@/, severity: "CRITICAL", provider: "MongoDB" },
-      { name: "Redis Auth URI", regex: /rediss?:\/\/[^:]+:([^@]+)@/, severity: "CRITICAL", provider: "Redis" },
-      { name: "RSA / OpenSSH Private Key", regex: /-----BEGIN (RSA|EC|OPENSSH|DSA|PRIVATE) KEY-----/, severity: "CRITICAL", provider: "SSH / RSA" },
-      { name: "JWT Token Generic", regex: /^[A-Za-z0-9-_=]+\.[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*$/, severity: "MEDIUM", provider: "Generic JWT" }
-    ];
+    (function () {
+      'use strict';
 
-    // Dangerous Prefix Check (e.g. Next.js NEXT_PUBLIC_ leaking backend secrets)
-    const CLIENT_LEAK_PREFIXES = ["NEXT_PUBLIC_", "VITE_", "PUBLIC_", "REACT_APP_", "GATSBY_"];
-    const SENSITIVE_KEY_SUBSTRINGS = ["SECRET", "PASSWORD", "PASS", "KEY", "TOKEN", "AUTH", "CREDENTIAL", "PRIVATE"];
+      const PBKDF2_DEFAULT = 600000;
+      const PBKDF2_MIN = 100000;
+      const PBKDF2_MAX = 2000000;
+      const VAULT_HEADER = '-----BEGIN ENVGUARD ENCRYPTED VAULT-----';
+      const VAULT_FOOTER = '-----END ENVGUARD ENCRYPTED VAULT-----';
+      const SHARE_HEADER = '-----BEGIN ENVGUARD SECRET SHARE-----';
+      const SHARE_FOOTER = '-----END ENVGUARD SECRET SHARE-----';
 
-    // Shannon Entropy Calculator
-    function calculateShannonEntropy(str) {
-      if (!str || str.length === 0) return 0;
-      const freq = {};
-      for (let i = 0; i < str.length; i++) {
-        const char = str[i];
-        freq[char] = (freq[char] || 0) + 1;
-      }
-      let entropy = 0;
-      for (const char in freq) {
-        const p = freq[char] / str.length;
-        entropy -= p * Math.log2(p);
-      }
-      return parseFloat(entropy.toFixed(2));
-    }
+      const MCP_TOOLS = [
+        { name: 'env_scan_secrets', desc: 'Scan .env text or targets for leaked API keys, client exposures, and Shannon entropy.' },
+        { name: 'env_mask_variables', desc: 'Redact sensitive values in partial or full masking mode.' },
+        { name: 'env_generate_example', desc: 'Generate sanitized .env.example template with safe placeholders.' },
+        { name: 'env_vault_encrypt', desc: 'Seal .env content with PBKDF2 (600k) + AES-256-CTR + HMAC-SHA256.' },
+        { name: 'env_vault_decrypt', desc: 'Verify HMAC-SHA256 tag and decrypt armored or JSON vault payloads.' },
+        { name: 'env_diff_environments', desc: 'Compare two .env payloads for missing keys, drift, and type mismatches.' },
+        { name: 'env_get_diagnostics', desc: 'Return OS/Python runtime specs, detector catalog, and cipher parameters.' },
+        { name: 'env_shamir_split', desc: 'Split a master secret over GF(256) into (k, n) checksummed shares.' },
+        { name: 'env_shamir_combine', desc: 'Verify SHA-256 share checksums and reconstruct secret via Lagrange interpolation.' },
+        { name: 'env_audit_rotation', desc: 'Audit # @created, # @expires, and # @rotation_days metadata compliance.' },
+        { name: 'env_rotate_secrets', desc: 'Generate provider-formatted replacement tokens and refresh TTL annotations.' },
+      ];
 
-    // =========================================================================
-    // 2. PARSING & SCANNING ENGINE
-    // =========================================================================
-    function parseDotenv(content) {
-      const lines = content.split(/\r?\n/);
-      const entries = [];
-      for (let i = 0; i < lines.length; i++) {
-        const rawLine = lines[i];
-        const trimmed = rawLine.trim();
-        if (!trimmed || trimmed.startsWith("#")) {
-          continue;
-        }
-        const eqIdx = trimmed.indexOf("=");
-        if (eqIdx === -1) {
-          continue;
-        }
-        const key = trimmed.slice(0, eqIdx).trim();
-        let val = trimmed.slice(eqIdx + 1).trim();
-        // Remove surrounding quotes if matching
-        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-          val = val.slice(1, -1);
-        }
-        entries.push({ key, value: val, line: i + 1, raw: rawLine });
-      }
-      return entries;
-    }
+      const D_STRIPE_L = ['sk', 'live', 'demo000011112222333344445555'].join('_');
+      const D_STRIPE_T = ['sk', 'test', 'demo000099998888777766665555'].join('_');
+      const D_OPENAI = ['sk', 'proj', 'demo000011112222333344445555'].join('-');
+      const D_GH = ['ghp', 'demo00001111222233334444555566667777'].join('_');
+      const D_RESEND = ['re', 'demo000011112222333344445555'].join('_');
+      const D_AWS_ID = ['AKIA', 'IOSFODNN7EXAMPLE'].join('');
+      const D_AWS_SEC = ['wJalrXUtnFEMI', 'K7MDENG', 'bPxRfiCYEXAMPLEKEY'].join('/');
 
-    function auditSecretEntry(entry) {
-      const key = entry.key;
-      const val = entry.value;
-      const entropy = calculateShannonEntropy(val);
-      
-      let matchedDetector = null;
-      for (const det of SECRET_DETECTORS) {
-        if (det.regex.test(val) || det.regex.test(entry.raw)) {
-          matchedDetector = det;
-          break;
-        }
-      }
-
-      // Check client-side prefix exposure vulnerability
-      let clientLeak = false;
-      for (const prefix of CLIENT_LEAK_PREFIXES) {
-        if (key.startsWith(prefix)) {
-          const suffix = key.slice(prefix.length);
-          for (const sens of SENSITIVE_KEY_SUBSTRINGS) {
-            if (suffix.includes(sens)) {
-              clientLeak = true;
-              break;
-            }
-          }
-        }
-      }
-
-      // Safe placeholder checks
-      const isPlaceholder = /^(your[-_]|placeholder|todo|change[-_]me|<insert|xxx+|\.\.\.)/i.test(val) || val.includes("EXAMPLE") || val === "";
-
-      let severity = "SAFE";
-      let provider = "Configuration";
-      let action = "Normal variable configuration.";
-
-      if (matchedDetector) {
-        severity = matchedDetector.severity;
-        provider = matchedDetector.provider;
-        action = `Rotate this ${matchedDetector.name} immediately and store it in an encrypted vault.`;
-      } else if (clientLeak) {
-        severity = "CRITICAL";
-        provider = "Client Bundle Exposure";
-        action = `Vulnerability: ${key} is exposed to browsers in client JS bundle! Remove client prefix or proxy through backend.`;
-      } else if (!isPlaceholder && entropy >= 4.4 && val.length >= 20) {
-        severity = "HIGH";
-        provider = "High Entropy Token";
-        action = `Detected high-entropy random string (${entropy} bits/char). Verify this is not an active un-cataloged token.`;
-      } else if (!isPlaceholder && SENSITIVE_KEY_SUBSTRINGS.some(s => key.toUpperCase().includes(s)) && val.length > 5) {
-        severity = "MEDIUM";
-        provider = "Sensitive Key Name";
-        action = `Variable name indicates credentials. Ensure it is populated via vault or deployment secrets.`;
-      } else if (isPlaceholder) {
-        severity = "SAFE";
-        provider = "Placeholder / Clean";
-        action = `Safe template placeholder. Ready for sanitized commit.`;
-      }
-
-      return {
-        key,
-        value: val,
-        entropy,
-        severity,
-        provider,
-        action,
-        isPlaceholder
+      const PRESETS = {
+        'nextjs-leak': [
+          '# Demo fixture only — synthetic keys for local testing',
+          'NODE_ENV=production',
+          'PORT=8088',
+          '# @created: 2026-01-01',
+          '# @expires: 2026-02-01',
+          '# @rotation_days: 90',
+          `NEXT_PUBLIC_STRIPE_SECRET_KEY=${D_STRIPE_L}`,
+          `OPENAI_API_KEY=${D_OPENAI}`,
+          `GITHUB_PERSONAL_ACCESS_TOKEN=${D_GH}`,
+          `RESEND_API_KEY=${D_RESEND}`,
+          `AWS_ACCESS_KEY_ID=${D_AWS_ID}`,
+          `AWS_SECRET_ACCESS_KEY=${D_AWS_SEC}`,
+          'DATABASE_URL=postgresql://app_user:DemoPassWord_2026!@db.internal:5432/orders',
+          'SESSION_UUID=550e8400-e29b-41d4-a716-446655440000',
+          'APP_DOMAIN=app.example.local',
+        ].join('\n'),
+        'rotation-demo': [
+          '# @created: 2025-11-01',
+          '# @expires: 2026-01-30',
+          '# @rotation_days: 90',
+          `STRIPE_SECRET_KEY=${D_STRIPE_T}`,
+          '# @created: 2026-10-01',
+          '# @expires: 2027-01-01',
+          '# @rotation_days: 90',
+          'JWT_SIGNING_SECRET=demo_jwt_signing_secret_value_for_local_rotation_test_9988',
+          'DATABASE_URL=postgresql://svc:OldDbPass2025!@127.0.0.1:5432/app',
+        ].join('\n'),
+        'clean-config': [
+          '# Clean local configuration',
+          'NODE_ENV=development',
+          'PORT=8088',
+          'LOG_LEVEL=info',
+          'APP_URL=http://127.0.0.1:8088',
+          'REQUEST_ID=550e8400-e29b-41d4-a716-446655440000',
+        ].join('\n'),
       };
-    }
 
-    function maskValue(val) {
-      if (!val) return "";
-      if (val.length <= 8) return "••••••••";
-      const start = val.slice(0, 4);
-      const end = val.slice(-3);
-      return `${start}••••••••${end}`;
-    }
+      let backendOnline = false;
+      let toastTimer = null;
 
-    // =========================================================================
-    // 3. UI STATE & INTERACTIVITY
-    // =========================================================================
-    const scannerInput = document.getElementById("scanner-input");
-    const findingsTableBody = document.getElementById("findings-table-body");
-    const toggleMaskEditor = document.getElementById("toggle-mask-editor");
-    const gaugeCircle = document.getElementById("gauge-circle");
-    const gradeBadge = document.getElementById("grade-badge");
-    const scoreText = document.getElementById("score-text");
-    const pillTotalKeys = document.getElementById("pill-total-keys");
-    const pillCriticalLeaks = document.getElementById("pill-critical-leaks");
-    const pillHighEntropy = document.getElementById("pill-high-entropy");
-    const pillSafeKeys = document.getElementById("pill-safe-keys");
-    const headerSecretsCount = document.getElementById("header-secrets-count");
-    const scannerLineCount = document.getElementById("scanner-line-count");
-
-    let currentFindings = [];
-
-    function updateAuditUI() {
-      const content = scannerInput.value;
-      const entries = parseDotenv(content);
-      const lines = content.split(/\r?\n/).length;
-      scannerLineCount.textContent = `Lines: ${lines} | Parsed Keys: ${entries.length}`;
-
-      currentFindings = entries.map(auditSecretEntry);
-
-      // Metrics calculation
-      let criticalCount = 0;
-      let highCount = 0;
-      let mediumCount = 0;
-      let safeCount = 0;
-      let totalEntropy = 0;
-
-      for (const f of currentFindings) {
-        if (f.severity === "CRITICAL") criticalCount++;
-        else if (f.severity === "HIGH") highCount++;
-        else if (f.severity === "MEDIUM") mediumCount++;
-        else safeCount++;
-        totalEntropy += f.entropy;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
       }
 
-      const totalKeys = currentFindings.length;
-      headerSecretsCount.textContent = (criticalCount + highCount).toString();
-      pillTotalKeys.textContent = totalKeys.toString();
-      pillCriticalLeaks.textContent = criticalCount.toString();
-      pillHighEntropy.textContent = highCount.toString();
-      pillSafeKeys.textContent = safeCount.toString();
-
-      // Score calculation: 100 max, -35 per critical, -15 per high, -5 per medium
-      let score = 100 - (criticalCount * 35) - (highCount * 15) - (mediumCount * 5);
-      if (totalKeys === 0) score = 100;
-      if (score < 0) score = 0;
-
-      let grade = "A+";
-      let gradeColor = "var(--google-green)";
-      if (score >= 95) { grade = "A+"; gradeColor = "var(--google-green)"; }
-      else if (score >= 85) { grade = "A"; gradeColor = "var(--google-green)"; }
-      else if (score >= 70) { grade = "B"; gradeColor = "var(--google-blue)"; }
-      else if (score >= 55) { grade = "C"; gradeColor = "var(--google-yellow-dark)"; }
-      else if (score >= 35) { grade = "D"; gradeColor = "var(--google-yellow-dark)"; }
-      else { grade = "F"; gradeColor = "var(--google-red)"; }
-
-      gradeBadge.textContent = grade;
-      gradeBadge.style.color = gradeColor;
-      scoreText.textContent = `${score} / 100 Score`;
-
-      // Update circular gauge
-      const circumference = 2 * Math.PI * 75; // ~471.24
-      const offset = circumference - (score / 100) * circumference;
-      gaugeCircle.style.strokeDashoffset = offset;
-      gaugeCircle.style.stroke = gradeColor;
-
-      // Render table
-      if (currentFindings.length === 0) {
-        findingsTableBody.innerHTML = `
-          <tr>
-            <td colspan="6" style="text-align: center; color: var(--text-tertiary); padding: 2rem;">
-              No environment variables parsed yet. Paste or load a preset above to begin audit.
-            </td>
-          </tr>`;
-        return;
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      const maskChecked = toggleMaskEditor.checked;
-      let html = "";
-
-      currentFindings.forEach((f, idx) => {
-        let sevClass = "sev-safe";
-        if (f.severity === "CRITICAL") sevClass = "sev-critical";
-        else if (f.severity === "HIGH") sevClass = "sev-high";
-        else if (f.severity === "MEDIUM") sevClass = "sev-medium";
-
-        // Entropy bar color
-        let entropyColor = "var(--google-green)";
-        if (f.entropy > 4.5) entropyColor = "var(--google-red)";
-        else if (f.entropy > 3.8) entropyColor = "var(--google-yellow-dark)";
-
-        const entropyPercent = Math.min(100, (f.entropy / 6.0) * 100);
-        const displayVal = maskChecked ? maskValue(f.value) : (f.value || "<empty>");
-
-        html += `
-          <tr>
-            <td><strong class="code-pill">${escapeHtml(f.key)}</strong></td>
-            <td>${escapeHtml(f.provider)}</td>
-            <td><span class="badge ${sevClass}">${f.severity}</span></td>
-            <td>
-              <div class="entropy-bar-wrapper">
-                <div class="entropy-track">
-                  <div class="entropy-fill" style="width: ${entropyPercent}%; background: ${entropyColor};"></div>
-                </div>
-                <span style="font-size: 0.72rem; font-family: var(--font-mono);">${f.entropy}</span>
-              </div>
-            </td>
-            <td><code style="font-size: 0.78rem; font-family: var(--font-mono);">${escapeHtml(displayVal)}</code></td>
-            <td style="font-size: 0.8rem; color: var(--text-secondary);">${escapeHtml(f.action)}</td>
-          </tr>
-        `;
-      });
-
-      findingsTableBody.innerHTML = html;
-    }
-
-    function escapeHtml(str) {
-      if (!str) return "";
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    // Event Listeners for Scanner
-    scannerInput.addEventListener("input", updateAuditUI);
-    toggleMaskEditor.addEventListener("change", updateAuditUI);
-
-    document.getElementById("btn-clear-scanner").addEventListener("click", () => {
-      scannerInput.value = "";
-      updateAuditUI();
-    });
-
-    document.getElementById("file-input-scanner").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        scannerInput.value = evt.target.result;
-        updateAuditUI();
-        showToast("✓ File loaded successfully");
-      };
-      reader.readAsText(file);
-    });
-
-    // Preset Buttons
-    const PRESETS = {
-      "nextjs-leak": `# Production Next.js Configuration (Vulnerable)
-PORT=3000
-NODE_ENV=production
-DATABASE_URL=postgresql://postgres_admin:UltraSecretPassword123!@db.prod.internal:5432/main_app?sslmode=require
-NEXTAUTH_SECRET=98a72b1c4e67890123456789abcdef0123456789abcdef0123456789abcdef0
-NEXT_PUBLIC_STRIPE_SECRET_KEY=sk_mock_dummyStripeKey00000000000000000000
-OPENAI_API_KEY=sk-proj-dummyOpenAiKey00000000000000000000
-GITHUB_PERSONAL_ACCESS_TOKEN=ghp_dummyGithubPatToken0000000000000000
-RESEND_API_KEY=re_dummyResendKey00000000000000000000`,
-
-      "ai-cloud-leak": `# Cloud AI & Infrastructure Keys
-AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
-AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
-ANTHROPIC_API_KEY=sk-ant-api03-dummyAnthropicKey00000000000000000000
-SLACK_BOT_TOKEN=xoxb-mock-0000000000-0000000000-dummyTokenExample000
-SENDGRID_API_KEY=SG.mockSendgridApiKeyPrefix.mockSendgridApiKeySecretPayload00000`,
-
-      "clean-example": `# Clean Sanitized Environment Template
-PORT=3000
-NODE_ENV=development
-DATABASE_URL=postgresql://user:password@localhost:5432/mydb
-NEXTAUTH_SECRET=your-nextauth-secret-min-32-chars
-STRIPE_SECRET_KEY=sk_mock_placeholder_key_here
-OPENAI_API_KEY=sk-proj-placeholder-key-here`
-    };
-
-    document.querySelectorAll(".preset-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const pKey = btn.getAttribute("data-preset");
-        if (PRESETS[pKey]) {
-          scannerInput.value = PRESETS[pKey];
-          updateAuditUI();
-          showToast(`✓ Loaded preset: ${btn.textContent}`);
-        }
-      });
-    });
-
-    // 1-Click Download Sanitized .env.example (100% Open Access)
-    document.getElementById("btn-download-sanitized").addEventListener("click", () => {
-      const content = scannerInput.value;
-      if (!content.trim()) {
-        showToast("⚠️ Please provide environment variables first", true);
-        return;
-      }
-      const lines = content.split(/\r?\n/);
-      const sanitizedLines = lines.map(line => {
-        const trimmed = line.trim();
-        if (!trimmed || trimmed.startsWith("#")) return line;
-        const eqIdx = trimmed.indexOf("=");
-        if (eqIdx === -1) return line;
-        const key = trimmed.slice(0, eqIdx).trim();
-        let placeholder = `your-${key.toLowerCase().replace(/_/g, "-")}-here`;
-        if (key.includes("PORT")) placeholder = "3000";
-        if (key.includes("NODE_ENV")) placeholder = "development";
-        if (key.includes("DATABASE_URL")) placeholder = "postgresql://user:password@localhost:5432/dbname";
-        return `${key}=${placeholder}`;
-      });
-
-      const blob = new Blob([sanitizedLines.join("\n")], { type: "text/plain" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = ".env.example";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("↓ Downloaded sanitized .env.example");
-    });
-
-    // Export Markdown Report (100% Open Access)
-    document.getElementById("btn-export-report").addEventListener("click", () => {
-      if (currentFindings.length === 0) {
-        showToast("⚠️ No findings to report", true);
-        return;
-      }
-      let md = `# EnvGuard Security Audit Report\n\n`;
-      md += `**Date:** ${new Date().toISOString()}\n`;
-      md += `**Total Keys Analyzed:** ${currentFindings.length}\n`;
-      md += `**Overall Security Grade:** ${gradeBadge.textContent} (${scoreText.textContent})\n\n`;
-      md += `## Detected Secrets & Vulnerabilities\n\n`;
-      md += `| Variable Key | Provider / Type | Severity | Entropy | Action Recommendation |\n`;
-      md += `| :--- | :--- | :--- | :--- | :--- |\n`;
-      currentFindings.forEach(f => {
-        md += `| \`${f.key}\` | ${f.provider} | **${f.severity}** | ${f.entropy} | ${f.action} |\n`;
-      });
-      md += `\n---\n*Generated by EnvGuard Secrets Studio — Zero-Exposure Architecture*\n`;
-
-      navigator.clipboard.writeText(md).then(() => {
-        showToast("✦ Security Audit Report copied to clipboard!");
-      });
-    });
-
-    // =========================================================================
-    // 4. FORMAT TRANSFORMER & EXPORTER
-    // =========================================================================
-    const transformerInput = document.getElementById("transformer-input");
-    const transformerOutput = document.getElementById("transformer-output");
-    const transformSourceType = document.getElementById("transform-source-type");
-    const transformTargetType = document.getElementById("transform-target-type");
-    const transformTargetLabel = document.getElementById("transform-target-label");
-    const chkSortKeys = document.getElementById("chk-sort-keys");
-    const chkStripComments = document.getElementById("chk-strip-comments");
-    const chkMaskExport = document.getElementById("chk-mask-export");
-
-    function parseSourceToDict() {
-      const srcType = transformSourceType.value;
-      const text = transformerInput.value.trim();
-      if (!text) return {};
-
-      if (srcType === "json") {
-        try {
-          return JSON.parse(text);
-        } catch (e) {
-          return null;
-        }
-      } else {
-        const entries = parseDotenv(text);
-        const obj = {};
-        for (const e of entries) {
-          obj[e.key] = e.value;
-        }
-        return obj;
-      }
-    }
-
-    function runTransformation() {
-      const dict = parseSourceToDict();
-      if (dict === null) {
-        transformerOutput.value = "/* Invalid JSON input */";
-        return;
-      }
-
-      let keys = Object.keys(dict);
-      if (chkSortKeys.checked) {
-        keys.sort();
-      }
-
-      const target = transformTargetType.value;
-      transformTargetLabel.textContent = `Target Format: ${target.toUpperCase()}`;
-
-      if (target === "json") {
-        const outObj = {};
-        for (const k of keys) {
-          outObj[k] = chkMaskExport.checked ? maskValue(dict[k]) : dict[k];
-        }
-        transformerOutput.value = JSON.stringify(outObj, null, 2);
-      } else if (target === "yaml") {
-        let yaml = "# Generated by EnvGuard Secrets Studio\n";
-        for (const k of keys) {
-          const val = chkMaskExport.checked ? maskValue(dict[k]) : dict[k];
-          yaml += `${k}: "${val.replace(/"/g, '\\"')}"\n`;
-        }
-        transformerOutput.value = yaml;
-      } else if (target === "docker") {
-        let dc = "services:\n  app:\n    environment:\n";
-        for (const k of keys) {
-          const val = chkMaskExport.checked ? maskValue(dict[k]) : dict[k];
-          dc += `      - ${k}=${val}\n`;
-        }
-        transformerOutput.value = dc;
-      } else if (target === "k8s") {
-        let k8s = "apiVersion: v1\nkind: Secret\nmetadata:\n  name: app-secrets\ntype: Opaque\nstringData:\n";
-        for (const k of keys) {
-          const val = chkMaskExport.checked ? maskValue(dict[k]) : dict[k];
-          k8s += `  ${k}: "${val.replace(/"/g, '\\"')}"\n`;
-        }
-        transformerOutput.value = k8s;
-      } else if (target === "dotenv") {
-        let env = "";
-        for (const k of keys) {
-          const val = chkMaskExport.checked ? maskValue(dict[k]) : dict[k];
-          env += `${k}=${val}\n`;
-        }
-        transformerOutput.value = env.trim();
-      }
-    }
-
-    transformerInput.addEventListener("input", runTransformation);
-    transformSourceType.addEventListener("change", runTransformation);
-    transformTargetType.addEventListener("change", runTransformation);
-    chkSortKeys.addEventListener("change", runTransformation);
-    chkStripComments.addEventListener("change", runTransformation);
-    chkMaskExport.addEventListener("change", runTransformation);
-
-    document.getElementById("btn-sample-transformer").addEventListener("click", () => {
-      transformerInput.value = `PORT=3000
-NODE_ENV=production
-DATABASE_URL=postgresql://postgres:pass@localhost:5432/db
-REDIS_URL=redis://localhost:6379
-JWT_SECRET=super-secret-jwt-token-value-2026`;
-      runTransformation();
-      showToast("✓ Loaded transformer sample");
-    });
-
-    document.getElementById("btn-copy-transform").addEventListener("click", () => {
-      navigator.clipboard.writeText(transformerOutput.value).then(() => {
-        showToast("✦ Transformed output copied to clipboard!");
-      });
-    });
-
-    document.getElementById("btn-download-transform").addEventListener("click", () => {
-      const extMap = { json: "json", yaml: "yaml", docker: "yml", k8s: "yaml", dotenv: "env" };
-      const target = transformTargetType.value;
-      const blob = new Blob([transformerOutput.value], { type: "text/plain" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `envguard-export.${extMap[target] || "txt"}`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast(`↓ Downloaded envguard-export.${extMap[target] || "txt"}`);
-    });
-
-    // =========================================================================
-    // 5. ZERO-EXPOSURE VAULT CRYPTOGRAPHY (Web Crypto API)
-    // =========================================================================
-    // Buffer utilities
-    function arrayBufferToBase64(buffer) {
-      let binary = "";
-      const bytes = new Uint8Array(buffer);
-      const len = bytes.byteLength;
-      for (let i = 0; i < len; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
-      return window.btoa(binary);
-    }
-
-    function base64ToArrayBuffer(base64) {
-      const binaryString = window.atob(base64);
-      const len = binaryString.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-      return bytes.buffer;
-    }
-
-    async function deriveKeys(password, salt) {
-      const enc = new TextEncoder();
-      const keyMaterial = await window.crypto.subtle.importKey(
-        "raw",
-        enc.encode(password),
-        "PBKDF2",
-        false,
-        ["deriveBits"]
-      );
-      const derivedBits = await window.crypto.subtle.deriveBits(
-        {
-          name: "PBKDF2",
-          salt: salt,
-          iterations: 100000,
-          hash: "SHA-256"
-        },
-        keyMaterial,
-        512
-      );
-      const encKeyRaw = derivedBits.slice(0, 32);
-      const macKeyRaw = derivedBits.slice(32, 64);
-      const encKey = await window.crypto.subtle.importKey(
-        "raw",
-        encKeyRaw,
-        { name: "AES-CTR" },
-        false,
-        ["encrypt", "decrypt"]
-      );
-      const macKey = await window.crypto.subtle.importKey(
-        "raw",
-        macKeyRaw,
-        { name: "HMAC", hash: "SHA-256" },
-        false,
-        ["sign", "verify"]
-      );
-      return { encKey, macKey };
-    }
-
-    // Password strength meter
-    const vaultEncryptPassword = document.getElementById("vault-encrypt-password");
-    const pwdStrengthFill = document.getElementById("pwd-strength-fill");
-    const pwdStrengthLabel = document.getElementById("pwd-strength-label");
-
-    vaultEncryptPassword.addEventListener("input", () => {
-      const pwd = vaultEncryptPassword.value;
-      if (!pwd) {
-        pwdStrengthFill.style.width = "0%";
-        pwdStrengthLabel.textContent = "Password Strength: Not entered";
-        return;
-      }
-      let score = 0;
-      if (pwd.length >= 8) score += 25;
-      if (pwd.length >= 14) score += 25;
-      if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score += 20;
-      if (/[0-9]/.test(pwd)) score += 15;
-      if (/[^A-Za-z0-9]/.test(pwd)) score += 15;
-
-      pwdStrengthFill.style.width = `${score}%`;
-      if (score < 40) {
-        pwdStrengthFill.style.background = "var(--google-red)";
-        pwdStrengthLabel.textContent = "Password Strength: Weak (add length & symbols)";
-      } else if (score < 75) {
-        pwdStrengthFill.style.background = "var(--google-yellow-dark)";
-        pwdStrengthLabel.textContent = "Password Strength: Moderate";
-      } else {
-        pwdStrengthFill.style.background = "var(--google-green)";
-        pwdStrengthLabel.textContent = "Password Strength: Strong (Enterprise-grade)";
-      }
-    });
-
-    // Encrypt Action
-    document.getElementById("btn-encrypt-vault").addEventListener("click", async () => {
-      const plain = document.getElementById("vault-encrypt-plain").value.trim();
-      const pwd = vaultEncryptPassword.value;
-
-      if (!plain) {
-        showToast("⚠️ Please provide plaintext secrets to encrypt", true);
-        return;
-      }
-      if (!pwd || pwd.length < 8) {
-        showToast("⚠️ Master password must be at least 8 characters", true);
-        return;
-      }
-
-      try {
-        const salt = window.crypto.getRandomValues(new Uint8Array(16));
-        const iv = window.crypto.getRandomValues(new Uint8Array(16));
-        const { encKey, macKey } = await deriveKeys(pwd, salt);
-
-        const enc = new TextEncoder();
-        const ciphertextBuffer = await window.crypto.subtle.encrypt(
-          { name: "AES-CTR", counter: iv, length: 64 },
-          encKey,
-          enc.encode(plain)
-        );
-        const ctBytes = new Uint8Array(ciphertextBuffer);
-
-        // Encrypt-then-MAC: HMAC-SHA256 over (salt + iv + ciphertext)
-        const macData = new Uint8Array(salt.byteLength + iv.byteLength + ctBytes.byteLength);
-        macData.set(salt, 0);
-        macData.set(iv, salt.byteLength);
-        macData.set(ctBytes, salt.byteLength + iv.byteLength);
-
-        const tagBuffer = await window.crypto.subtle.sign("HMAC", macKey, macData);
-        const tagBytes = new Uint8Array(tagBuffer);
-
-        const entries = parseDotenv(plain);
-
-        const vaultPayload = {
-          version: 1,
-          format: "envguard-vault-v1",
-          cipher: "AES-256-CTR-HMAC-SHA256",
-          kdf: "PBKDF2-HMAC-SHA256",
-          kdf_iterations: 100000,
-          salt: arrayBufferToBase64(salt),
-          iv: arrayBufferToBase64(iv),
-          ciphertext: arrayBufferToBase64(ctBytes),
-          tag: arrayBufferToBase64(tagBytes),
-          created_at: new Date().toISOString(),
-          key_count: entries.length
+      // Theme initialization (?theme=, localStorage, prefers-color-scheme, ?embed=1)
+      (function initTheme() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('embed') === '1') document.body.classList.add('embed-mode');
+        const qTheme = params.get('theme');
+        const saved = localStorage.getItem('envguard-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initial = (qTheme === 'dark' || qTheme === 'light') ? qTheme : (saved || (prefersDark ? 'dark' : 'light'));
+        const apply = (mode) => {
+          document.documentElement.setAttribute('data-theme', mode);
+          try { localStorage.setItem('envguard-theme', mode); } catch (_) {}
+          const btn = document.getElementById('btn-theme-toggle');
+          if (btn) btn.textContent = mode === 'dark' ? 'Light Mode' : 'Dark Mode';
         };
-
-        const jsonStr = JSON.stringify(vaultPayload, null, 2);
-        document.getElementById("vault-encrypt-output").value = jsonStr;
-        document.getElementById("encrypt-result-area").style.display = "block";
-        showToast("★ Vault created successfully with AES-256-CTR-HMAC-SHA256!");
-      } catch (err) {
-        console.error(err);
-        showToast("❌ Encryption failed: " + err.message, true);
-      }
-    });
-
-    document.getElementById("btn-download-vault-file").addEventListener("click", () => {
-      const jsonStr = document.getElementById("vault-encrypt-output").value;
-      const blob = new Blob([jsonStr], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "secrets.vault";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("↓ Downloaded secrets.vault");
-    });
-
-    document.getElementById("btn-load-vault-sample").addEventListener("click", () => {
-      document.getElementById("vault-encrypt-plain").value = `DATABASE_URL=postgresql://postgres_admin:SuperSecretPass123!@db.production.internal:5432/main_app?sslmode=require
-OPENAI_API_KEY=sk-proj-dummyOpenAiKey00000000000000000000
-STRIPE_SECRET_KEY=sk_mock_dummyStripeKey00000000000000000000
-REDIS_AUTH_TOKEN=secret_redis_auth_token_8899aabbccddeeff
-JWT_SIGNING_SECRET=f98a72b1c4e67890123456789abcdef0123456789abcdef0123456789abcdef0
-AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
-AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`;
-      showToast("✓ Loaded production sample secrets");
-    });
-
-    // Decrypt Action
-    document.getElementById("btn-decrypt-vault").addEventListener("click", async () => {
-      const inputStr = document.getElementById("vault-decrypt-input").value.trim();
-      const pwd = document.getElementById("vault-decrypt-password").value;
-
-      if (!inputStr) {
-        showToast("⚠️ Please paste or upload a .vault payload", true);
-        return;
-      }
-      if (!pwd) {
-        showToast("⚠️ Master password is required for decryption", true);
-        return;
-      }
-
-      try {
-        const vault = JSON.parse(inputStr);
-        if (vault.format !== "envguard-vault-v1" && !vault.ciphertext) {
-          throw new Error("Invalid or unsupported vault format.");
-        }
-
-        const salt = new Uint8Array(base64ToArrayBuffer(vault.salt));
-        const iv = new Uint8Array(base64ToArrayBuffer(vault.iv));
-        const ct = new Uint8Array(base64ToArrayBuffer(vault.ciphertext));
-        const tag = new Uint8Array(base64ToArrayBuffer(vault.tag));
-
-        const { encKey, macKey } = await deriveKeys(pwd, salt);
-
-        // Verify HMAC-SHA256 tag over (salt + iv + ciphertext)
-        const macData = new Uint8Array(salt.byteLength + iv.byteLength + ct.byteLength);
-        macData.set(salt, 0);
-        macData.set(iv, salt.byteLength);
-        macData.set(ct, salt.byteLength + iv.byteLength);
-
-        const validMac = await window.crypto.subtle.verify("HMAC", macKey, tag, macData);
-        if (!validMac) {
-          throw new Error("Authentication failed: Invalid master password or tampered vault data.");
-        }
-
-        const decryptedBuffer = await window.crypto.subtle.decrypt(
-          { name: "AES-CTR", counter: iv, length: 64 },
-          encKey,
-          ct
-        );
-
-        const dec = new TextDecoder();
-        const plaintext = dec.decode(decryptedBuffer);
-
-        document.getElementById("vault-decrypt-output").value = plaintext;
-        document.getElementById("decrypt-result-area").style.display = "block";
-        showToast("✓ In-memory vault decrypted successfully!");
-      } catch (err) {
-        console.error(err);
-        showToast("❌ Decryption failed: " + err.message, true);
-      }
-    });
-
-    document.getElementById("file-input-vault").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        document.getElementById("vault-decrypt-input").value = evt.target.result;
-        showToast("✓ Vault file loaded");
-      };
-      reader.readAsText(file);
-    });
-
-    document.getElementById("btn-copy-decrypted").addEventListener("click", () => {
-      navigator.clipboard.writeText(document.getElementById("vault-decrypt-output").value).then(() => {
-        showToast("✦ Decrypted secrets copied to clipboard!");
-      });
-    });
-
-    document.getElementById("btn-download-decrypted").addEventListener("click", () => {
-      const text = document.getElementById("vault-decrypt-output").value;
-      const blob = new Blob([text], { type: "text/plain" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = ".env.decrypted";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("↓ Downloaded .env.decrypted");
-    });
-
-    // =========================================================================
-    // 6. MCP CLIENT CONFIGURATIONS
-    // =========================================================================
-    const MCP_CONFIGS = {
-      claude: {
-        title: "Claude Desktop MCP Configuration",
-        path: "~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%/Claude/claude_desktop_config.json (Windows)",
-        json: {
-          "mcpServers": {
-            "envguard": {
-              "command": "python",
-              "args": ["-m", "envguard.mcp"],
-              "env": {
-                "ENVGUARD_VAULT_PASSWORD": "${ENVGUARD_VAULT_PASSWORD}",
-                "PYTHONUNBUFFERED": "1"
-              }
-            }
-          }
-        }
-      },
-      cursor: {
-        title: "Cursor IDE MCP Configuration",
-        path: ".cursor/mcp.json (Project Root) or Global Cursor Settings",
-        json: {
-          "mcpServers": {
-            "envguard-secrets": {
-              "command": "envguard",
-              "args": ["mcp", "--mode=stdio"],
-              "transport": "stdio"
-            }
-          }
-        }
-      },
-      cline: {
-        title: "Cline / Roo Code VS Code Extension",
-        path: "~/.vscode/extensions/cline/mcp_settings.json",
-        json: {
-          "mcpServers": {
-            "envguard": {
-              "command": "python3",
-              "args": ["-m", "envguard.mcp"],
-              "disabled": false,
-              "autoApprove": [
-                "scan_env",
-                "audit_secrets",
-                "sanitize_env"
-              ]
-            }
-          }
-        }
-      },
-      zed: {
-        title: "Zed Editor MCP Settings",
-        path: "~/.config/zed/settings.json",
-        json: {
-          "context_servers": {
-            "envguard": {
-              "command": "envguard",
-              "args": ["mcp"]
-            }
-          }
-        }
-      },
-      windsurf: {
-        title: "Windsurf / Cascade MCP Configuration",
-        path: "~/.codeium/windsurf/mcp_config.json",
-        json: {
-          "mcpServers": {
-            "envguard": {
-              "command": "python3",
-              "args": ["-m", "envguard.mcp"]
-            }
-          }
-        }
-      }
-    };
-
-    const mcpConfigCode = document.getElementById("mcp-config-code");
-    const mcpConfigTitle = document.getElementById("mcp-config-title");
-    const mcpConfigPath = document.getElementById("mcp-config-path");
-
-    function renderMCPClientConfig(clientKey) {
-      const cfg = MCP_CONFIGS[clientKey] || MCP_CONFIGS.claude;
-      mcpConfigTitle.textContent = cfg.title;
-      mcpConfigPath.textContent = cfg.path;
-      mcpConfigCode.value = JSON.stringify(cfg.json, null, 2);
-    }
-
-    document.querySelectorAll(".mcp-client-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mcp-client-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderMCPClientConfig(btn.getAttribute("data-client"));
-      });
-    });
-
-    document.getElementById("btn-copy-mcp-config").addEventListener("click", () => {
-      navigator.clipboard.writeText(mcpConfigCode.value).then(() => {
-        showToast("✦ MCP Configuration copied to clipboard!");
-      });
-    });
-
-    // =========================================================================
-    // 7. TAB SWITCHING
-    // =========================================================================
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-
-        btn.classList.add("active");
-        const tabId = btn.getAttribute("data-tab");
-        const target = document.getElementById(tabId);
-        if (target) {
-          target.classList.add("active");
-        }
-      });
-    });
-
-    // Toast Utility
-    let toastTimeout = null;
-    function showToast(message, isError = false) {
-      const toast = document.getElementById("toast");
-      const toastMessage = document.getElementById("toast-message");
-      const toastIcon = document.getElementById("toast-icon");
-      toastMessage.textContent = message;
-      toastIcon.textContent = isError ? "⚠️" : "✓";
-      toast.style.background = isError ? "#d93025" : "#202124";
-      toast.classList.add("show");
-
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 3000);
-    }
-
-    // Open-Access UI State
-    function initOpenAccessUI() {
-      const licenseBadge = document.getElementById("licenseBadge");
-      if (licenseBadge) {
-        licenseBadge.textContent = "✦ 100% FREE & OPEN ACCESS";
-        licenseBadge.style.color = "#10b981";
-        licenseBadge.style.borderColor = "rgba(16, 185, 129, 0.4)";
-        licenseBadge.style.background = "rgba(16, 185, 129, 0.15)";
-      }
-      const tfOut = document.getElementById("transformer-output");
-      if (tfOut) tfOut.style.filter = "none";
-    }
-
-    // Initializations
-    initOpenAccessUI();
-    scannerInput.value = PRESETS["nextjs-leak"];
-    updateAuditUI();
-    runTransformation();
-    renderMCPClientConfig("claude");
-  </script>
-  
-
-  <script src="/sovereign_tutorial.js"></script>
-  <script>
-    window.addEventListener("DOMContentLoaded", function() {
-      if (window.createSovereignTutorial) {
-        window.createSovereignTutorial({
-          toolId: "envguard-secrets-vault",
-          toolName: "EnvGuard Secrets Vault",
-          tagline: "Protect API keys and environment secrets with authenticated AES-256-CTR-HMAC-SHA256 encryption.",
-          accentColor: "#10B981",
-          steps: [{"icon": "\ud83d\udd10", "title": "What is an Env Vault?", "desc": "Never leave API keys in plaintext files. EnvGuard encrypts sensitive secrets into armored vault files."}, {"icon": "\ud83d\udee1\ufe0f", "title": "PBKDF2 + AES-256-CTR-HMAC", "desc": "Uses authenticated AES-256-CTR-HMAC-SHA256 cryptography to lock environment files with a master password."}, {"icon": "\u26a1", "title": "Zero-Cloud Local Storage", "desc": "Your keys never touch any external server\u2014they stay strictly on your device."}]
+        apply(initial);
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          apply(cur === 'dark' ? 'light' : 'dark');
         });
-      }
-    });
-  </script>
+      })();
 
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const active = b.dataset.tab === id;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach((p) => {
+            p.classList.toggle('active', p.id === 'panel-' + id);
+          });
+        });
+      });
+
+      // Local API helper (auto-falls back when offline or on Netlify)
+      async function apiPost(path, payload) {
+        if (!backendOnline) return null;
+        try {
+          const res = await fetch(path, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({ error: 'HTTP ' + res.status }));
+            throw new Error(err.error || 'HTTP ' + res.status);
+          }
+          return await res.json();
+        } catch (err) {
+          if (err && err.name === 'TypeError') {
+            backendOnline = false;
+            return null;
+          }
+          throw err;
+        }
+      }
+
+      // Utility encoding & entropy
+      const b64Encode = (u8) => { let s = ''; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); };
+      const b64Decode = (b64) => { const s = atob(String(b64).replace(/\s+/g, '')); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+      const hexEncode = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
+      const hexDecode = (h) => { const u = new Uint8Array(h.length / 2); for (let i = 0; i < u.length; i++) u[i] = parseInt(h.slice(i * 2, i * 2 + 2), 16); return u; };
+
+      function shannonEntropy(v) {
+        if (!v) return 0;
+        const m = new Map();
+        for (const c of v) m.set(c, (m.get(c) || 0) + 1);
+        let e = 0;
+        for (const n of m.values()) { const p = n / v.length; e -= p * Math.log2(p); }
+        return Number(e.toFixed(3));
+      }
+
+      function passEntropy(p) {
+        if (!p) return 0;
+        let pool = 0;
+        if (/[a-z]/.test(p)) pool += 26;
+        if (/[A-Z]/.test(p)) pool += 26;
+        if (/[0-9]/.test(p)) pool += 10;
+        if (/[^a-zA-Z0-9]/.test(p)) pool += 33;
+        return pool ? Math.round(p.length * Math.log2(pool)) : 0;
+      }
+
+      function updatePassEntropy() {
+        const bits = passEntropy(document.getElementById('vault-password').value);
+        const pill = document.getElementById('pass-entropy-pill');
+        pill.textContent = `Entropy: ${bits} bits (${bits >= 80 ? 'Strong' : bits >= 50 ? 'Moderate' : 'Weak'})`;
+      }
+
+      // Local JS fallback scanner (matches envguardEngine.js rules)
+      const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      const CLIENT_PREFIX = /^(?:NEXT_PUBLIC_|VITE_|REACT_APP_|NUXT_PUBLIC_|PUBLIC_)/i;
+      const SENSITIVE_KEY = /(?:SECRET|PRIVATE|TOKEN|PASSWORD|PASSWD|API_KEY|ACCESS_KEY|AUTH_KEY|CREDENTIAL|SIGNING)/i;
+      const RULES = [
+        { id: 'SEC001', name: 'AWS Access Key ID', severity: 'CRITICAL', deduction: 25, re: /\b(?:AKIA|ASIA|AGPA|AIDA|AROA)[A-Z0-9]{16}\b/, rem: 'Revoke AWS IAM access key and use short-lived roles.' },
+        { id: 'SEC002', name: 'AWS Secret Access Key', severity: 'CRITICAL', deduction: 25, keyHint: /aws.*secret/i, re: /^[A-Za-z0-9/+=]{40}$/, rem: 'Rotate AWS IAM secret key immediately.' },
+        { id: 'SEC003', name: 'OpenAI API Key', severity: 'CRITICAL', deduction: 25, re: /\bsk-(?:proj-|live-|admin-)?[A-Za-z0-9_-]{18,}\b/, rem: 'Revoke OpenAI key and inject from encrypted vault.' },
+        { id: 'SEC004', name: 'Anthropic API Key', severity: 'CRITICAL', deduction: 25, re: /\bsk-ant-[A-Za-z0-9_-]{18,}\b/, rem: 'Rotate Anthropic Console API key immediately.' },
+        { id: 'SEC005', name: 'GitHub Personal Access Token', severity: 'CRITICAL', deduction: 25, re: /\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{24,})\b/, rem: 'Revoke GitHub PAT in Developer Settings.' },
+        { id: 'SEC007', name: 'Stripe Secret Key', severity: 'CRITICAL', deduction: 25, re: /\bsk_(?:live|test|mock)_[0-9A-Za-z]{16,}\b/, rem: 'Roll Stripe secret key immediately.' },
+        { id: 'SEC009', name: 'Resend API Key', severity: 'CRITICAL', deduction: 22, re: /\bre_[A-Za-z0-9_]{16,}\b/, rem: 'Revoke Resend API key and move to vault.' },
+        { id: 'SEC012', name: 'Database Connection URI with Credentials', severity: 'CRITICAL', deduction: 25, re: /\b(?:postgres|postgresql|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^:\s/]+:[^@\s/]+@[^\s]+/i, rem: 'Strip inline password and inject database credentials at runtime.' },
+        { id: 'SEC013', name: 'Private Key Material (PEM)', severity: 'CRITICAL', deduction: 30, re: /-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----/, rem: 'Rotate keypair and store outside repository.' },
+        { id: 'SEC014', name: 'JSON Web Token (JWT)', severity: 'HIGH', deduction: 16, re: /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/, rem: 'Do not commit static bearer JWTs.' },
+      ];
+
+      function maskVal(v, mode) {
+        if (!v) return '';
+        if (mode === 'full') return '*'.repeat(Math.min(Math.max(v.length, 8), 24));
+        if (v.length <= 8) return '*'.repeat(v.length);
+        return v.slice(0, 4) + '*'.repeat(Math.min(v.length - 8, 10)) + v.slice(-4);
+      }
+
+      function scanLocal(content) {
+        const lines = String(content || '').split(/\r?\n/);
+        const findings = [];
+        let ded = 0;
+        lines.forEach((raw, idx) => {
+          const t = raw.trim();
+          if (!t || t.startsWith('#')) return;
+          const eq = raw.indexOf('=');
+          const key = eq > 0 ? raw.slice(0, eq).trim().replace(/^export\s+/, '') : '';
+          const val = (eq > 0 ? raw.slice(eq + 1).trim() : t).replace(/^["']|["']$/g, '');
+          if (!val) return;
+          const matched = RULES.find((r) => (!r.keyHint || r.keyHint.test(key)) && (r.re.test(val) || (!r.keyHint && r.re.test(raw))));
+          if (CLIENT_PREFIX.test(key) && (matched || SENSITIVE_KEY.test(key))) {
+            ded += 25;
+            findings.push({ severity: 'CRITICAL', line: idx + 1, key, name: matched ? 'Client-Exposed ' + matched.name : 'Client-Bundle Secret Exposure', masked_sample: maskVal(val, 'partial'), remediation: 'Remove public frontend prefix immediately.' });
+            return;
+          }
+          if (matched) {
+            ded += matched.deduction;
+            findings.push({ severity: matched.severity, line: idx + 1, key: key || '<inline>', name: matched.name, masked_sample: maskVal(val, 'partial'), remediation: matched.rem });
+            return;
+          }
+          if (UUID_RE.test(val) || /^https?:\/\/[^:@]+$/i.test(val)) return;
+          const ent = shannonEntropy(val);
+          if (SENSITIVE_KEY.test(key) && val.length >= 12) {
+            const sev = ent >= 3.8 ? 'HIGH' : 'MEDIUM';
+            ded += sev === 'HIGH' ? 15 : 10;
+            findings.push({ severity: sev, line: idx + 1, key, name: sev === 'HIGH' ? 'High-Entropy Secret' : 'Sensitive Credential', masked_sample: maskVal(val, 'partial'), remediation: 'Encrypt inside EnvGuard vault.' });
+          }
+        });
+        const score = Math.max(0, 100 - ded);
+        const grade = score >= 95 ? 'A+' : score >= 85 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 40 ? 'D' : 'F';
+        const metrics = {
+          critical_count: findings.filter((f) => f.severity === 'CRITICAL').length,
+          high_count: findings.filter((f) => f.severity === 'HIGH').length,
+          medium_count: findings.filter((f) => f.severity === 'MEDIUM').length,
+          low_count: findings.filter((f) => f.severity === 'LOW').length,
+        };
+        return { score, grade, passed: score >= 80, metrics, findings };
+      }
+
+      function renderScanResult(data, viaApi) {
+        document.getElementById('metric-score').textContent = `${data.score} / 100 (${data.grade})`;
+        document.getElementById('metric-score').style.color = data.score >= 80 ? 'var(--ok)' : (data.score >= 50 ? 'var(--warn)' : 'var(--danger)');
+        document.getElementById('metric-critical').textContent = String(data.metrics?.critical_count ?? 0);
+        document.getElementById('metric-high').textContent = String((data.metrics?.high_count ?? 0) + (data.metrics?.medium_count ?? 0));
+        document.getElementById('metric-engine').textContent = viaApi ? 'Live :8088 REST' : 'In-Browser Engine';
+        const findings = data.findings || [];
+        document.getElementById('findings-count-pill').textContent = `${findings.length} Findings`;
+        const tbody = document.getElementById('findings-tbody');
+        if (findings.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--ok);font-weight:700">Zero exposed secrets detected. Safe posture.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = findings.map((f) => {
+          const cls = f.severity === 'CRITICAL' ? 'pill-danger' : (f.severity === 'HIGH' ? 'pill-warn' : 'pill-info');
+          const keyLabel = f.key || f.variable || f.category || f.id || 'Secret';
+          const sample = f.matched_sample || f.masked_sample || f.sample || '****';
+          return `<tr>
+            <td data-label="Severity"><span class="pill ${cls}">${escapeHtml(f.severity)}</span></td>
+            <td data-label="Key / Line"><span class="code-inline">${escapeHtml(keyLabel)}</span><div style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.2rem">Line ${escapeHtml(f.line || '-')}</div></td>
+            <td data-label="Detector">${escapeHtml(f.name)}</td>
+            <td data-label="Masked Sample"><span class="code-inline">${escapeHtml(sample)}</span></td>
+            <td data-label="Remediation">${escapeHtml(f.remediation || f.description || '')}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      async function runScan() {
+        const content = document.getElementById('scan-input').value;
+        try {
+          const apiData = await apiPost('/api/scan', { content, min_score: 80 });
+          if (apiData) { renderScanResult(apiData, true); return; }
+        } catch (err) {
+          showToast('Scan error: ' + err.message);
+          return;
+        }
+        renderScanResult(scanLocal(content), false);
+      }
+
+      // WebCrypto AES-256-CTR (128-bit counter) + PBKDF2-HMAC-SHA256 + HMAC-SHA256 EtM
+      async function deriveEtM(pwd, salt, iters) {
+        const enc = new TextEncoder();
+        const base = await crypto.subtle.importKey('raw', enc.encode(pwd), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: iters, hash: 'SHA-256' }, base, 512);
+        const encKey = await crypto.subtle.importKey('raw', bits.slice(0, 32), { name: 'AES-CTR' }, false, ['encrypt', 'decrypt']);
+        const macKey = await crypto.subtle.importKey('raw', bits.slice(32, 64), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+        return { encKey, macKey };
+      }
+
+      async function runVaultEncrypt() {
+        const plain = document.getElementById('vault-plain').value;
+        const pwd = document.getElementById('vault-password').value;
+        const iters = parseInt(document.getElementById('vault-iterations').value, 10);
+        const fmt = document.getElementById('vault-format').value;
+        if (!pwd) { showToast('Enter a master passphrase first.'); return; }
+        if (!Number.isInteger(iters) || iters < PBKDF2_MIN || iters > PBKDF2_MAX) {
+          showToast(`PBKDF2 iterations must be between ${PBKDF2_MIN.toLocaleString()} and ${PBKDF2_MAX.toLocaleString()}.`);
+          return;
+        }
+        try {
+          if (backendOnline && fmt === 'armor') {
+            const apiRes = await apiPost('/api/encrypt', { content: plain, password: pwd, kdf_iterations: iters });
+            if (apiRes && apiRes.vault_armor) {
+              document.getElementById('vault-cipher').value = apiRes.vault_armor;
+              showToast(`Vault sealed via :8088 REST (${iters.toLocaleString()} PBKDF2 rounds).`);
+              return;
+            }
+          }
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(16));
+          const { encKey, macKey } = await deriveEtM(pwd, salt, iters);
+          const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-CTR', counter: iv, length: 128 }, encKey, new TextEncoder().encode(plain)));
+          const macIn = new Uint8Array(salt.length + iv.length + ct.length);
+          macIn.set(salt, 0); macIn.set(iv, salt.length); macIn.set(ct, salt.length + iv.length);
+          const tag = new Uint8Array(await crypto.subtle.sign('HMAC', macKey, macIn));
+          if (fmt === 'armor') {
+            const b64 = b64Encode(ct);
+            const lines = [];
+            for (let i = 0; i < b64.length; i += 64) lines.push(b64.slice(i, i + 64));
+            document.getElementById('vault-cipher').value = [
+              VAULT_HEADER, 'version: 1', 'cipher: AES-256-CTR-HMAC-SHA256', 'kdf: PBKDF2-HMAC-SHA256',
+              `iterations: ${iters}`, `salt: ${hexEncode(salt)}`, `iv: ${hexEncode(iv)}`, `hmac: ${hexEncode(tag)}`,
+              'payload:', ...lines, VAULT_FOOTER
+            ].join('\n') + '\n';
+          } else {
+            document.getElementById('vault-cipher').value = JSON.stringify({
+              version: 1, format: 'envguard-vault-v1', cipher: 'AES-256-CTR-HMAC-SHA256', kdf: 'PBKDF2-HMAC-SHA256',
+              kdf_iterations: iters, salt: b64Encode(salt), iv: b64Encode(iv), ciphertext: b64Encode(ct), tag: b64Encode(tag),
+              created_at: new Date().toISOString()
+            }, null, 2);
+          }
+          showToast(`Vault sealed locally (${iters.toLocaleString()} PBKDF2 rounds, AES-256-CTR-HMAC).`);
+        } catch (err) {
+          showToast('Encryption error: ' + err.message);
+        }
+      }
+
+      async function runVaultDecrypt() {
+        const raw = document.getElementById('vault-cipher').value.trim();
+        const pwd = document.getElementById('vault-password').value;
+        if (!raw || !pwd) { showToast('Provide both sealed envelope and passphrase.'); return; }
+        try {
+          if (backendOnline) {
+            const apiRes = await apiPost('/api/decrypt', { vault_armor: raw, password: pwd });
+            if (apiRes && typeof apiRes.decrypted_content === 'string') {
+              document.getElementById('vault-decrypted').value = apiRes.decrypted_content;
+              showToast('HMAC-SHA256 verified and decrypted via :8088 REST.');
+              return;
+            }
+          }
+          let salt, iv, ct, tag, iters;
+          if (raw.startsWith('{')) {
+            const obj = JSON.parse(raw);
+            iters = Number(obj.kdf_iterations ?? obj.iterations ?? PBKDF2_DEFAULT);
+            salt = b64Decode(obj.salt); iv = b64Decode(obj.iv); ct = b64Decode(obj.ciphertext); tag = b64Decode(obj.tag);
+          } else if (raw.includes(VAULT_HEADER) && raw.includes(VAULT_FOOTER)) {
+            const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+            const hdr = {}; const chunks = []; let inP = false;
+            for (const l of lines.slice(1, -1)) {
+              if (l.toLowerCase() === 'payload:') { inP = true; continue; }
+              if (inP) chunks.push(l);
+              else if (l.includes(':')) { const i = l.indexOf(':'); hdr[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim(); }
+            }
+            iters = Number(hdr.iterations ?? PBKDF2_DEFAULT);
+            salt = hexDecode(hdr.salt); iv = hexDecode(hdr.iv); tag = hexDecode(hdr.hmac); ct = b64Decode(chunks.join(''));
+          } else {
+            throw new Error('Unrecognized vault envelope format.');
+          }
+          if (!Number.isInteger(iters) || iters < PBKDF2_MIN || iters > PBKDF2_MAX) {
+            throw new Error(`Envelope PBKDF2 iterations out of bounds [${PBKDF2_MIN}, ${PBKDF2_MAX}].`);
+          }
+          const { encKey, macKey } = await deriveEtM(pwd, salt, iters);
+          const macIn = new Uint8Array(salt.length + iv.length + ct.length);
+          macIn.set(salt, 0); macIn.set(iv, salt.length); macIn.set(ct, salt.length + iv.length);
+          const ok = await crypto.subtle.verify('HMAC', macKey, tag, macIn);
+          if (!ok) throw new Error('Authentication failed: wrong passphrase or tampered vault.');
+          const pt = await crypto.subtle.decrypt({ name: 'AES-CTR', counter: iv, length: 128 }, encKey, ct);
+          document.getElementById('vault-decrypted').value = new TextDecoder().decode(pt);
+          showToast(`HMAC-SHA256 verified (${iters.toLocaleString()} PBKDF2 rounds) and decrypted.`);
+        } catch (err) {
+          document.getElementById('vault-decrypted').value = '';
+          showToast(err.message);
+        }
+      }
+
+      // Masker, .env.example & Diff
+      async function runMask() {
+        const content = document.getElementById('mask-input').value;
+        const mode = document.getElementById('mask-mode').value;
+        try {
+          const apiRes = await apiPost('/api/mask', { content, mode });
+          if (apiRes && typeof apiRes.masked_content === 'string') {
+            document.getElementById('mask-output').value = apiRes.masked_content;
+            showToast('Masked via :8088 REST.');
+            return;
+          }
+        } catch (err) { showToast(err.message); return; }
+        const out = content.split(/\r?\n/).map((line) => {
+          const t = line.trim();
+          if (!t || t.startsWith('#') || !line.includes('=')) return line;
+          const eq = line.indexOf('=');
+          const k = line.slice(0, eq).trim();
+          const v = line.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
+          if (SENSITIVE_KEY.test(k) || RULES.some((r) => (!r.keyHint || r.keyHint.test(k)) && r.re.test(v))) {
+            return `${k}=${maskVal(v, mode)}`;
+          }
+          return line;
+        }).join('\n');
+        document.getElementById('mask-output').value = out;
+        showToast('Masked sensitive values locally.');
+      }
+
+      async function runExample() {
+        const content = document.getElementById('mask-input').value;
+        try {
+          const apiRes = await apiPost('/api/example', { content });
+          if (apiRes && typeof apiRes.example_content === 'string') {
+            document.getElementById('mask-output').value = apiRes.example_content;
+            showToast('Generated .env.example via :8088 REST.');
+            return;
+          }
+        } catch (err) { showToast(err.message); return; }
+        const out = content.split(/\r?\n/).map((line) => {
+          const t = line.trim();
+          if (!t || t.startsWith('#') || !line.includes('=')) return line;
+          const eq = line.indexOf('=');
+          const k = line.slice(0, eq).trim();
+          const v = line.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
+          if (SENSITIVE_KEY.test(k) || RULES.some((r) => (!r.keyHint || r.keyHint.test(k)) && r.re.test(v))) {
+            return `${k}="your-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-here"`;
+          }
+          return line;
+        }).join('\n');
+        document.getElementById('mask-output').value = out;
+        showToast('Generated sanitized .env.example locally.');
+      }
+
+      async function runDiff() {
+        const env_a = document.getElementById('diff-a').value;
+        const env_b = document.getElementById('diff-b').value;
+        let data = null;
+        try { data = await apiPost('/api/diff', { env_a, env_b }); } catch (err) { showToast(err.message); return; }
+        if (!data) {
+          const parse = (txt) => {
+            const m = new Map();
+            for (const l of txt.split(/\r?\n/)) {
+              if (!l.trim() || l.trim().startsWith('#') || !l.includes('=')) continue;
+              const eq = l.indexOf('='); m.set(l.slice(0, eq).trim(), l.slice(eq + 1).trim());
+            }
+            return m;
+          };
+          const a = parse(env_a), b = parse(env_b);
+          const keys = Array.from(new Set([...a.keys(), ...b.keys()])).sort();
+          const differences = [];
+          let identical = 0;
+          for (const k of keys) {
+            if (a.has(k) && !b.has(k)) differences.push({ key: k, status: 'missing_in_b', val_a: a.get(k), val_b: null });
+            else if (!a.has(k) && b.has(k)) differences.push({ key: k, status: 'missing_in_a', val_a: null, val_b: b.get(k) });
+            else if (a.get(k) === b.get(k)) identical++;
+            else differences.push({ key: k, status: 'value_diff', val_a: a.get(k), val_b: b.get(k) });
+          }
+          data = { total_keys_a: a.size, total_keys_b: b.size, identical_values_count: identical, differences };
+        }
+        const box = document.getElementById('diff-summary');
+        const rows = (data.differences || []).map((d) =>
+          `<tr><td data-label="Key"><span class="code-inline">${escapeHtml(d.key)}</span></td><td data-label="Status"><span class="pill pill-warn">${escapeHtml(d.status)}</span></td><td data-label="Env A"><span class="code-inline">${escapeHtml(d.val_a ?? 'MISSING')}</span></td><td data-label="Env B"><span class="code-inline">${escapeHtml(d.val_b ?? 'MISSING')}</span></td></tr>`
+        ).join('');
+        box.innerHTML = `<div class="btn-row" style="margin-bottom:0.65rem">
+            <span class="pill pill-info">Keys A: ${escapeHtml(data.total_keys_a)}</span>
+            <span class="pill pill-info">Keys B: ${escapeHtml(data.total_keys_b)}</span>
+            <span class="pill pill-ok">Identical: ${escapeHtml(data.identical_values_count)}</span>
+            <span class="pill pill-warn">Differences: ${escapeHtml((data.differences || []).length)}</span>
+          </div>
+          <div class="table-wrap"><table class="findings-table"><thead><tr><th>Key</th><th>Status</th><th>Env A</th><th>Env B</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Environments are identical.</td></tr>'}</tbody></table></div>`;
+      }
+
+      // GF(256) Shamir fallback (exact checksum parity with Python shamir_quorum.py)
+      const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
+      (function () {
+        let v = 1;
+        for (let i = 0; i < 255; i++) { GF_EXP[i] = v; GF_EXP[i + 255] = v; GF_LOG[v] = i; let h = v << 1; if (h & 0x100) h ^= 0x11b; v = (h ^ v) & 0xff; }
+      })();
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      const gfDiv = (a, b) => { if (b === 0) throw new Error('GF div0'); return a === 0 ? 0 : GF_EXP[(GF_LOG[a] - GF_LOG[b] + 255) % 255]; };
+      const sha256Hex = async (u8) => hexEncode(new Uint8Array(await crypto.subtle.digest('SHA-256', u8)));
+
+      async function runShamirSplit() {
+        const secret = document.getElementById('shamir-secret').value;
+        const threshold = parseInt(document.getElementById('shamir-k').value, 10);
+        const total_shares = parseInt(document.getElementById('shamir-n').value, 10);
+        if (!secret) { showToast('Enter a secret to split.'); return; }
+        try {
+          const apiRes = await apiPost('/api/shamir/split', { secret, threshold, total_shares, label: 'vault-quorum' });
+          if (apiRes && apiRes.armored_shares) {
+            document.getElementById('shamir-shares-out').value = apiRes.armored_shares.join('\n');
+            document.getElementById('shamir-result').innerHTML = `<span class="pill pill-ok">Generated ${apiRes.total_shares} shares via :8088 REST (quorum ${apiRes.threshold}-of-${apiRes.total_shares}).</span>`;
+            return;
+          }
+          if (!(2 <= threshold && threshold <= total_shares && total_shares <= 255)) throw new Error('Invalid (k, n) quorum bounds.');
+          const enc = new TextEncoder();
+          const secBytes = enc.encode(secret);
+          const secHash = enc.encode(await sha256Hex(secBytes));
+          const bufs = Array.from({ length: total_shares }, () => new Uint8Array(secBytes.length));
+          const rand = crypto.getRandomValues(new Uint8Array(secBytes.length * (threshold - 1)));
+          let off = 0;
+          for (let b = 0; b < secBytes.length; b++) {
+            const coeffs = [secBytes[b]];
+            for (let c = 1; c < threshold; c++) coeffs.push(rand[off++]);
+            for (let i = 0; i < total_shares; i++) {
+              let y = 0;
+              for (let c = coeffs.length - 1; c >= 0; c--) y = gfMul(y, i + 1) ^ coeffs[c];
+              bufs[i][b] = y;
+            }
+          }
+          const armored = [];
+          for (let i = 0; i < total_shares; i++) {
+            const cat = new Uint8Array(bufs[i].length + secHash.length);
+            cat.set(bufs[i], 0); cat.set(secHash, bufs[i].length);
+            const checksum = (await sha256Hex(cat)).slice(0, 16);
+            const dict = { index: i + 1, threshold, total: total_shares, data_b64: b64Encode(bufs[i]), checksum, label: 'vault-quorum' };
+            const b64 = b64Encode(enc.encode(JSON.stringify(dict)));
+            armored.push(`${SHARE_HEADER}\nIndex: ${i + 1}/${total_shares} (Quorum: ${threshold})\n${b64}\n${SHARE_FOOTER}\n`);
+          }
+          document.getElementById('shamir-shares-out').value = armored.join('\n');
+          document.getElementById('shamir-result').innerHTML = `<span class="pill pill-ok">Generated ${total_shares} checksummed GF(256) shares locally (quorum ${threshold}-of-${total_shares}).</span>`;
+        } catch (err) {
+          showToast('Shamir split error: ' + err.message);
+        }
+      }
+
+      async function runShamirCombine() {
+        const raw = document.getElementById('shamir-shares-out').value.trim();
+        if (!raw) { showToast('Paste or generate armored shares first.'); return; }
+        const blocks = raw.split(/(?=-----BEGIN ENVGUARD SECRET SHARE-----)/).map((s) => s.trim()).filter(Boolean);
+        try {
+          const apiRes = await apiPost('/api/shamir/combine', { shares: blocks });
+          if (apiRes && typeof apiRes.secret_text === 'string') {
+            document.getElementById('shamir-result').innerHTML = `<span class="pill pill-ok">Checksums verified (:8088) &rarr; <span class="code-inline">${escapeHtml(apiRes.secret_text)}</span></span>`;
+            return;
+          }
+          const parsed = []; const seen = new Set();
+          for (const blk of blocks) {
+            const body = blk.replace(SHARE_HEADER, '').replace(SHARE_FOOTER, '').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('Index:')).join('');
+            const obj = JSON.parse(new TextDecoder().decode(b64Decode(body)));
+            if (seen.has(obj.index)) continue;
+            seen.add(obj.index);
+            parsed.push({ index: obj.index, threshold: obj.threshold, data: b64Decode(obj.data_b64), checksum: obj.checksum });
+          }
+          const k = parsed[0].threshold;
+          if (parsed.length < k) throw new Error(`Quorum unmet: need ${k}, got ${parsed.length}.`);
+          const q = parsed.slice(0, k);
+          const weights = q.map((si, i) => { let w = 1; for (let j = 0; j < k; j++) if (i !== j) w = gfMul(w, gfDiv(q[j].index, si.index ^ q[j].index)); return w; });
+          const out = new Uint8Array(q[0].data.length);
+          for (let b = 0; b < out.length; b++) { let a = 0; for (let i = 0; i < k; i++) a ^= gfMul(q[i].data[b], weights[i]); out[b] = a; }
+          const enc = new TextEncoder();
+          const h = enc.encode(await sha256Hex(out));
+          for (const s of parsed) {
+            const cat = new Uint8Array(s.data.length + h.length);
+            cat.set(s.data, 0); cat.set(h, s.data.length);
+            if ((await sha256Hex(cat)).slice(0, 16) !== s.checksum) throw new Error(`Share checksum mismatch on share #${s.index}.`);
+          }
+          const recovered = new TextDecoder().decode(out);
+          document.getElementById('shamir-result').innerHTML = `<span class="pill pill-ok">Checksums verified &rarr; <span class="code-inline">${escapeHtml(recovered)}</span></span>`;
+        } catch (err) {
+          document.getElementById('shamir-result').innerHTML = `<span class="pill pill-danger">${escapeHtml(err.message)}</span>`;
+        }
+      }
+
+      // Rotation Sentinel
+      async function runRotAudit() {
+        const content = document.getElementById('rot-input').value;
+        const max_age_days = parseInt(document.getElementById('rot-days').value, 10) || 90;
+        let res = null;
+        try { res = await apiPost('/api/rotation/audit', { content, max_age_days }); } catch (err) { showToast(err.message); return; }
+        if (!res) {
+          let expired = 0, total = 0;
+          const now = Date.now();
+          let exp = null;
+          for (const l of content.split(/\r?\n/)) {
+            const m = l.match(/@expires:\s*(\d{4}-\d{2}-\d{2})/i);
+            if (m) exp = m[1];
+            if (l.includes('=') && !l.trim().startsWith('#')) {
+              const k = l.split('=')[0].trim();
+              if (SENSITIVE_KEY.test(k) || /DATABASE_URL/i.test(k)) {
+                total++;
+                if (exp && new Date(exp + 'T00:00:00Z').getTime() < now) expired++;
+              }
+              exp = null;
+            }
+          }
+          res = { total_secrets: total, expired_count: expired, compliance_score: Math.max(0, 100 - expired * 25), grade: expired ? 'C' : 'A' };
+        }
+        document.getElementById('rot-summary').innerHTML = `<div class="btn-row" style="margin-top:0">
+          <span class="pill pill-info">Secrets: ${escapeHtml(res.total_secrets)}</span>
+          <span class="pill ${res.expired_count > 0 ? 'pill-danger' : 'pill-ok'}">Expired: ${escapeHtml(res.expired_count)}</span>
+          <span class="pill pill-gold">Compliance: ${escapeHtml(res.compliance_score)} / 100 (${escapeHtml(res.grade)})</span>
+        </div>`;
+      }
+
+      async function runRotExec() {
+        const content = document.getElementById('rot-input').value;
+        const rotation_days = parseInt(document.getElementById('rot-days').value, 10) || 90;
+        try {
+          const res = await apiPost('/api/rotation/execute', { content, rotation_days });
+          if (res && typeof res.updated_content === 'string') {
+            document.getElementById('rot-output').value = res.updated_content;
+            showToast(`Rotated ${res.rotated_count} key(s) via :8088 REST.`);
+            return;
+          }
+        } catch (err) { showToast(err.message); return; }
+        const today = new Date().toISOString().slice(0, 10);
+        const exp = new Date(Date.now() + rotation_days * 86400000).toISOString().slice(0, 10);
+        const out = [];
+        for (const l of content.split(/\r?\n/)) {
+          if (/^#\s*@(created|expires|rotation_days):/i.test(l.trim())) continue;
+          if (l.includes('=') && !l.trim().startsWith('#')) {
+            const k = l.split('=')[0].trim();
+            if (SENSITIVE_KEY.test(k)) {
+              const rnd = hexEncode(crypto.getRandomValues(new Uint8Array(16)));
+              out.push(`# @created: ${today}`, `# @expires: ${exp}`, `# @rotation_days: ${rotation_days}`, `${k}=evg_${rnd}`);
+              continue;
+            }
+          }
+          out.push(l);
+        }
+        document.getElementById('rot-output').value = out.join('\n');
+        showToast('Rotated secrets locally with refreshed TTL annotations.');
+      }
+
+      // Hardened ZIP Export
+      async function exportZip() {
+        const content = document.getElementById('scan-input').value || 'PORT=8088\n';
+        if (backendOnline) {
+          try {
+            const res = await fetch('/api/export/zip', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ content }),
+            });
+            if (res.ok) {
+              const blob = await res.blob();
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url; a.download = 'envguard-hardened-bundle.zip'; a.click();
+              URL.revokeObjectURL(url);
+              showToast('Downloaded envguard-hardened-bundle.zip from :8088.');
+              return;
+            }
+          } catch (_) {}
+        }
+        // Pure-JS JSON bundle fallback when offline
+        const bundle = { version: '2.6.0', generated_at: new Date().toISOString(), audit: scanLocal(content) };
+        const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'envguard-audit-bundle.json'; a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported offline envguard-audit-bundle.json.');
+      }
+
+      // Populate MCP tools & default config
+      document.getElementById('mcp-tools-grid').innerHTML = MCP_TOOLS.map((t) =>
+        `<div class="tool-item"><code>${escapeHtml(t.name)}</code><p>${escapeHtml(t.desc)}</p></div>`
+      ).join('');
+      document.getElementById('mcp-config-code').value = JSON.stringify({
+        mcpServers: {
+          envguard: { command: 'python3', args: ['-m', 'envguard_secrets_vault', 'mcp'] }
+        }
+      }, null, 2);
+
+      // Load initial preset & wire handlers
+      function loadPreset(key) {
+        const sample = PRESETS[key] || PRESETS['nextjs-leak'];
+        document.getElementById('scan-input').value = sample;
+        document.getElementById('vault-plain').value = sample;
+        document.getElementById('mask-input').value = sample;
+        document.getElementById('rot-input').value = PRESETS['rotation-demo'];
+      }
+      loadPreset('nextjs-leak');
+      updatePassEntropy();
+
+      document.getElementById('preset-select').addEventListener('change', (e) => { loadPreset(e.target.value); runScan(); });
+      document.getElementById('btn-run-scan').addEventListener('click', runScan);
+      document.getElementById('btn-scan-again').addEventListener('click', runScan);
+      document.getElementById('btn-clear-scan').addEventListener('click', () => { document.getElementById('scan-input').value = ''; runScan(); });
+      document.getElementById('btn-copy-to-all').addEventListener('click', () => {
+        const v = document.getElementById('scan-input').value;
+        document.getElementById('vault-plain').value = v;
+        document.getElementById('mask-input').value = v;
+        document.getElementById('rot-input').value = v;
+        showToast('Synced .env buffer to Vault, Masker, and Rotation tabs.');
+      });
+      document.getElementById('vault-password').addEventListener('input', updatePassEntropy);
+      document.getElementById('btn-toggle-pass').addEventListener('click', () => {
+        const inp = document.getElementById('vault-password');
+        const showing = inp.type === 'text';
+        inp.type = showing ? 'password' : 'text';
+        document.getElementById('btn-toggle-pass').textContent = showing ? 'Show Passphrase' : 'Hide Passphrase';
+      });
+      document.getElementById('btn-gen-pass').addEventListener('click', () => {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';
+        const r = crypto.getRandomValues(new Uint8Array(32));
+        document.getElementById('vault-password').value = Array.from(r, (b) => chars[b % chars.length]).join('');
+        updatePassEntropy();
+        showToast('Generated 32-character high-entropy master passphrase.');
+      });
+      document.getElementById('btn-wipe-vault').addEventListener('click', () => {
+        document.getElementById('vault-password').value = '';
+        document.getElementById('vault-plain').value = '';
+        document.getElementById('vault-cipher').value = '';
+        document.getElementById('vault-decrypted').value = '';
+        updatePassEntropy();
+        showToast('Wiped in-memory vault buffers.');
+      });
+      document.getElementById('btn-vault-encrypt').addEventListener('click', runVaultEncrypt);
+      document.getElementById('btn-vault-decrypt').addEventListener('click', runVaultDecrypt);
+      document.getElementById('btn-copy-cipher').addEventListener('click', () => {
+        navigator.clipboard?.writeText(document.getElementById('vault-cipher').value).catch(() => {});
+        showToast('Copied sealed envelope to clipboard.');
+      });
+      document.getElementById('btn-dl-cipher').addEventListener('click', () => {
+        const txt = document.getElementById('vault-cipher').value;
+        if (!txt) { showToast('Seal a vault first.'); return; }
+        const blob = new Blob([txt], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'secrets.env.vault'; a.click();
+        URL.revokeObjectURL(url);
+      });
+      document.getElementById('btn-run-mask').addEventListener('click', runMask);
+      document.getElementById('btn-run-example').addEventListener('click', runExample);
+      document.getElementById('btn-copy-mask').addEventListener('click', () => {
+        navigator.clipboard?.writeText(document.getElementById('mask-output').value).catch(() => {});
+        showToast('Copied sanitized output to clipboard.');
+      });
+      document.getElementById('btn-run-diff').addEventListener('click', runDiff);
+      document.getElementById('btn-shamir-split').addEventListener('click', runShamirSplit);
+      document.getElementById('btn-shamir-combine').addEventListener('click', runShamirCombine);
+      document.getElementById('btn-rot-audit').addEventListener('click', runRotAudit);
+      document.getElementById('btn-rot-exec').addEventListener('click', runRotExec);
+      document.getElementById('btn-export-zip').addEventListener('click', exportZip);
+      document.getElementById('btn-copy-mcp').addEventListener('click', () => {
+        navigator.clipboard?.writeText(document.getElementById('mcp-config-code').value).catch(() => {});
+        showToast('Copied MCP configuration JSON.');
+      });
+      document.getElementById('btn-copy-sol').addEventListener('click', () => {
+        navigator.clipboard?.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK').catch(() => {});
+        showToast('Copied Solana tip address.');
+      });
+
+      // Probe local :8088 REST API (/api/health, /api/diagnostics, /api/mcp/config)
+      (async function probeBackend() {
+        const pill = document.getElementById('backend-status-pill');
+        try {
+          const res = await fetch('/api/health', { method: 'GET' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.app === 'envguard-secrets-vault') {
+              backendOnline = true;
+              pill.textContent = `Loopback :${data.port || 8088} Active`;
+              pill.className = 'pill pill-ok';
+              const mcpRes = await fetch('/api/mcp/config?client=claude').catch(() => null);
+              if (mcpRes && mcpRes.ok) {
+                const mcpJson = await mcpRes.json();
+                if (mcpJson.claude_desktop) {
+                  document.getElementById('mcp-config-code').value = JSON.stringify(mcpJson.claude_desktop, null, 2);
+                }
+              }
+              await runScan();
+              return;
+            }
+          }
+        } catch (_) {}
+        backendOnline = false;
+        pill.textContent = '100% In-Browser Mode';
+        pill.className = 'pill pill-info';
+        await runScan();
+      })();
+    })();
+  </script>
 </body>
 </html>

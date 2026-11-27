@@ -32,13 +32,30 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 # ============================================================================
 
 SERVER_NAME = "envguard-secrets-vault"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "2.6.0"
 MCP_PROTOCOL_VERSION = "2024-11-05"
 
 # Armored Vault Envelope Markers
 VAULT_HEADER = "-----BEGIN ENVGUARD ENCRYPTED VAULT-----"
 VAULT_FOOTER = "-----END ENVGUARD ENCRYPTED VAULT-----"
-PBKDF2_ITERATIONS = 100_000
+PBKDF2_ITERATIONS = 600_000
+PBKDF2_MIN_ITERATIONS = 100_000
+PBKDF2_MAX_ITERATIONS = 2_000_000
+
+
+def validate_kdf_iterations(iterations: Any) -> int:
+    """Validate PBKDF2 iteration count is strictly within [100_000, 2_000_000]."""
+    if isinstance(iterations, bool):
+        raise ValueError("PBKDF2 iterations must be an integer, not boolean.")
+    try:
+        val = int(iterations)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid PBKDF2 iterations value: {iterations!r}") from exc
+    if val < PBKDF2_MIN_ITERATIONS or val > PBKDF2_MAX_ITERATIONS:
+        raise ValueError(
+            f"PBKDF2 iterations out of allowed bounds [{PBKDF2_MIN_ITERATIONS}, {PBKDF2_MAX_ITERATIONS}]: {val}"
+        )
+    return val
 
 # ============================================================================
 # Pure Python AES-256 CTR Engine (NIST FIPS 197 compliant)
@@ -769,16 +786,17 @@ def generate_env_example(content: str) -> Dict[str, Any]:
 # Armored Vault Encryption & Decryption Engine
 # ============================================================================
 
-def vault_encrypt(content: str, password: str) -> Dict[str, Any]:
+def vault_encrypt(content: str, password: str, iterations: int = PBKDF2_ITERATIONS) -> Dict[str, Any]:
     """Encrypts .env content into a hardened armored vault payload with master password."""
     if not password:
         raise ValueError("Encryption password cannot be empty.")
 
+    iters = validate_kdf_iterations(iterations)
     salt = secrets.token_bytes(16)
     iv = secrets.token_bytes(16)
 
     # Derive 64 bytes: 32 for AES-256 key, 32 for HMAC-SHA256 key
-    kdf_derived = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, PBKDF2_ITERATIONS, dklen=64)
+    kdf_derived = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iters, dklen=64)
     enc_key = kdf_derived[:32]
     mac_key = kdf_derived[32:64]
 
@@ -798,7 +816,7 @@ def vault_encrypt(content: str, password: str) -> Dict[str, Any]:
         "version: 1",
         "cipher: AES-256-CTR-HMAC-SHA256",
         "kdf: PBKDF2-HMAC-SHA256",
-        f"iterations: {PBKDF2_ITERATIONS}",
+        f"iterations: {iters}",
         f"salt: {salt.hex()}",
         f"iv: {iv.hex()}",
         f"hmac: {hmac_tag.hex()}",
@@ -810,7 +828,9 @@ def vault_encrypt(content: str, password: str) -> Dict[str, Any]:
     return {
         "vault_armor": armored_vault,
         "cipher": "AES-256-CTR-HMAC-SHA256",
-        "iterations": PBKDF2_ITERATIONS,
+        "kdf": "PBKDF2-HMAC-SHA256",
+        "iterations": iters,
+        "kdf_iterations": iters,
         "salt_hex": salt.hex(),
         "iv_hex": iv.hex(),
         "hmac_hex": hmac_tag.hex(),
@@ -828,31 +848,43 @@ def vault_decrypt(vault_armor: str, password: str) -> Dict[str, Any]:
     if trimmed.startswith("{") and trimmed.endswith("}"):
         try:
             vault_json = json.loads(trimmed)
-            if "ciphertext" in vault_json and ("tag" in vault_json or "iv" in vault_json):
-                cipher_type = vault_json.get("cipher", "AES-256-CTR-HMAC-SHA256")
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Invalid vault JSON payload: {exc}") from exc
+        if isinstance(vault_json, dict) and "ciphertext" in vault_json and ("tag" in vault_json or "iv" in vault_json):
+            cipher_type = vault_json.get("cipher", "AES-256-CTR-HMAC-SHA256")
+            raw_iters = vault_json.get("kdf_iterations", vault_json.get("iterations", PBKDF2_ITERATIONS))
+            iterations = validate_kdf_iterations(raw_iters)
+            try:
                 salt = base64.b64decode(vault_json.get("salt", ""))
-                iterations = int(vault_json.get("kdf_iterations", 100000))
                 iv = base64.b64decode(vault_json.get("iv", ""))
                 ct_bytes = base64.b64decode(vault_json.get("ciphertext", ""))
                 tag_bytes = base64.b64decode(vault_json.get("tag", "")) if "tag" in vault_json else b""
+            except Exception as exc:
+                raise ValueError(f"Corrupted vault base64 fields: {exc}") from exc
 
-                if cipher_type == "AES-256-CTR-HMAC-SHA256" or len(tag_bytes) == 32:
-                    kdf_derived = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations, dklen=64)
-                    enc_key = kdf_derived[:32]
-                    mac_key = kdf_derived[32:64]
-                    actual_hmac = hmac.new(mac_key, salt + iv + ct_bytes, hashlib.sha256).digest()
-                    if not hmac.compare_digest(actual_hmac, tag_bytes):
-                        raise ValueError("Authentication failed: Invalid master password or tampered vault data.")
-                    plaintext_bytes = aes256_ctr_crypt(ct_bytes, enc_key, iv)
-                    return {
-                        "decrypted_content": plaintext_bytes.decode("utf-8"),
-                        "cipher": "AES-256-CTR-HMAC-SHA256",
-                        "plaintext_bytes": len(plaintext_bytes),
-                        "ciphertext_bytes": len(ct_bytes),
-                    }
-                raise ValueError(f"Unsupported or invalid vault cipher parameters: {cipher_type} (tag={len(tag_bytes)}B)")
-        except json.JSONDecodeError:
-            pass
+            if len(salt) < 16 or len(iv) != 16:
+                raise ValueError("Corrupted vault: salt must be >= 16 bytes and IV must be 16 bytes.")
+
+            if cipher_type == "AES-256-CTR-HMAC-SHA256" and len(tag_bytes) == 32:
+                kdf_derived = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations, dklen=64)
+                enc_key = kdf_derived[:32]
+                mac_key = kdf_derived[32:64]
+                actual_hmac = hmac.new(mac_key, salt + iv + ct_bytes, hashlib.sha256).digest()
+                if not hmac.compare_digest(actual_hmac, tag_bytes):
+                    raise ValueError("Authentication failed: Invalid master password or tampered vault data.")
+                plaintext_bytes = aes256_ctr_crypt(ct_bytes, enc_key, iv)
+                try:
+                    decoded_text = plaintext_bytes.decode("utf-8")
+                except UnicodeDecodeError as exc:
+                    raise ValueError("Decryption failed: UTF-8 decoding error on decrypted payload.") from exc
+                return {
+                    "decrypted_content": decoded_text,
+                    "cipher": "AES-256-CTR-HMAC-SHA256",
+                    "iterations": iterations,
+                    "plaintext_bytes": len(plaintext_bytes),
+                    "ciphertext_bytes": len(ct_bytes),
+                }
+            raise ValueError(f"Unsupported or invalid vault cipher parameters: {cipher_type} (tag={len(tag_bytes)}B)")
 
     lines = [ln.strip() for ln in vault_armor.strip().splitlines() if ln.strip()]
 
@@ -882,14 +914,17 @@ def vault_decrypt(vault_armor: str, password: str) -> Dict[str, Any]:
     if not salt_hex or not iv_hex or not hmac_hex:
         raise ValueError("Corrupted vault: Missing salt, IV, or HMAC authentication tag.")
 
+    iterations = validate_kdf_iterations(iterations_str)
     try:
         salt = bytes.fromhex(salt_hex)
         iv = bytes.fromhex(iv_hex)
         expected_hmac = bytes.fromhex(hmac_hex)
-        iterations = int(iterations_str)
         ciphertext = base64.b64decode("".join(payload_chunks))
     except Exception as e:
         raise ValueError(f"Corrupted vault envelope data: {str(e)}")
+
+    if len(salt) < 16 or len(iv) != 16 or len(expected_hmac) != 32:
+        raise ValueError("Corrupted vault envelope: invalid salt, IV, or HMAC tag length.")
 
     # Derive keys
     kdf_derived = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations, dklen=64)
@@ -910,6 +945,7 @@ def vault_decrypt(vault_armor: str, password: str) -> Dict[str, Any]:
     return {
         "decrypted_content": decrypted_text,
         "cipher": headers.get("cipher", "AES-256-CTR-HMAC-SHA256"),
+        "iterations": iterations,
         "plaintext_bytes": len(plaintext_bytes),
         "ciphertext_bytes": len(ciphertext),
     }

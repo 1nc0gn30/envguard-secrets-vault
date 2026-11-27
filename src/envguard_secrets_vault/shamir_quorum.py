@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import hmac
 import json
 import secrets
 from dataclasses import asdict, dataclass, field
@@ -254,11 +255,17 @@ class ShamirSecretSharing:
         quorum = parsed_shares[:required_k]
 
         secret_len = len(quorum[0].data_bytes)
-        for s in quorum:
+        if secret_len == 0:
+            raise ValueError("Share payload cannot be empty")
+        for s in parsed_shares:
+            if not (1 <= s.share_index <= 255):
+                raise ValueError(f"Invalid share index: {s.share_index}")
             if len(s.data_bytes) != secret_len:
                 raise ValueError("Share length mismatch: corrupted share set")
             if s.threshold != required_k:
                 raise ValueError("Share threshold parameter mismatch")
+            if not isinstance(s.checksum, str) or len(s.checksum) != 16:
+                raise ValueError(f"Share checksum mismatch on share #{s.share_index}: invalid checksum format")
 
         # Lagrange interpolation at x = 0:
         # L_i(0) = prod_{j != i} (0 - x_j) / (x_i - x_j) = prod_{j != i} x_j / (x_i ^ x_j)
@@ -283,7 +290,16 @@ class ShamirSecretSharing:
                 val = gf256_add(val, gf256_mul(y, basis_weights[i]))
             reconstructed[byte_idx] = val
 
-        return bytes(reconstructed)
+        result_bytes = bytes(reconstructed)
+        reconstructed_hash = hashlib.sha256(result_bytes).hexdigest().encode("ascii")
+        for s in parsed_shares:
+            expected_checksum = hashlib.sha256(s.data_bytes + reconstructed_hash).hexdigest()[:16]
+            if not hmac.compare_digest(expected_checksum, s.checksum):
+                raise ValueError(
+                    f"Share checksum mismatch on share #{s.share_index}: tampered or corrupted share detected"
+                )
+
+        return result_bytes
 
     @staticmethod
     def reconstruct_secret_text(shares: Sequence[Union[SecretShare, str, Dict[str, Any]]]) -> str:

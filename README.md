@@ -1,139 +1,98 @@
 <div align="center">
-  <img src="assets/hero-banner.svg" alt="EnvGuard Secrets Vault Banner" width="100%" />
+  <img src="banner.png" alt="EnvGuard Secrets Vault v2.6.0 Banner" width="100%" />
 </div>
 
-# EnvGuard Secrets Vault
+# EnvGuard Secrets Vault (`v2.6.0`)
 
-[![Zoth Studio v2 Dossier](https://img.shields.io/badge/Zoth_Studio_v2-Dossier-D4AF37?style=flat-square)](https://zoth.nullai.tech/tools/envguard-secrets-vault)
+[![Zoth Studio v2 Dossier](https://img.shields.io/badge/Zoth_Studio_v2-Dossier-E8C46A?style=flat-square)](https://zoth.nullai.tech/tools/envguard-secrets-vault)
 [![Loopback Daemon](https://img.shields.io/badge/Daemon-127.0.0.1%3A8088-38BDF8?style=flat-square)](http://127.0.0.1:8088)
-[![Cipher](https://img.shields.io/badge/Cipher-AES--256--CTR--HMAC--SHA256-1A73E8?style=flat-square)](#architecture)
-[![MCP Server](https://img.shields.io/badge/MCP-11_Tools-9334E6?style=flat-square)](#cli--mcp-usage)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
+[![Cipher](https://img.shields.io/badge/Cipher-PBKDF2_600k_+_AES--256--CTR--HMAC-046C4E?style=flat-square)](#architecture)
+[![MCP Server](https://img.shields.io/badge/MCP-11_Stdio_Tools-7A5912?style=flat-square)](#cli--mcp-usage)
+[![License: MIT](https://img.shields.io/badge/License-MIT-046C4E?style=flat-square)](LICENSE)
 
-Zero-dependency `.env` secret scanner, credential masker, authenticated AES-256-CTR-HMAC-SHA256 vault, GF(256) Shamir's Secret Sharing quorum engine, TTL secret rotation sentinel, and 11-tool Model Context Protocol (MCP) server.
+Zero-dependency `.env` secret scanner, credential masker, authenticated **PBKDF2-HMAC-SHA256 (600k) + AES-256-CTR + HMAC-SHA256** vault, GF(256) Shamir's Secret Sharing quorum engine with SHA-256 share verification, TTL secret rotation sentinel, and 11-tool Model Context Protocol (MCP) server.
 
-## Overview
+## What It Does
 
-**EnvGuard Secrets Vault** (`envguard-secrets-vault`) is implemented in pure Python 3 standard library code (`src/envguard_secrets_vault/`) paired with a local loopback REST server (`127.0.0.1:8088`) and standalone Web Crypto browser studio (`public/index.html`). It integrates with **Zoth Studio v2** (`https://zoth.nullai.tech/tools/envguard-secrets-vault`) and **ZothOS v3.4.0**.
+**EnvGuard Secrets Vault** (`envguard-secrets-vault`, `v2.6.0`) audits `.env` configurations for exposed provider tokens and frontend bundle leaks (`NEXT_PUBLIC_`, `VITE_`, `REACT_APP_`), redacts sensitive credentials, seals `.env` payloads with Encrypt-then-MAC cryptography interoperable byte-for-byte between Python and browser Web Crypto, splits master keys across custodians via GF(256) Shamir secret sharing with per-share SHA-256 checksum verification, and enforces TTL rotation schedules.
 
 | Property | Value |
 | :--- | :--- |
-| **Tool ID** | `envguard-secrets-vault` |
+| **Tool ID** | `envguard-secrets-vault` (`v2.6.0`) |
 | **Category** | `Security & Recon` |
-| **Loopback Bind** | `127.0.0.1:8088` (`server.py` / `PORT=8088`) |
-| **Zoth Studio v2 Dossier** | `https://zoth.nullai.tech/tools/envguard-secrets-vault` |
-| **Local Studio Route** | `http://127.0.0.1:3000/tools/envguard-secrets-vault` |
-| **Python Package** | `envguard_secrets_vault` (`requires-python >= 3.8`, zero external runtime deps) |
-| **MCP Protocol** | JSON-RPC 2.0 over `stdio` (`envguard mcp` — 11 tools) |
-| **License** | MIT (100% free and open-source) |
+| **Loopback Server** | `http://127.0.0.1:8088` (`server.py --host 127.0.0.1 --port 8088`) |
+| **Zoth Studio v2 Route** | `https://zoth.nullai.tech/tools/envguard-secrets-vault` / `http://127.0.0.1:3000/tools/envguard-secrets-vault` |
+| **Cryptography** | `PBKDF2-HMAC-SHA256` (`600,000` default, bounded `[100,000, 2,000,000]`) + `AES-256-CTR` (128-bit counter, NIST FIPS 197) + `HMAC-SHA256` Encrypt-then-MAC |
+| **MCP Protocol** | JSON-RPC 2.0 over `stdio` (`python3 -m envguard_secrets_vault mcp` — 11 tools) |
+| **License & Pricing** | MIT — 100% Free & Open-Access (zero paywalls) |
 
-## Architecture
+## How It Works (Architecture & Security)
 
-```mermaid
-flowchart LR
-    CLI["envguard CLI / bin/envguard.js"] --> CORE["src/envguard_secrets_vault"]
-    MCP["MCP Clients (Claude / Cursor / Hermes)"] -->|stdio JSON-RPC 2.0| MCP_SRV["mcp_server.py (11 Tools)"]
-    UI["public/index.html"] --> HTTP["server.py / ui_server.py (127.0.0.1:8088)"]
-    MCP_SRV --> CORE
-    HTTP --> CORE
-    CORE --> SCAN["scanner.py + entropy_analyzer.py"]
-    CORE --> VAULT["vault.py (PBKDF2 + AES-256-CTR-HMAC-SHA256)"]
-    CORE --> SHAMIR["shamir_quorum.py (GF(256) k-of-n)"]
-    CORE --> ROTATE["secret_rotation_sentinel.py"]
-```
-
-- **Secret Scanner & Entropy Analyzer (`scanner.py`, `entropy_analyzer.py`)**: Evaluates `.env` files and source trees against 50+ provider token signatures (OpenAI, Anthropic, AWS, Stripe, GitHub, Slack, JWTs, PEM private keys, database DSNs), framework client-bundle prefix leaks (`NEXT_PUBLIC_`, `VITE_`, `REACT_APP_`), and alphabet-aware Shannon entropy thresholds.
-- **Armored Vault (`vault.py`)**: Encrypts plaintext `.env` configurations into ASCII-armored `ENVGUARD ENCRYPTED VAULT` payloads using PBKDF2-HMAC-SHA256 key derivation and Encrypt-then-MAC (`AES-256-CTR` + `HMAC-SHA256`).
-- **Shamir Quorum (`shamir_quorum.py`)**: Splits master keys or `.env` secrets over $GF(2^8)$ into $n$ armored shares requiring any $k$ shares for reconstruction.
-- **Secret Rotation Sentinel (`secret_rotation_sentinel.py`)**: Parses `# @created`, `# @expires`, and `# @rotation_days` lifecycle comments, computes compliance scores, and rotates expired keys with provider-formatted replacement tokens and unified diffs.
+- **Hardened Loopback HTTP Server (`server.py`, `ui_server.py`)**: Binds to `127.0.0.1:8088` by default, enforces strict loopback `Host` validation (`403`), exact-port loopback CORS `Origin` allowlists (zero `ACAO: *`), `1 MiB` request body limit (`413`), strict JSON/integer validation (`400`), disabled directory listings (`403`), `HEAD` support, all 4 HTTP security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `CSP`), and strictly disables arbitrary host filesystem `path` read/write over HTTP.
+- **Unified Canonical Cryptography (`mcp_server.py`, `vault.py`, `public/index.html`)**: Both `EncryptedVault` and `vault_encrypt` / `vault_decrypt` use NIST FIPS 197 `AES-256-CTR` (128-bit big-endian counter) + `HMAC-SHA256` Encrypt-then-MAC with `PBKDF2-HMAC-SHA256` (`600,000` default iterations, strictly bounded `[100,000, 2,000,000]`). Payloads encrypted in Python decrypt cleanly in browser Web Crypto and vice versa.
+- **Shamir Quorum Integrity (`shamir_quorum.py`)**: Splits secrets over GF(256) (polynomial `0x11B`) into `(k, n)` armored shares and verifies every share's embedded SHA-256 checksum on reconstruction (`reconstruct_secret()`), rejecting tampered shares with `ValueError`.
+- **Dual-Theme Workstation (`public/index.html`)**: Editorial Ivory Light and Obsidian Gold Dark themes (`?theme=light|dark`, `prefers-color-scheme`, header toggle) with zero external CDN/font requests, wired directly to `:8088/api/*` with automatic 100% client-side WebCrypto fallback offline.
 
 ## Quickstart
-
-Clone the repository and install the package in editable mode:
 
 ```bash
 git clone https://github.com/1nc0gn30/envguard-secrets-vault.git
 cd envguard-secrets-vault
 pip install -e .
 
-# Verify CLI installation
-envguard --version
-envguard --help
-
-# Start the loopback REST & Web Studio server on http://127.0.0.1:8088
-python3 server.py
-```
-
-Open `http://127.0.0.1:8088` in a browser, or query the loopback REST API:
-
-```bash
-# Service health and diagnostics
-curl -s http://127.0.0.1:8088/health | python3 -m json.tool
-curl -s http://127.0.0.1:8088/api/diagnostics | python3 -m json.tool
-
-# Scan raw .env content via REST
-curl -s -X POST http://127.0.0.1:8088/api/scan \
-  -H "Content-Type: application/json" \
-  -d '{"content":"PORT=8080\nAWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE"}' \
-  | python3 -m json.tool
+# Start the hardened loopback REST & Web Workstation on http://127.0.0.1:8088
+python3 server.py --host 127.0.0.1 --port 8088
 ```
 
 ### REST API Endpoints (`127.0.0.1:8088`)
 
 | Method | Route | Description |
 | :--- | :--- | :--- |
-| `GET` | `/health`, `/api/health` | Service health check (`status`, `version`, `port`). |
-| `GET` | `/api/diagnostics` | Runtime Python, OS, cipher suite, and detector diagnostics. |
-| `GET`, `POST` | `/api/mcp/config` | Generates MCP client JSON configurations (`claude`, `cursor`, `cline`, `zed`). |
-| `POST` | `/api/scan` | Scans `.env` text and returns `score`, `grade`, `passed`, and `findings`. |
-| `POST` | `/api/mask` | Masks secret values (`partial` or `full` mode). |
-| `POST` | `/api/example` | Generates a sanitized `.env.example` template. |
-| `POST` | `/api/encrypt`, `/api/decrypt` | Encrypts or decrypts armored `ENVGUARD ENCRYPTED VAULT` payloads. |
-| `POST` | `/api/diff` | Diffs two `.env` payloads for missing keys and type mismatches. |
-| `POST` | `/api/shamir/split`, `/api/shamir/combine` | Splits or reconstructs GF(256) Shamir secret shares. |
-| `POST` | `/api/rotation/audit`, `/api/rotation/execute` | Audits TTL metadata or rotates targeted secret keys. |
-| `POST` | `/api/export-zip` | Bundles sanitized `.env.example`, audit report, and vault artifacts into a ZIP archive. |
+| `GET`, `HEAD` | `/health`, `/api/health` | Service health check (`status`, `version`, `port`). |
+| `GET`, `HEAD` | `/api/diagnostics` | Runtime Python, OS, cipher suite, and detector catalog. |
+| `GET`, `POST` | `/api/mcp/config` | Generates MCP client JSON configs (`claude`, `cursor`, `cline`, `zed`). |
+| `POST` | `/api/scan` | Scans inline `.env` content and returns `score`, `grade`, `passed`, and `findings`. |
+| `POST` | `/api/mask` | Masks sensitive values (`partial` or `full`). |
+| `POST` | `/api/example` | Synthesizes a sanitized `.env.example` template. |
+| `POST` | `/api/encrypt`, `/api/decrypt` | Encrypts or decrypts armored/JSON `AES-256-CTR-HMAC-SHA256` vaults. |
+| `POST` | `/api/diff` | Compares two `.env` payloads for missing keys and value/type drift. |
+| `POST` | `/api/shamir/split`, `/api/shamir/combine` | Splits or reconstructs checksum-verified GF(256) Shamir shares. |
+| `POST` | `/api/rotation/audit`, `/api/rotation/execute` | Audits inline TTL metadata or rotates expired secret keys. |
+| `POST` | `/api/export/zip`, `/api/export-zip` | Exports hardened ZIP archive (`.env.example`, `.env.masked`, audit report, MCP configs). |
 
 ## CLI & MCP Usage
 
-### CLI Subcommands (`envguard` / `python3 -m envguard_secrets_vault`)
+### ZothOS CLI & Braille TUI
 
 ```bash
-# Scan a .env file or directory (exit non-zero if below --min-score)
-envguard scan examples/nextjs-env-audit/.env.production
-envguard scan examples/nextjs-env-audit/.env.production --json --min-score 80
+# Scan a .env file or directory (preserves caller working directory)
+envguard-secrets-vault scan .env --json --min-score 80
 
-# CI/CD pre-commit security gate (text, github, json, markdown)
-envguard check ./examples --min-score 85 --format json
+# CI/CD pre-commit security gate
+envguard-secrets-vault check ./examples --min-score 85 --format json
 
-# Redact sensitive values or generate .env.example
-envguard mask examples/nextjs-env-audit/.env.production --mode partial
-envguard example examples/nextjs-env-audit/.env.production --output /tmp/.env.example
+# Mask credentials or synthesize .env.example
+envguard-secrets-vault mask .env --mode partial
+envguard-secrets-vault example .env --output .env.example
 
-# Encrypt and decrypt armored vault files
-envguard encrypt /tmp/.env.example --password "StrongVaultPassword!99" --out /tmp/secrets.env.enc
-envguard decrypt /tmp/secrets.env.enc --password "StrongVaultPassword!99"
+# Encrypt and decrypt canonical armored vaults (PBKDF2 600k + AES-256-CTR-HMAC)
+envguard-secrets-vault encrypt .env --out .env.enc
+envguard-secrets-vault decrypt .env.enc --out .env.restored
 
-# Compare two environment files
-envguard diff examples/nextjs-env-audit/.env.production examples/nextjs-env-audit/.env.example --json
+# Shamir (k, n) quorum split & verified reconstruction
+envguard-secrets-vault shamir split "MasterSigningSecret" -k 3 -n 5 --json
 
-# Shamir's Secret Sharing (k-of-n threshold quorum)
-envguard shamir split "MasterSigningSecret" --threshold 3 --shares 5 --json
+# Secret rotation audit and diff
+envguard-secrets-vault rotate .env --audit-only --json
+envguard-secrets-vault rotate .env --diff
 
-# Audit secret lifetimes and execute rotation diff
-envguard rotate examples/nextjs-env-audit/.env.production --audit-only --json
-envguard rotate examples/nextjs-env-audit/.env.production --diff
-
-# Launch HTTP server or print runtime platform specs
-envguard serve --host 127.0.0.1 --port 8088
-envguard platform
+# Built-in self-test, JSON telemetry, and live Braille TUI
+envguard-secrets-vault test
+envguard-secrets-vault --json
+envguard-secrets-vault-tui --once --json
 ```
 
-On **ZothOS v3.4.0**, the Node/Electron launcher (`./bin/envguard.js` / `envguard-secrets-vault`) and Unicode `U+2800` Braille TUI (`./bin/envguard-secrets-vault-tui --json`) are also available.
-
-### Model Context Protocol (MCP) Server
-
-Run `envguard mcp` (or `python3 -m envguard_secrets_vault mcp`) to expose all 11 tools over `stdio` JSON-RPC 2.0:
+### Model Context Protocol (MCP) Server — 11 Native Stdio Tools
 
 ```json
 {
@@ -146,51 +105,21 @@ Run `envguard mcp` (or `python3 -m envguard_secrets_vault mcp`) to expose all 11
 }
 ```
 
-Exposed MCP tools: `env_scan_secrets`, `env_mask_variables`, `env_generate_example`, `env_vault_encrypt`, `env_vault_decrypt`, `env_diff_environments`, `env_get_diagnostics`, `env_shamir_split`, `env_shamir_combine`, `env_audit_rotation`, `env_rotate_secrets`.
-
-### Python Library API
-
-```python
-from envguard_secrets_vault import (
-    scan_secrets,
-    vault_encrypt,
-    vault_decrypt,
-    split_secret_into_shares,
-    combine_shares_to_secret,
-)
-
-report = scan_secrets("PORT=8088\nAWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE")
-encrypted = vault_encrypt("APP_ENV=production\n", "MasterPass!99")
-decrypted = vault_decrypt(encrypted["vault_armor"], "MasterPass!99")
-
-quorum = split_secret_into_shares("MasterPass!99", threshold=2, total_shares=3)
-recovered = combine_shares_to_secret(quorum["shares"][:2])
-```
-
-## Documentation
-
-- [Security Assumptions & Threat Model](docs/SECURITY_ASSUMPTIONS.md)
-- [Secret Patterns & Detector Catalog](docs/SECRET_PATTERNS_CATALOG.md)
-- [Model Context Protocol (MCP) Guide](docs/MCP_GUIDE.md)
-- [Zero-Exposure Vault Specification](docs/ZERO_EXPOSURE_VAULT.md)
-- [Examples & Reference Workflows](examples/README.md)
+Exposed stdio MCP tools: `env_scan_secrets`, `env_mask_variables`, `env_generate_example`, `env_vault_encrypt`, `env_vault_decrypt`, `env_diff_environments`, `env_get_diagnostics`, `env_shamir_split`, `env_shamir_combine`, `env_audit_rotation`, `env_rotate_secrets`.
 
 ## Testing & Verification
 
 ```bash
-# Run the full pytest suite
 python3 -m pytest -q
-
-# Run the built-in self-test command
-envguard test
+python3 -m envguard_secrets_vault test
 ```
 
 ## Support
 
-100% free and open-access software with zero paywalls or feature gates. Optional community support:
+100% free and open-access software with zero paywalls. Optional support:
 - [Buy Us a Coffee (Stripe)](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
 - Solana Tip: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
 
-## License
+---
 
-Released under the [MIT License](LICENSE). Engineered by Neal Frazier Tech ([`@1nc0gn30`](https://github.com/1nc0gn30)) & [NullAI Platform](https://nullai.tech).
+Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform · [GitHub](https://github.com/1nc0gn30/envguard-secrets-vault) · [nullai.tech](https://nullai.tech)

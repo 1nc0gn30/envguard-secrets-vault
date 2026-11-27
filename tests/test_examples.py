@@ -173,43 +173,36 @@ class TestMcpClientConfigs:
 
 
 class TestGoogleSecretsStudioUI:
-    """Tests for public/index.html UI features, branding, and integrity."""
+    """Tests for public/index.html UI features, dual-theme tokens, and integrity."""
 
     def test_html_structure_and_material_theme(self):
         content = read_repo_file("public/index.html")
 
         # HTML5 doctype & title
         assert "<!DOCTYPE html>" in content
-        assert "<title>EnvGuard Secrets Studio" in content
+        assert "<title>EnvGuard Secrets Vault" in content
 
-        # Google color palette
-        assert "#1a73e8" in content
-        assert "#1e8e3e" in content
-        assert "#d93025" in content
-        assert "#f9ab00" in content
-        assert "#9334e6" in content
+        # Dual-theme Editorial Ivory Light + Obsidian Gold Dark polarity
+        assert 'data-theme="dark"' in content
+        assert "prefers-color-scheme" in content
 
-        # Google brand dots
-        assert "dot-blue" in content
-        assert "dot-red" in content
-        assert "dot-yellow" in content
-        assert "dot-green" in content
-
-        # 4 Interactive Workspace Tabs
-        assert ("Live Secret Auditor & Scanner" in content or "Live Secret Auditor &amp; Scanner" in content)
-        assert ("Format Transformer & Exporter" in content or "Format Transformer &amp; Exporter" in content)
-        assert "Zero-Exposure Encrypted Vault" in content
-        assert ("AI Agent & MCP" in content or "AI Agent &amp; MCP" in content)
+        # 5 Interactive Workspace Tabs
+        assert "Secret Scanner &amp; Entropy" in content or "Secret Scanner & Entropy" in content
+        assert "AES-256-CTR-HMAC Vault" in content
+        assert "Masker, .env.example &amp; Diff" in content or "Masker, .env.example & Diff" in content
+        assert "Shamir Quorum &amp; Rotation" in content or "Shamir Quorum & Rotation" in content
+        assert "MCP Server (11 Tools) &amp; CLI" in content or "MCP Server (11 Tools) & CLI" in content
 
         # Web Crypto integration
-        assert "window.crypto.subtle" in content
+        assert "crypto.subtle" in content
         assert "PBKDF2" in content
         assert "AES" in content
 
-        # Zero tracking scripts
+        # Zero tracking scripts or external CDNs
         assert "google-analytics.com" not in content
         assert "googletagmanager.com" not in content
         assert "cdn." not in content
+        assert "fonts.googleapis.com" not in content
 
 
 class TestGitHubWorkflows:
@@ -290,7 +283,7 @@ class TestDocumentation:
         content = read_repo_file("README.md")
         assert len(content) > 1000
         assert "# EnvGuard Secrets Vault" in content
-        assert "## Overview" in content
+        assert ("## What It Does" in content or "## Overview" in content)
         assert "## Quickstart" in content
         assert "## CLI & MCP Usage" in content
 

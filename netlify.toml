@@ -31,19 +31,6 @@
   to = "/support.html"
   status = 200
 
-[[redirects]]
-  from = "/cities/norfolk-va/agencies"
-  to = "/cities/norfolk-va/agencies/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/cities/norfolk-va/agencies/"
-  to = "/cities/norfolk-va/agencies/index.html"
-  status = 200
-
-
-
-
 [[headers]]
   for = "/api/netlify-ax.json"
   [headers.values]

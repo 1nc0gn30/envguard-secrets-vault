@@ -1,20 +1,20 @@
 {
   "name": "envguard-secrets-vault",
-  "version": "2.5.0",
-  "description": "Zero-Trust Sovereign Secret Scanner, Credential Sanitizer, AES-256 Vault & Shamir Quorum — Desktop & Web Workstation",
+  "version": "2.6.0",
+  "description": "Zero-exposure .env secret scanner, PBKDF2 + AES-256-CTR-HMAC-SHA256 vault, Shamir GF(256) quorum, rotation sentinel, and 11-tool MCP server.",
   "main": "electron/main.cjs",
   "homepage": "https://envguard-secrets-vault.netlify.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/NullAITech/envguard-secrets-vault.git"
+    "url": "https://github.com/1nc0gn30/envguard-secrets-vault.git"
   },
   "bin": {
     "envguard": "./bin/envguard.js",
     "envguard-vault": "./bin/envguard.js"
   },
   "scripts": {
-    "start": "python3 server.py",
-    "serve:public": "python3 -m http.server 8088 --directory public",
+    "start": "python3 server.py --host 127.0.0.1 --port 8088",
+    "serve:public": "python3 server.py --host 127.0.0.1 --port 8088",
     "electron": "electron .",
     "app": "electron .",
     "test": "python3 -m pytest -q",

@@ -228,7 +228,7 @@ def test_tool_vault_crypto_roundtrip(mcp: MCPServer):
     enc_data = json.loads(enc_resp["result"]["content"][0]["text"])
     vault_armor = enc_data["vault_armor"]
     assert "-----BEGIN ENVGUARD ENCRYPTED VAULT-----" in vault_armor
-    assert "iterations: 100000" in vault_armor
+    assert "iterations: 600000" in vault_armor
 
     # Decrypt with correct password
     dec_req = {

@@ -472,9 +472,9 @@ def cmd_shamir(args: argparse.Namespace) -> int:
 
 
 def cmd_serve(args: argparse.Namespace) -> int:
-    """Starts Secrets Studio (design influenced by Material 3)."""
-    port = getattr(args, "port", 8087)
-    host = getattr(args, "host", "0.0.0.0")
+    """Starts EnvGuard Secrets Studio hardened loopback HTTP server."""
+    port = getattr(args, "port", 8088)
+    host = getattr(args, "host", "127.0.0.1")
     print_banner()
     start_server(host=host, port=port)
     return 0
@@ -561,9 +561,9 @@ def main(args: Optional[List[str]] = None) -> int:
     subparsers = parser.add_subparsers(dest="command", help="Available subcommands")
 
     # serve
-    p_serve = subparsers.add_parser("serve", help="Start Secrets Studio Web UI (design influenced by Material 3)")
-    p_serve.add_argument("--port", type=int, default=8087, help="HTTP port (default: 8087)")
-    p_serve.add_argument("--host", type=str, default="0.0.0.0", help="HTTP host (default: 0.0.0.0)")
+    p_serve = subparsers.add_parser("serve", help="Start EnvGuard Secrets Studio loopback Web UI (default: 127.0.0.1:8088)")
+    p_serve.add_argument("--port", type=int, default=8088, help="HTTP port (default: 8088)")
+    p_serve.add_argument("--host", type=str, default="127.0.0.1", help="HTTP host (default: 127.0.0.1)")
 
     # scan
     p_scan = subparsers.add_parser("scan", help="Scan .env file or directory for secrets")

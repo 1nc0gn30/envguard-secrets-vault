@@ -204,3 +204,38 @@ def test_cli_shamir_split_and_combine_json(capsys):
     captured2 = capsys.readouterr()
     comb_data = json.loads(captured2.out)
     assert comb_data["secret_text"] == secret
+
+
+def test_shamir_tampered_share_data_raises_checksum_mismatch():
+    """Flipping a single byte in share data must fail checksum verification."""
+    secret = "PROD_MASTER_SIGNING_SECRET_2026!"
+    shares = ShamirSecretSharing.split_secret(secret, threshold=3, total_shares=5)
+    tampered_bytes = bytearray(shares[0].data_bytes)
+    tampered_bytes[0] ^= 0x01
+    tampered_share = SecretShare(
+        share_index=shares[0].share_index,
+        threshold=shares[0].threshold,
+        total_shares=shares[0].total_shares,
+        data_bytes=bytes(tampered_bytes),
+        checksum=shares[0].checksum,
+        label=shares[0].label,
+    )
+    with pytest.raises(ValueError, match="Share checksum mismatch"):
+        ShamirSecretSharing.reconstruct_secret([tampered_share, shares[1], shares[2]])
+
+
+def test_shamir_tampered_checksum_field_raises_checksum_mismatch():
+    """Modifying the share checksum string must fail checksum verification."""
+    secret = "API_SIGNING_SECRET_XYZ"
+    shares = ShamirSecretSharing.split_secret(secret, threshold=2, total_shares=3)
+    bad_cs = ("0" if shares[1].checksum[0] != "0" else "1") + shares[1].checksum[1:]
+    tampered_share = SecretShare(
+        share_index=shares[1].share_index,
+        threshold=shares[1].threshold,
+        total_shares=shares[1].total_shares,
+        data_bytes=shares[1].data_bytes,
+        checksum=bad_cs,
+        label=shares[1].label,
+    )
+    with pytest.raises(ValueError, match="Share checksum mismatch"):
+        ShamirSecretSharing.reconstruct_secret([shares[0], tampered_share])

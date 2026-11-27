@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — envguard-secrets-vault</title>
-  <meta name="description" content="Privacy Policy for envguard-secrets-vault. 100% client-side zero-logging guarantee by 1nc0gn30 • NullAI.">
+  <title>Privacy Policy — EnvGuard Secrets Vault v2.6.0</title>
+  <meta name="description" content="Zero-egress privacy policy for EnvGuard Secrets Vault v2.6.0 by Neal Frazier Tech.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://envguard-secrets-vault.netlify.app/privacy.html">
-
-  <meta property="og:title" content="Privacy Policy — envguard-secrets-vault">
-  <meta property="og:description" content="100% Client-Side Local Execution Guarantee. Zero telemetry, zero server-side logging, zero selling of user data.">
+  <meta property="og:title" content="Privacy Policy — EnvGuard Secrets Vault">
+  <meta property="og:description" content="Zero-egress privacy guarantee: all secret scanning and encryption runs locally.">
   <meta property="og:url" content="https://envguard-secrets-vault.netlify.app/privacy.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://envguard-secrets-vault.netlify.app/og-image.png">
@@ -17,245 +16,85 @@
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
   <meta name="twitter:image" content="https://envguard-secrets-vault.netlify.app/og-image.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --bg: #07090E;
-      --surface: #0E121B;
-      --surface-dim: #090C14;
-      --surface-bright: #151B28;
-      --outline: #222938;
-      --outline-light: rgba(99, 102, 241, 0.2);
-      --primary: #10B981;
-      --primary-rgb: 16, 185, 129;
-      --accent: #6366F1;
-      --accent-rgb: 99, 102, 241;
-      --on-surface: #F8FAFC;
-      --on-surface-variant: #94A3B8;
-      --font-brand: 'Syne', sans-serif;
-      --font-tech: 'Space Grotesk', sans-serif;
-      --font-body: 'Plus Jakarta Sans', sans-serif;
-      --font-mono: 'Fira Code', monospace;
-      --radius-lg: 16px;
-      --radius-md: 10px;
-      --radius-sm: 6px;
-      --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: var(--bg);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      min-height: 100vh;
-      line-height: 1.6;
-      overflow-x: hidden;
-      width: 100%;
-    }
-    .aurora-container {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-    }
-    .aurora-blob-1 {
-      position: absolute; top: -10%; left: 15%; width: 50vw; height: 50vw;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
-      filter: blur(80px);
-    }
-    .aurora-blob-2 {
-      position: absolute; bottom: 10%; right: 10%; width: 45vw; height: 45vw;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
-      filter: blur(90px);
-    }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 9, 14, 0.85); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--outline); padding: 0.85rem 1.5rem;
-    }
-    .header-inner {
-      max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;
-    }
-    .brand-logo {
-      width: 32px; height: 32px; border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #10B981, #6366F1);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff;
-    }
-    .brand-title {
-      font-family: var(--font-brand); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em;
-    }
-    .nav-links {
-      display: flex; gap: 1rem; align-items: center;
-    }
-    .nav-link {
-      font-size: 0.85rem; color: var(--on-surface-variant); text-decoration: none;
-      padding: 0.35rem 0.75rem; border-radius: var(--radius-sm); transition: var(--transition);
-    }
-    .nav-link:hover, .nav-link.active {
-      color: #fff; background: rgba(255, 255, 255, 0.05);
-    }
-    main {
-      position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 5rem;
-    }
-    .page-title {
-      font-family: var(--font-brand); font-size: 2.25rem; font-weight: 800;
-      letter-spacing: -0.03em; margin-bottom: 0.5rem; color: #fff;
-    }
-    .page-meta {
-      font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: 2.5rem;
-    }
-    .legal-card {
-      background: var(--surface); border: 1px solid var(--outline);
-      border-radius: var(--radius-md); padding: 1.75rem; margin-bottom: 1.75rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
-    h2 {
-      font-family: var(--font-tech); font-size: 1.25rem; font-weight: 700;
-      color: #F1F5F9; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;
-    }
-    p, li {
-      font-size: 0.9rem; color: #CBD5E1; margin-bottom: 0.75rem; line-height: 1.65;
-    }
-    ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-    .callout-box {
-      background: rgba(16, 185, 129, 0.08); border-left: 3px solid var(--primary);
-      padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      margin: 1rem 0; font-size: 0.85rem; color: #D1FAE5;
-    }
-    .callout-warn {
-      background: rgba(239, 68, 68, 0.08); border-left: 3px solid #EF4444;
-      padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      margin: 1rem 0; font-size: 0.85rem; color: #FEE2E2;
-    }
-    footer {
-      border-top: 1px solid var(--outline); padding: 2rem 1.5rem;
-      background: var(--surface-dim); font-size: 0.82rem; color: var(--on-surface-variant); text-align: center;
-    }
-    .footer-inner {
-      max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
-    }
-    .footer-links a {
-      color: var(--on-surface-variant); text-decoration: none; margin-left: 1rem; transition: var(--transition);
-    }
-    .footer-links a:hover { color: #fff; }
-    @media (max-width: 768px) {
-      .page-title { font-size: 1.85rem; }
-      .legal-card { padding: 1.25rem; }
-      .footer-inner { flex-direction: column; text-align: center; }
-      .footer-links a { margin: 0 0.5rem; }
-    }
+    :root { --bg:#F6F3EC; --surface:#FFFFFF; --surface-alt:#EFEADF; --ink:#1A1712; --muted:#4A453B; --accent:#8C6A1D; --accent-fg:#FFFFFF; --border:#DDD5C5; }
+    [data-theme="dark"] { --bg:#0B0D12; --surface:#131722; --surface-alt:#191F2E; --ink:#F4EFE6; --muted:#C0B8AA; --accent:#E8C46A; --accent-fg:#0B0D12; --border:#272F42; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.65; min-height:100vh; display:flex; flex-direction:column; }
+    header { position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:1px solid var(--border); padding:0.85rem 1.5rem; }
+    .header-inner { max-width:980px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; }
+    .brand { display:inline-flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--ink); font-weight:800; font-size:1.05rem; }
+    .brand img { width:32px; height:32px; border-radius:8px; }
+    nav { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .nav-link, .theme-btn { min-height:44px; display:inline-flex; align-items:center; padding:0.45rem 0.9rem; border-radius:8px; font-size:0.88rem; font-weight:600; text-decoration:none; color:var(--ink); border:1px solid var(--border); background:var(--surface-alt); cursor:pointer; }
+    .nav-link.active { border-color:var(--accent); color:var(--accent); }
+    main { flex:1; max-width:980px; width:100%; margin:0 auto; padding:2.5rem 1.5rem 3.5rem; }
+    h1 { font-size:2rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:0.4rem; }
+    .subtitle { color:var(--muted); margin-bottom:2rem; font-size:0.96rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.5rem; margin-bottom:1.25rem; }
+    h2 { font-size:1.18rem; font-weight:700; color:var(--accent); margin-bottom:0.6rem; }
+    p, li { color:var(--ink); font-size:0.95rem; margin-bottom:0.6rem; }
+    ul { padding-left:1.35rem; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:var(--surface-alt); padding:0.15rem 0.4rem; border-radius:5px; font-size:0.86rem; }
+    a { color:var(--accent); font-weight:600; }
+    footer { background:var(--surface); border-top:1px solid var(--border); padding:1.5rem; font-size:0.88rem; color:var(--muted); }
+    .footer-inner { max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:0.75rem; }
+    .support-strip { display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem; }
+    .coffee-btn { min-height:44px; display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1rem; border-radius:8px; background:var(--accent); color:var(--accent-fg); text-decoration:none; font-weight:700; }
+    .solana-pill { font-family:ui-monospace,monospace; font-size:0.8rem; background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.75rem; word-break:break-all; }
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Privacy Policy — envguard-secrets-vault",
-        "url": "https://envguard-secrets-vault.netlify.app/privacy.html",
-        "description": "100% Client-Side Local Execution Guarantee. Zero telemetry, zero cloud data storage by 1nc0gn30 • NullAI.",
-        "publisher": {
-          "@type": "Organization",
-          "name": "1nc0gn30 • NullAI",
-          "url": "https://nullai.tech"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does EnvGuard upload my .env files or secrets?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. All scanning and encryption run locally in your browser. Nothing you paste is sent to a server." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is any telemetry or tracking collected?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No telemetry or tracking is collected. All workspace state remains locally in your browser." }
-          },
-          {
-            "@type": "Question",
-            "name": "How are voluntary tips handled?",
-            "acceptedAnswer": { "@type": "Answer", "text": "EnvGuard is 100% free. Optional voluntary tips go through Stripe (Buy Us a Coffee) or direct Solana transfers. EnvGuard never sees your payment details." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
-  <div class="aurora-container">
-    <div class="aurora-blob-1"></div>
-    <div class="aurora-blob-2"></div>
-  </div>
-
   <header>
     <div class="header-inner">
       <a href="/" class="brand">
-        <div class="brand-logo">⚡</div>
-        <div class="brand-title">envguard-secrets-vault</div>
+        <img src="/icon.png" alt="EnvGuard Secrets Vault icon">
+        <span>EnvGuard Secrets Vault v2.6.0</span>
       </a>
-      <nav class="nav-links">
-        <a href="/" class="nav-link">← Workspace</a>
-        <a href="/terms.html" class="nav-link">Terms</a>
+      <nav aria-label="Legal and support navigation">
+        <a href="/" class="nav-link">Workstation</a>
+        <a href="/support.html" class="nav-link">Support</a>
         <a href="/privacy.html" class="nav-link active">Privacy</a>
-        <a href="/support.html" class="nav-link">Support & FAQ</a>
+        <a href="/terms.html" class="nav-link">Terms</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
       </nav>
     </div>
   </header>
-
   <main>
-    <h1 class="page-title">Privacy Policy</h1>
-    <p class="page-meta">Last Updated: October 4, 2026 • 100% Client-Side Privacy Commitment</p>
-
-    <div class="legal-card">
-      <h2>1. The Zero-Telemetry Guarantee</h2>
-      <p>At <strong>envguard-secrets-vault</strong> and <strong>1nc0gn30 • NullAI</strong>, your code, data, and keys remain strictly yours. We believe modern developer utilities should operate without surveillance.</p>
-      <div class="callout-box">
-        <strong>Absolute Local Isolation:</strong> 100% of computational logic, AST scanning, code transformations, and file generations occur directly within your local browser execution context. No data ever leaves your device.
-      </div>
-    </div>
-
-    <div class="legal-card">
-      <h2>2. What We Collect (And What We Don't)</h2>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Effective 2026-11-26 &middot; Zero-Exposure Local Processing Guarantee</p>
+    <section class="card">
+      <h2>1. Zero Telemetry &amp; Zero External Egress</h2>
+      <p>EnvGuard Secrets Vault does not collect analytics, cookies, tracking pixels, crash dumps, or environment secrets. All static pages load zero third-party fonts or external scripts.</p>
+    </section>
+    <section class="card">
+      <h2>2. Local-Only Cryptographic Execution</h2>
       <ul>
-        <li><strong>We DO NOT collect:</strong> Your source code, configuration files, secrets, prompts, or AST outputs.</li>
-        <li><strong>We DO NOT run:</strong> Third-party tracking scripts, advertising trackers, or behavioral session recording software.</li>
-        <li><strong>Local Storage Only:</strong> Workspace preferences stay strictly in your browser's local <code>localStorage</code>.</li>
+        <li>When used statically in a browser, all scanning, masking, PBKDF2 + AES-256-CTR-HMAC-SHA256 encryption, Shamir GF(256) splitting, and rotation checks run purely inside your browser sandbox.</li>
+        <li>When paired with the local Python daemon on <code>127.0.0.1:8088</code>, requests stay strictly on local loopback with Host/Origin validation and zero filesystem path exposure over HTTP.</li>
+        <li>Only your theme preference (<code>envguard-theme</code>) is stored in browser <code>localStorage</code>.</li>
       </ul>
-    </div>
-
-    <div class="legal-card">
-      <h2>3. Voluntary Support Information</h2>
-      <p>EnvGuard Secrets Vault is 100% free with zero paywalls. If you choose to send a voluntary tip:</p>
-      <ul>
-        <li><strong>Stripe ("Buy Us a Coffee")</strong> processes card and digital wallet tips under PCI-DSS Level 1 compliance. We never see or store your card details.</li>
-        <li><strong>Solana</strong> processes peer-to-peer tips directly on the public blockchain without custodial intermediaries.</li>
-      </ul>
-    </div>
-
-    <div class="legal-card">
-      <h2>4. Compliance & Contact</h2>
-      <p>Our architecture inherently complies with GDPR, CCPA, and CPRA standards because we do not ingest, transfer, or commercialize your personal information. For any privacy inquiries, reach us directly at <code>neal@nullai.tech</code>.</p>
-    </div>
+    </section>
   </main>
-
   <footer>
     <div class="footer-inner">
-      <div>Engineered by 1nc0gn30 • NullAI (<a href="https://github.com/1nc0gn30" target="_blank" style="color: var(--primary); text-decoration: none;">@1nc0gn30</a>) • NullAI Platform</div>
-      <div class="footer-links">
-        <a href="/">Workspace</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/support.html">Support</a>
-        <a href="https://github.com/1nc0gn30/envguard-secrets-vault" target="_blank">GitHub</a>
+      <div class="support-strip">
+        <a class="coffee-btn" href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">&#9749; Buy Us a Coffee</a>
+        <span class="solana-pill">Solana Tip: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</span>
       </div>
+      <div>Engineered by Neal Frazier Tech (@1nc0gn30) &bull; NullAI Platform &middot; <a href="https://github.com/1nc0gn30/envguard-secrets-vault" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">nullai.tech</a></div>
     </div>
   </footer>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('theme');
+      const saved = localStorage.getItem('envguard-theme');
+      const initial = (q === 'dark' || q === 'light') ? q : (saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      const apply = (m) => { document.documentElement.setAttribute('data-theme', m); localStorage.setItem('envguard-theme', m); const b = document.getElementById('theme-toggle'); if (b) b.textContent = m === 'dark' ? 'Light Mode' : 'Dark Mode'; };
+      apply(initial);
+      document.getElementById('theme-toggle').addEventListener('click', () => apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+    })();
+  </script>
 </body>
 </html>
