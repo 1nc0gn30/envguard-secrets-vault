@@ -233,3 +233,47 @@ def test_mcp_rotation_tools():
     rotate_data = json.loads(resp_rotate["result"]["content"][0]["text"])
     assert rotate_data["rotated_count"] == 1
     assert "CACHE_REDIS_AUTH" in rotate_data["rotated_keys"]
+
+
+def test_export_rotation_ics_valid_calendar_sorted_masked_only():
+    from envguard_secrets_vault.secret_rotation_sentinel import export_rotation_ics
+
+    ref_date = datetime.datetime(2026, 9, 18, tzinfo=datetime.timezone.utc)
+    report = audit_rotation(SAMPLE_ENV_WITH_METADATA, filename=".env.test", reference_date=ref_date)
+    out = export_rotation_ics(report)
+    assert out["is_valid"] is True
+    assert out["event_count"] >= 2
+    ics = out["ics"]
+    assert ics.startswith("BEGIN:VCALENDAR\r\n")
+    assert "PRODID:-//NullAITech//EnvGuard Rotation//EN" in ics
+    assert ics.endswith("END:VCALENDAR\r\n")
+    assert "DTSTART;VALUE=DATE:20260131" in ics
+    assert "SUMMARY:Rotate DATABASE_URL" in ics
+    assert "SUMMARY:Rotate STRIPE_SECRET_KEY" in ics
+    assert "secret123" not in ics and "51MzxyzFakeStripeKey" not in ics
+    assert "sk_test" not in ics and "redis_secret_pass_1234" not in ics
+    dates = [l.split(":", 1)[1] for l in ics.split("\r\n") if l.startswith("DTSTART")]
+    assert dates == sorted(dates)
+    assert out["first_date"] == "2026-01-31"
+    for line in ics.split("\r\n"):
+        assert len(line.encode("utf-8")) <= 75 or line.startswith(" "), f"unfolded long line: {line[:60]}"
+
+
+def test_export_rotation_ics_accepts_dict_and_rejects_garbage():
+    from envguard_secrets_vault.secret_rotation_sentinel import export_rotation_ics
+
+    ref_date = datetime.datetime(2026, 9, 18, tzinfo=datetime.timezone.utc)
+    report = audit_rotation(SAMPLE_ENV_WITH_METADATA, filename=".env.test", reference_date=ref_date)
+    via_dict = export_rotation_ics(report.to_dict())
+    via_obj = export_rotation_ics(report)
+    assert via_dict["event_count"] == via_obj["event_count"]
+    assert via_dict["ics"] == via_obj["ics"]
+    for bad in (None, 42, "x", {}, {"secrets": "nope"}, {"secrets": [{"key": "K"}]}):
+        try:
+            out = export_rotation_ics(bad)
+        except ValueError:
+            continue
+        if isinstance(bad, dict) and isinstance(bad.get("secrets"), list):
+            assert out["event_count"] == 0
+        else:
+            raise AssertionError(f"expected ValueError for {bad!r}")

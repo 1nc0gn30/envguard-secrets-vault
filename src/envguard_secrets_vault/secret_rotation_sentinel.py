@@ -243,6 +243,104 @@ class SecretRotationAuditReport:
 RotationAuditReport = SecretRotationAuditReport
 
 
+ICS_MAX_EVENTS = 100
+ICS_PRODID = "-//NullAITech//EnvGuard Rotation//EN"
+
+
+def _ics_escape(text: object) -> str:
+    return (
+        str(text or "")
+        .replace("\\", "\\\\")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+        .replace("\r\n", "\\n")
+        .replace("\n", "\\n")
+    )
+
+
+def _ics_fold(line: str, width: int = 75) -> str:
+    encoded = line.encode("utf-8")
+    if len(encoded) <= width:
+        return line
+    out = encoded[:width].decode("utf-8", errors="ignore")
+    rest = encoded[width:]
+    chunks = [out]
+    while rest:
+        piece = rest[: width - 1]
+        chunks.append(" " + piece.decode("utf-8", errors="ignore"))
+        rest = rest[width - 1 :]
+    return "\r\n".join(chunks)
+
+
+def _ics_safe_token(text: object, fallback: str = "secret") -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9_.-]", "-", str(text or "").strip())
+    return cleaned[:64] or fallback
+
+
+def export_rotation_ics(report: object) -> Dict[str, Any]:
+    """Render rotation deadlines as an RFC 5545 VCALENDAR (masked values only)."""
+    if isinstance(report, SecretRotationAuditReport):
+        data = report.to_dict()
+    elif isinstance(report, dict):
+        data = report
+    else:
+        raise ValueError("export_rotation_ics requires a rotation audit report or dict")
+    secrets = data.get("secrets")
+    if not isinstance(secrets, list):
+        raise ValueError("rotation audit report has no secrets list")
+    events = []
+    for entry in secrets:
+        if not isinstance(entry, dict):
+            continue
+        exp = str(entry.get("expires_date") or entry.get("expires_at") or "")
+        try:
+            day = datetime.date.fromisoformat(exp[:10])
+        except (ValueError, TypeError):
+            continue
+        key = _ics_safe_token(entry.get("key"))
+        events.append(
+            {
+                "date": day,
+                "key": key,
+                "masked": _ics_escape(entry.get("masked_value") or "n/a"),
+                "provider": _ics_escape(entry.get("provider") or "unknown"),
+                "status": _ics_escape(entry.get("status") or "unknown"),
+                "days": entry.get("days_until_expiration"),
+            }
+        )
+    events.sort(key=lambda e: (e["date"].isoformat(), e["key"]))
+    events = events[:ICS_MAX_EVENTS]
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        f"PRODID:{ICS_PRODID}",
+        "CALSCALE:GREGORIAN",
+    ]
+    for i, e in enumerate(events):
+        days = e["days"]
+        days_txt = f"{days}d" if isinstance(days, int) else "n/a"
+        lines.extend(
+            [
+                _ics_fold("BEGIN:VEVENT"),
+                _ics_fold(f"UID:envguard-{e['date'].strftime('%Y%m%d')}-{e['key']}-{i}@nullaitech"),
+                _ics_fold(f"DTSTAMP:{stamp}"),
+                _ics_fold(f"DTSTART;VALUE=DATE:{e['date'].strftime('%Y%m%d')}"),
+                _ics_fold(f"SUMMARY:Rotate {e['key']} ({e['provider']})"),
+                _ics_fold(f"DESCRIPTION:Masked {e['masked']} · Status {e['status']} · TTL {days_txt}"),
+                _ics_fold("END:VEVENT"),
+            ]
+        )
+    lines.append("END:VCALENDAR")
+    return {
+        "is_valid": True,
+        "ics": "\r\n".join(lines) + "\r\n",
+        "event_count": len(events),
+        "first_date": events[0]["date"].isoformat() if events else None,
+        "last_date": events[-1]["date"].isoformat() if events else None,
+    }
+
+
 # Regex helpers for inline metadata tags in comments
 RE_TAG_EXPIRES = re.compile(r"@expires:\s*(\d{4}-\d{2}-\d{2})", re.IGNORECASE)
 RE_TAG_CREATED = re.compile(r"@created:\s*(\d{4}-\d{2}-\d{2})", re.IGNORECASE)

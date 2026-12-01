@@ -75,7 +75,7 @@ def test_api_health(test_server: str):
     data = json.loads(body.decode("utf-8"))
     assert data["status"] == "ok"
     assert data["app"] == "envguard-secrets-vault"
-    assert data["version"] == "2.6.0"
+    assert data["version"] == "2.7.0"
 
     status2, _, body2 = _request(f"{test_server}/health")
     assert status2 == 200
@@ -229,8 +229,47 @@ def test_api_rotation_endpoints(test_server: str):
     assert "@rotation_days: 45" in data2["updated_content"]
 
 
+def test_api_rotation_ics_calendar_download(test_server: str):
+    """Test POST /api/rotation/ics returns a masked RFC 5545 calendar."""
+    sample = (
+        "# @created: 2026-01-01\n"
+        "# @expires: 2026-01-30\n"
+        "DATABASE_URL=postgres://user:pass@localhost:5432/db\n"
+    )
+    st, _, body = _request(
+        f"{test_server}/api/rotation/ics",
+        method="POST",
+        data={"content": sample},
+    )
+    assert st == 200
+    data = json.loads(body.decode("utf-8"))
+    assert data["event_count"] == 1
+    assert data["first_date"] == "2026-01-30"
+    assert "BEGIN:VCALENDAR" in data["ics"]
+    assert "SUMMARY:Rotate DATABASE_URL" in data["ics"]
+    assert "pass@localhost" not in data["ics"]
+
+    st2, _, _ = _raw_request(
+        test_server,
+        "/api/rotation/ics",
+        method="POST",
+        body=json.dumps({"content": sample, "path": "/etc/passwd"}).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+    assert st2 == 403
+
+    st3, _, _ = _raw_request(
+        test_server,
+        "/api/rotation/ics",
+        method="POST",
+        body=json.dumps({"content": 123}).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+    assert st3 == 400
+
+
 # ============================================================================
-# Hardening & Security Regression Tests (v2.6.0)
+# Hardening & Security Regression Tests (v2.7.0)
 # ============================================================================
 
 def test_security_host_dns_rebinding_rejected(test_server: str):

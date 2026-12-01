@@ -6,7 +6,7 @@ diff analyzer, CI/CD security gate, and Model Context Protocol (MCP) server.
 
 from __future__ import annotations
 
-__version__ = "2.6.0"
+__version__ = "2.7.0"
 __author__ = "EnvGuard Secrets Vault Contributors"
 __license__ = "MIT"
 

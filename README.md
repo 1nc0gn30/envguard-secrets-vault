@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="banner.png" alt="EnvGuard Secrets Vault v2.6.0 Banner" width="100%" />
+  <img src="banner.png" alt="EnvGuard Secrets Vault v2.7.0 Banner" width="100%" />
 </div>
 
-# EnvGuard Secrets Vault (`v2.6.0`)
+# EnvGuard Secrets Vault (`v2.7.0`)
 
 [![Zoth Studio v2 Dossier](https://img.shields.io/badge/Zoth_Studio_v2-Dossier-E8C46A?style=flat-square)](https://zoth.nullai.tech/tools/envguard-secrets-vault)
 [![Loopback Daemon](https://img.shields.io/badge/Daemon-127.0.0.1%3A8088-38BDF8?style=flat-square)](http://127.0.0.1:8088)
@@ -14,11 +14,11 @@ Zero-dependency `.env` secret scanner, credential masker, authenticated **PBKDF2
 
 ## What It Does
 
-**EnvGuard Secrets Vault** (`envguard-secrets-vault`, `v2.6.0`) audits `.env` configurations for exposed provider tokens and frontend bundle leaks (`NEXT_PUBLIC_`, `VITE_`, `REACT_APP_`), redacts sensitive credentials, seals `.env` payloads with Encrypt-then-MAC cryptography interoperable byte-for-byte between Python and browser Web Crypto, splits master keys across custodians via GF(256) Shamir secret sharing with per-share SHA-256 checksum verification, and enforces TTL rotation schedules.
+**EnvGuard Secrets Vault** (`envguard-secrets-vault`, `v2.7.0`) audits `.env` configurations for exposed provider tokens and frontend bundle leaks (`NEXT_PUBLIC_`, `VITE_`, `REACT_APP_`), redacts sensitive credentials, seals `.env` payloads with Encrypt-then-MAC cryptography interoperable byte-for-byte between Python and browser Web Crypto, splits master keys across custodians via GF(256) Shamir secret sharing with per-share SHA-256 checksum verification, and enforces TTL rotation schedules.
 
 | Property | Value |
 | :--- | :--- |
-| **Tool ID** | `envguard-secrets-vault` (`v2.6.0`) |
+| **Tool ID** | `envguard-secrets-vault` (`v2.7.0`) |
 | **Category** | `Security & Recon` |
 | **Loopback Server** | `http://127.0.0.1:8088` (`server.py --host 127.0.0.1 --port 8088`) |
 | **Zoth Studio v2 Route** | `https://zoth.nullai.tech/tools/envguard-secrets-vault` / `http://127.0.0.1:3000/tools/envguard-secrets-vault` |

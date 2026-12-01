@@ -1,6 +1,6 @@
 {
   "name": "envguard-secrets-vault",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Zero-exposure .env secret scanner, PBKDF2 + AES-256-CTR-HMAC-SHA256 vault, Shamir GF(256) quorum, rotation sentinel, and 11-tool MCP server.",
   "main": "electron/main.cjs",
   "homepage": "https://envguard-secrets-vault.netlify.app",

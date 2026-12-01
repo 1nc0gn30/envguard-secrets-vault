@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "envguard-secrets-vault"
-version = "2.6.0"
+version = "2.7.0"
 description = "Zero-dependency .env security auditor, armored AES-256 secrets vault, diff analyzer, CI/CD security gate, and Model Context Protocol (MCP) server."
 readme = "README.md"
 requires-python = ">=3.8"

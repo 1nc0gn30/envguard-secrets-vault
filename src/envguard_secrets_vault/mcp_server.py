@@ -32,7 +32,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 # ============================================================================
 
 SERVER_NAME = "envguard-secrets-vault"
-SERVER_VERSION = "2.6.0"
+SERVER_VERSION = "2.7.0"
 MCP_PROTOCOL_VERSION = "2024-11-05"
 
 # Armored Vault Envelope Markers

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EnvGuard Secrets Vault v2.6.0 — Zero-Exposure .env Scanner, Vault &amp; Shamir Quorum</title>
+  <title>EnvGuard Secrets Vault v2.7.0 — Zero-Exposure .env Scanner, Vault &amp; Shamir Quorum</title>
   <meta name="description" content="Zero-exposure .env secret scanner, PBKDF2-HMAC-SHA256 (600k) + AES-256-CTR + HMAC-SHA256 vault, GF(256) Shamir quorum, TTL rotation sentinel, and 11-tool MCP server.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://envguard-secrets-vault.netlify.app/">
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
   <link rel="apple-touch-icon" href="/icon.png">
 
-  <meta property="og:title" content="EnvGuard Secrets Vault v2.6.0 — Zero-Exposure .env Scanner &amp; Vault">
+  <meta property="og:title" content="EnvGuard Secrets Vault v2.7.0 — Zero-Exposure .env Scanner &amp; Vault">
   <meta property="og:description" content="Zero-exposure .env scanner, PBKDF2 (600k) + AES-256-CTR-HMAC-SHA256 vault, GF(256) Shamir quorum, rotation sentinel, and 11 MCP tools.">
   <meta property="og:url" content="https://envguard-secrets-vault.netlify.app/">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="EnvGuard Secrets Vault v2.6.0">
+  <meta name="twitter:title" content="EnvGuard Secrets Vault v2.7.0">
   <meta name="twitter:description" content="Zero-exposure .env scanner, PBKDF2 + AES-256-CTR-HMAC-SHA256 vault, GF(256) Shamir quorum, and 11 MCP tools.">
   <meta name="twitter:image" content="https://envguard-secrets-vault.netlify.app/og-image.png">
 
@@ -31,7 +31,7 @@
         "@type": "WebApplication",
         "@id": "https://envguard-secrets-vault.netlify.app/#app",
         "name": "EnvGuard Secrets Vault",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://envguard-secrets-vault.netlify.app/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
@@ -58,7 +58,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What cryptography does EnvGuard Secrets Vault v2.6.0 use?",
+            "name": "What cryptography does EnvGuard Secrets Vault v2.7.0 use?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "EnvGuard derives independent 256-bit encryption and MAC keys via PBKDF2-HMAC-SHA256 (600,000 default iterations, strictly bounded [100,000, 2,000,000]) and encrypts payloads with NIST FIPS 197 AES-256-CTR (128-bit big-endian counter) authenticated with Encrypt-then-MAC HMAC-SHA256, interoperable byte-for-byte between Python and browser Web Crypto."
@@ -334,7 +334,7 @@
         <div class="brand-copy">
           <div class="brand-title-row">
             <h1>EnvGuard Secrets Vault</h1>
-            <span class="pill pill-gold">v2.6.0</span>
+            <span class="pill pill-gold">v2.7.0</span>
             <span class="pill pill-ok" id="backend-status-pill">Mode: Probing :8088</span>
           </div>
           <div class="brand-sub">PBKDF2-HMAC-SHA256 (600k) &middot; AES-256-CTR + HMAC-SHA256 &middot; GF(256) Shamir &middot; 11 MCP Tools</div>
@@ -596,6 +596,7 @@ REDIS_URL=redis://127.0.0.1:6379/0</textarea>
             <input type="number" id="rot-days" value="90" min="1" max="3650" style="width:96px" aria-label="Rotation policy window in days">
             <button type="button" class="btn btn-primary" id="btn-rot-audit">Audit Lifetimes</button>
             <button type="button" class="btn btn-ok" id="btn-rot-exec">Rotate Expired Keys</button>
+            <button type="button" class="btn" id="btn-rot-ics" title="Download rotation deadlines as a calendar file">Rotation .ics</button>
           </div>
           <div id="rot-summary" style="margin-top:0.75rem"></div>
           <label for="rot-output" class="field-label" style="margin-top:0.65rem">Rotated .env Output</label>
@@ -1325,7 +1326,7 @@ envguard-secrets-vault-tui --once --json</textarea>
           } catch (_) {}
         }
         // Pure-JS JSON bundle fallback when offline
-        const bundle = { version: '2.6.0', generated_at: new Date().toISOString(), audit: scanLocal(content) };
+        const bundle = { version: '2.7.0', generated_at: new Date().toISOString(), audit: scanLocal(content) };
         const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1413,6 +1414,28 @@ envguard-secrets-vault-tui --once --json</textarea>
       document.getElementById('btn-shamir-combine').addEventListener('click', runShamirCombine);
       document.getElementById('btn-rot-audit').addEventListener('click', runRotAudit);
       document.getElementById('btn-rot-exec').addEventListener('click', runRotExec);
+
+      async function downloadRotIcs() {
+        const content = document.getElementById('rot-input').value;
+        const max_age_days = parseInt(document.getElementById('rot-days').value, 10) || 90;
+        let res = null;
+        try { res = await apiPost('/api/rotation/ics', { content, max_age_days }); } catch (err) { showToast(err.message); return; }
+        if (!res || !res.ics) {
+          showToast('Rotation calendar needs the local :8088 API (start server.py).');
+          return;
+        }
+        const blob = new Blob([res.ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'envguard-rotation-deadlines.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        showToast(`Downloaded ${res.event_count} rotation deadline(s) (.ics).`);
+      }
+      document.getElementById('btn-rot-ics').addEventListener('click', downloadRotIcs);
       document.getElementById('btn-export-zip').addEventListener('click', exportZip);
       document.getElementById('btn-copy-mcp').addEventListener('click', () => {
         navigator.clipboard?.writeText(document.getElementById('mcp-config-code').value).catch(() => {});

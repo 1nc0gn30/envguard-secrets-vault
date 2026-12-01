@@ -569,6 +569,55 @@ class StudioHTTPRequestHandler(SimpleHTTPRequestHandler):
             self._send_json_response(report.to_dict())
             return
 
+        if path == "/api/rotation/ics":
+            from envguard_secrets_vault.secret_rotation_sentinel import (
+                audit_rotation as _audit_for_ics,
+            )
+            from envguard_secrets_vault.secret_rotation_sentinel import (
+                export_rotation_ics as _export_rotation_ics,
+            )
+
+            if data.get("path") or data.get("target_path"):
+                self._send_json_response(
+                    {"error": "Filesystem path access is disabled over HTTP API; supply inline content instead."},
+                    status=HTTPStatus.FORBIDDEN,
+                )
+                return
+            raw_content = data.get("content", data.get("env_content", ""))
+            if not isinstance(raw_content, str):
+                self._send_json_response({"error": "'content' must be a string."}, status=HTTPStatus.BAD_REQUEST)
+                return
+            try:
+                max_age_days = _parse_int_param(
+                    data.get("max_age_days", data.get("rotation_days")),
+                    "max_age_days",
+                    default=90,
+                    min_val=1,
+                    max_val=3650,
+                )
+            except ValueError as e:
+                self._send_json_response({"error": str(e)}, status=HTTPStatus.BAD_REQUEST)
+                return
+            try:
+                report = _audit_for_ics(
+                    raw_content,
+                    filename=".env",
+                    default_policy_days=max_age_days,
+                )
+                payload = _export_rotation_ics(report)
+            except ValueError as e:
+                self._send_json_response({"error": str(e)}, status=HTTPStatus.BAD_REQUEST)
+                return
+            self._send_json_response(
+                {
+                    "ics": payload["ics"],
+                    "event_count": payload["event_count"],
+                    "first_date": payload["first_date"],
+                    "last_date": payload["last_date"],
+                }
+            )
+            return
+
         if path == "/api/rotation/execute":
             from envguard_secrets_vault.secret_rotation_sentinel import rotate_secrets_in_content
 

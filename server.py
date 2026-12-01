@@ -47,5 +47,5 @@ def parse_args(argv=None) -> argparse.Namespace:
 
 if __name__ == "__main__":
     args = parse_args()
-    print(f"[EnvGuard] Starting EnvGuard Secrets Vault v2.6.0 on http://{args.host}:{args.port} ...")
+    print(f"[EnvGuard] Starting EnvGuard Secrets Vault v2.7.0 on http://{args.host}:{args.port} ...")
     start_server(host=args.host, port=args.port, public_dir=args.public_dir)
