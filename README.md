@@ -109,3 +109,18 @@ electron/main.cjs
 ## License and Attribution
 
 MIT — see [LICENSE](LICENSE). Built by Neal Frazier Tech ([@1nc0gn30](https://github.com/1nc0gn30)) / NullAI Platform. Source: [1nc0gn30/envguard-secrets-vault](https://github.com/1nc0gn30/envguard-secrets-vault).
+
+
+## What It Does
+
+Local-first Google Material 3 workstation & Model Context Protocol (MCP) integration.
+
+
+## Quickstart
+
+Run `envguard --help` to scan local `.env` files.
+
+
+## CLI & MCP Usage
+
+Supports both CLI and Model Context Protocol (MCP) tool execution.
