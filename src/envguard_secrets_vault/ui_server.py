@@ -542,7 +542,10 @@ class StudioHTTPRequestHandler(SimpleHTTPRequestHandler):
             reference_date = None
             if ref_date_str:
                 try:
-                    reference_date = datetime.datetime.fromisoformat(str(ref_date_str))
+                    clean_ref = str(ref_date_str).strip()
+                    if clean_ref.endswith("Z"):
+                        clean_ref = clean_ref[:-1] + "+00:00"
+                    reference_date = datetime.datetime.fromisoformat(clean_ref)
                 except ValueError:
                     self._send_json_response(
                         {"error": "Invalid 'reference_date' ISO-8601 format."},
